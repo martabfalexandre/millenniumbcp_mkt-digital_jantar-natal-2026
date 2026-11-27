@@ -73,7 +73,7 @@ a { color: inherit; }
 .brand {
   font-weight: 800;
   font-size: clamp(12px, 1.3vw, 16px);
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
 }
 
 .brand small {
@@ -110,9 +110,9 @@ a { color: inherit; }
 }
 
 .hero h1 {
-  font-size: clamp(57px, 10.4vw, 160px);
-  letter-spacing: -.095em;
-  line-height: .96;
+  font-size: clamp(54px, 9.2vw, 140px);
+  letter-spacing: -.055em;
+  line-height: 1;
   margin: 25px 0 35px;
   font-weight: 800;
 }
@@ -123,8 +123,9 @@ a { color: inherit; }
 }
 
 .hero .date {
-  font-size: clamp(14px, 1.8vw, 22px);
+  font-size: clamp(14px, 1.7vw, 20px);
   font-weight: 600;
+  letter-spacing: -.015em;
 }
 
 .scrollcue {
@@ -205,6 +206,8 @@ a { color: inherit; }
 }
 
 .rail-inner {
+  --dot-size: 29px;
+  --line-x: calc(var(--dot-size) / 2);
   height: min(68svh, 600px);
   display: flex;
   flex-direction: column;
@@ -216,21 +219,22 @@ a { color: inherit; }
 .rail-inner::before {
   content: "";
   position: absolute;
-  left: 12px;
-  top: 18px;
-  bottom: 18px;
+  left: calc(var(--line-x) - .5px);
+  top: calc(10px + var(--dot-size) / 2);
+  bottom: calc(10px + var(--dot-size) / 2);
   width: 1px;
-  background: #999;
-  opacity: .5;
+  background: var(--pink);
+  opacity: .28;
 }
 
 .rail-fill {
   position: absolute;
-  left: 11px;
-  top: 18px;
+  left: calc(var(--line-x) - 1.5px);
+  top: calc(10px + var(--dot-size) / 2);
   width: 3px;
   height: 0;
   background: var(--pink);
+  max-height: calc(100% - 20px - var(--dot-size));
 }
 
 .tick {
@@ -252,13 +256,13 @@ a { color: inherit; }
 
 .tick::before {
   content: "";
-  width: 25px;
-  height: 25px;
-  border: 2px solid #888;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 2px solid var(--pink);
   border-radius: 50%;
   background: var(--black);
   flex: none;
-  transition: background .25s, border .25s, transform .25s;
+  transition: background .25s, transform .25s;
 }
 
 .tick.active,
@@ -266,12 +270,10 @@ a { color: inherit; }
 
 .tick.active::before {
   background: var(--pink);
-  border-color: var(--pink);
 }
 
 .tick:hover::before {
-  border-color: var(--pink);
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
 .tick:focus-visible {
@@ -297,7 +299,7 @@ a { color: inherit; }
   isolation: isolate;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12vh) scale(.985);
+  transform: translateY(8vh) scale(.99);
   transition:
     opacity .5s ease,
     transform .65s cubic-bezier(.16, 1, .3, 1),
@@ -325,7 +327,7 @@ a { color: inherit; }
 .chapter.is-exiting {
   visibility: visible;
   opacity: 0;
-  transform: translateY(-13vh) scale(.985);
+  transform: translateY(-8vh) scale(.99);
   z-index: 2;
 }
 
@@ -336,7 +338,7 @@ a { color: inherit; }
 }
 
 .time-label {
-  font-size: clamp(12px, 1.5vw, 18px);
+  font-size: clamp(12px, 1.4vw, 17px);
   font-weight: 800;
   letter-spacing: .12em;
   color: var(--pink);
@@ -344,16 +346,17 @@ a { color: inherit; }
 }
 
 .chapter h2 {
-  font-size: clamp(48px, 7vw, 112px);
-  letter-spacing: -.09em;
-  line-height: .98;
+  font-size: clamp(46px, 6.2vw, 94px);
+  letter-spacing: -.055em;
+  line-height: 1.03;
   margin: 0 0 28px;
   font-weight: 800;
 }
 
 .chapter p {
-  font-size: clamp(15px, 1.5vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  letter-spacing: -.01em;
   max-width: 640px;
 }
 
@@ -373,12 +376,12 @@ a { color: inherit; }
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(42px);
+  transform: translateY(35px);
   pointer-events: none;
   transition:
-    opacity .55s ease,
-    transform .75s cubic-bezier(.16, 1, .3, 1),
-    visibility .55s;
+    opacity .6s ease,
+    transform .8s cubic-bezier(.16, 1, .3, 1),
+    visibility .6s;
 }
 
 .story-step.active {
@@ -391,7 +394,7 @@ a { color: inherit; }
 .story-step.exit {
   opacity: 0;
   visibility: visible;
-  transform: translateY(-45px);
+  transform: translateY(-35px);
 }
 
 .story-step h2 { margin-bottom: 25px; }
@@ -399,7 +402,7 @@ a { color: inherit; }
 .story-step p { max-width: 660px; }
 
 .story-step .intro {
-  font-size: clamp(16px, 1.7vw, 22px);
+  font-size: clamp(16px, 1.6vw, 20px);
 }
 
 /* ILUSTRAÇÕES */
@@ -486,9 +489,9 @@ a { color: inherit; }
 
 .purista-highlight {
   color: var(--pink);
-  font-size: clamp(17px, 1.8vw, 23px) !important;
+  font-size: clamp(17px, 1.7vw, 21px) !important;
   font-weight: 800;
-  letter-spacing: -.025em;
+  letter-spacing: -.015em;
   margin-top: 28px;
 }
 
@@ -563,15 +566,15 @@ a { color: inherit; }
 }
 
 .modal h2 {
-  font-size: clamp(32px, 5vw, 50px);
-  letter-spacing: -.075em;
-  line-height: 1.05;
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
   margin: 0 0 20px;
 }
 
 .modal p {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .modal label {
@@ -610,7 +613,7 @@ a { color: inherit; }
   display: block;
   font-size: 24px;
   color: var(--pink);
-  letter-spacing: -.04em;
+  letter-spacing: -.025em;
   margin-bottom: 12px;
 }
 
@@ -630,7 +633,7 @@ a { color: inherit; }
 }
 
 .menu-modal-card h2 {
-  font-size: clamp(48px, 8vw, 80px);
+  font-size: clamp(46px, 7vw, 72px);
   margin-bottom: 38px;
 }
 
@@ -678,9 +681,9 @@ a { color: inherit; }
 }
 
 .mapsection h2 {
-  font-size: clamp(52px, 8vw, 115px);
-  letter-spacing: -.09em;
-  line-height: 1;
+  font-size: clamp(50px, 7vw, 92px);
+  letter-spacing: -.055em;
+  line-height: 1.05;
   margin: 0 0 65px;
 }
 
@@ -709,9 +712,9 @@ a { color: inherit; }
   text-align: left;
   width: 100%;
   padding: 0;
-  font-size: clamp(17px, 2vw, 25px);
+  font-size: clamp(17px, 1.8vw, 23px);
   font-weight: 800;
-  letter-spacing: -.035em;
+  letter-spacing: -.025em;
   transition: color .2s;
 }
 
@@ -769,37 +772,35 @@ a { color: inherit; }
 /* FINAL */
 
 .section-end {
-  min-height: 45svh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   background: var(--black);
   text-align: center;
-  padding: 50px 20px;
+  padding: 120px 24px;
 }
 
 .section-end h2 {
-  font-size: clamp(42px, 8vw, 110px);
-  letter-spacing: -.08em;
-  margin: 0;
+  font-size: clamp(48px, 7vw, 92px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1;
+  margin: 0 0 30px;
 }
 
-.section-end p { color: #aaa; }
-
-.end {
-  padding: 40px clamp(24px, 8vw, 130px);
-  background: var(--black);
-  color: #fff;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 11px;
+.section-end p {
+  color: #aaa;
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  margin: 0;
 }
 
 /* REVEAL */
 
 .reveal {
   opacity: 0;
-  transform: translateY(65px);
+  transform: translateY(35px);
   transition:
     opacity .9s,
     transform .9s cubic-bezier(.16, 1, .3, 1);
@@ -836,7 +837,7 @@ a { color: inherit; }
   }
 
   .chapter h2 {
-    font-size: clamp(45px, 9vw, 85px);
+    font-size: clamp(43px, 8vw, 75px);
   }
 
   .maplayout {
@@ -856,20 +857,15 @@ a { color: inherit; }
     height: 340px;
   }
 
-  .rail-inner { height: 56svh; }
+  .rail-inner {
+    --dot-size: 19px;
+    height: 56svh;
+  }
 
   .tick {
     font-size: 10px;
     gap: 7px;
   }
-
-  .tick::before {
-    width: 15px;
-    height: 15px;
-  }
-
-  .rail-inner::before { left: 7px; }
-  .rail-fill { left: 6px; }
 
   .hero { padding: 100px 25px; }
   .scrollcue { left: 25px; }
@@ -881,6 +877,10 @@ a { color: inherit; }
   }
 
   .story-frame { min-height: 350px; }
+
+  .section-end h2 {
+    font-size: clamp(44px, 9vw, 75px);
+  }
 }
 
 @media (max-width: 480px) {
@@ -892,7 +892,7 @@ a { color: inherit; }
   }
 
   .hero h1 {
-    font-size: clamp(53px, 14vw, 76px);
+    font-size: clamp(51px, 13vw, 70px);
   }
 
   .hero-bench {
@@ -909,7 +909,7 @@ a { color: inherit; }
   }
 
   .chapter h2 {
-    font-size: clamp(39px, 11vw, 61px);
+    font-size: clamp(37px, 10vw, 56px);
   }
 
   .chapter .graphic {
@@ -925,7 +925,7 @@ a { color: inherit; }
   .story-frame { min-height: 330px; }
 
   .story-step h2 {
-    font-size: clamp(36px, 10vw, 52px);
+    font-size: clamp(35px, 9vw, 49px);
   }
 
   .mapsection {
@@ -933,7 +933,7 @@ a { color: inherit; }
   }
 
   .mapsection h2 {
-    font-size: clamp(50px, 12vw, 70px);
+    font-size: clamp(46px, 11vw, 64px);
     margin-bottom: 45px;
   }
 
@@ -941,11 +941,17 @@ a { color: inherit; }
 
   .map-container { height: 300px; }
 
-  .end { flex-direction: column; }
-
   .dinner-actions {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .section-end {
+    padding: 100px 20px;
+  }
+
+  .section-end h2 {
+    font-size: clamp(40px, 10vw, 55px);
   }
 }
 
@@ -957,7 +963,7 @@ a { color: inherit; }
   }
 
   .chapter h2 {
-    font-size: clamp(45px, 6vw, 85px);
+    font-size: clamp(43px, 5.5vw, 78px);
     margin-bottom: 15px;
   }
 
@@ -1345,11 +1351,11 @@ a { color: inherit; }
   <div>
 
     <h2 class="reveal">
-      11.12.2026<span style="color:var(--pink)">.</span>
+      11.12.2026
     </h2>
 
     <p class="reveal">
-      Marketing Digital · Millennium bcp
+      Vemo-nos lá
     </p>
 
   </div>
@@ -1357,11 +1363,6 @@ a { color: inherit; }
 </section>
 
 </main>
-
-<footer class="end">
-  <span>Jantar de Natal 2026</span>
-  <span>Marketing Digital · Millennium bcp</span>
-</footer>
 
 <!-- POP-UP EQUIPAS -->
 
@@ -1627,11 +1628,17 @@ function updateTimeline() {
     );
 
     const inner = rail.querySelector('.rail-inner');
-
     const fill = document.getElementById('railFill');
 
+    const dotSize = parseFloat(
+      getComputedStyle(inner).getPropertyValue('--dot-size')
+    ) || 29;
+
+    const availableLineHeight =
+      inner.offsetHeight - 20 - dotSize;
+
     fill.style.height =
-      `${(inner.offsetHeight - 36) * progress}px`;
+      `${availableLineHeight * progress}px`;
 
     let stepIndex = 0;
 
