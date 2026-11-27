@@ -153,10 +153,11 @@ button { cursor: pointer; }
   top: 50%;
   transform: translateY(-50%);
   color: var(--pink);
-  opacity: .13;
+  opacity: .35;
   pointer-events: none;
   z-index: 1;
   overflow: visible;
+  will-change: transform, opacity;
 }
 
 .hero-bench .bench-lines {
@@ -165,19 +166,6 @@ button { cursor: pointer; }
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.hero-bench {
-  animation: benchFloat 8s ease-in-out infinite;
-}
-
-@keyframes benchFloat {
-  0%, 100% {
-    transform: translateY(-50%);
-  }
-  50% {
-    transform: translateY(calc(-50% - 12px));
-  }
 }
 
 /* TIMELINE */
@@ -255,6 +243,13 @@ button { cursor: pointer; }
   letter-spacing: -.02em;
   color: #888;
   transition: color .25s;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: inherit;
 }
 
 .tick::before {
@@ -265,7 +260,7 @@ button { cursor: pointer; }
   border-radius: 50%;
   background: var(--black);
   flex: none;
-  transition: background .25s, border .25s;
+  transition: background .25s, border .25s, transform .25s;
 }
 
 .tick.active { color: var(--pink); }
@@ -275,8 +270,23 @@ button { cursor: pointer; }
   border-color: var(--pink);
 }
 
+.tick:hover {
+  color: var(--pink);
+}
+
+.tick:hover::before {
+  border-color: var(--pink);
+  transform: scale(1.12);
+}
+
+.tick:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 7px;
+}
+
 .timeline-rail.light-rail .tick { color: #666; }
 .timeline-rail.light-rail .tick.active { color: var(--pink); }
+.timeline-rail.light-rail .tick:hover { color: var(--pink); }
 .timeline-rail.light-rail .tick::before { background: #fff; }
 .timeline-rail.light-rail .tick.active::before { background: var(--pink); }
 
@@ -414,17 +424,6 @@ button { cursor: pointer; }
   stroke-dasharray: 1100;
   stroke-dashoffset: var(--draw, 0);
   transition: stroke-dashoffset .15s linear;
-}
-
-.chapter-index {
-  position: absolute;
-  bottom: 32px;
-  right: 5vw;
-  z-index: 8;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  opacity: .5;
 }
 
 /* FORMULÁRIO ESCAPE ROOM */
@@ -691,7 +690,7 @@ button { cursor: pointer; }
   .hero-bench {
     width: 48vw;
     right: 1%;
-    opacity: .11;
+    opacity: .25;
   }
 }
 
@@ -704,7 +703,7 @@ button { cursor: pointer; }
     width: 78vw;
     right: -29%;
     top: 57%;
-    opacity: .09;
+    opacity: .18;
   }
 
   .timeline-rail { width: 76px; }
@@ -770,10 +769,7 @@ button { cursor: pointer; }
     transition: none;
   }
 
-  .scrollcue span,
-  .hero-bench {
-    animation: none;
-  }
+  .scrollcue span { animation: none; }
 
   .chapter {
     transition: none;
@@ -815,7 +811,7 @@ button { cursor: pointer; }
     </p>
   </div>
 
-  <!-- Banco Millennium: ilustração vetorial -->
+  <!-- Banco Millennium -->
 
   <svg
     class="hero-bench"
@@ -825,31 +821,25 @@ button { cursor: pointer; }
   >
     <g class="bench-lines">
 
-      <!-- Superfície superior -->
       <path d="M75 65 H285 L345 125 H135 Z"/>
 
-      <!-- Encosto e estrutura posterior -->
       <path d="M75 65 V265 L135 325 V125"/>
       <path d="M285 65 V265 L345 325 V125"/>
 
-      <!-- Travessas interiores -->
       <path d="M105 95 V245"/>
       <path d="M135 125 H345"/>
       <path d="M105 245 H315"/>
       <path d="M105 245 L165 305"/>
       <path d="M315 245 L345 275"/>
 
-      <!-- Assento -->
       <path d="M75 265 H285 L345 325 H135 Z"/>
       <path d="M135 325 H345"/>
 
-      <!-- Apoios e pernas -->
       <path d="M75 265 V425 H105 V295"/>
       <path d="M135 325 V460 H165 V325"/>
       <path d="M285 265 V425 H315 V295"/>
       <path d="M345 325 V460 H315 V325"/>
 
-      <!-- Estrutura lateral -->
       <path d="M105 295 H135"/>
       <path d="M285 295 H315"/>
       <path d="M165 325 V375"/>
@@ -876,17 +866,17 @@ button { cursor: pointer; }
 
         <div class="rail-fill" id="railFill"></div>
 
-        <div class="tick active" data-target="team">
-          17h30
-        </div>
+        <button class="tick active" type="button" data-index="0" aria-label="Ir para o Team Building às 17h00">
+          17h00
+        </button>
 
-        <div class="tick" data-target="purista">
-          Depois
-        </div>
+        <button class="tick" type="button" data-index="1" aria-label="Ir para o Purista às 19h00">
+          19h00
+        </button>
 
-        <div class="tick" data-target="dinner">
+        <button class="tick" type="button" data-index="2" aria-label="Ir para o jantar às 21h00">
           21h00
-        </div>
+        </button>
 
       </div>
     </nav>
@@ -899,12 +889,10 @@ button { cursor: pointer; }
         <path d="M50 40H550V610H50V40 M130 40V140H290V210H120V310H420V160H550 M50 420H250V360H500V500H320V610 M140 500V560H230 M370 40V100 M420 280H550 M50 220H90"/>
       </svg>
 
-      <span class="chapter-index">01 / 03</span>
-
       <div class="content">
 
         <div class="time-label reveal">
-          17h30 / PRIMEIRA PARAGEM
+          17h00 / PRIMEIRA PARAGEM
         </div>
 
         <h2 class="reveal">
@@ -978,12 +966,10 @@ button { cursor: pointer; }
         <path d="M115 80H485L425 390Q300 450 175 390Z M300 427V545 M195 555H405 M125 190H475 M435 100L525 25 M465 55L535 115"/>
       </svg>
 
-      <span class="chapter-index">02 / 03</span>
-
       <div class="content">
 
         <div class="time-label reveal">
-          DEPOIS / SEGUNDA PARAGEM
+          19h00 / SEGUNDA PARAGEM
         </div>
 
         <h2 class="reveal">
@@ -1026,8 +1012,6 @@ button { cursor: pointer; }
         <ellipse cx="310" cy="330" rx="125" ry="125"/>
         <path d="M90 140V545 M60 140V250Q90 285 120 250V140 M520 140V545 M500 140Q550 250 520 340"/>
       </svg>
-
-      <span class="chapter-index">03 / 03</span>
 
       <div class="content">
 
@@ -1107,7 +1091,7 @@ button { cursor: pointer; }
       <div class="place">
 
         <button class="selected" data-place="game" type="button">
-          17h30 · Game Over
+          17h00 · Game Over
           <span>↗</span>
         </button>
 
@@ -1127,7 +1111,7 @@ button { cursor: pointer; }
       <div class="place">
 
         <button data-place="purista" type="button">
-          Depois · Purista
+          19h00 · Purista
           <span>↗</span>
         </button>
 
@@ -1304,6 +1288,7 @@ function onScroll() {
 
     ticks.forEach((tick, i) => {
       tick.classList.toggle('active', i === index);
+      tick.setAttribute('aria-current', i === index ? 'step' : 'false');
     });
 
     rail.classList.toggle(
@@ -1328,6 +1313,91 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 
 onScroll();
+
+/* NAVEGAÇÃO CLICÁVEL DA TIMELINE */
+
+ticks.forEach(tick => {
+
+  tick.addEventListener('click', () => {
+
+    const index = Number(tick.dataset.index);
+
+    const trackTop =
+      window.scrollY + track.getBoundingClientRect().top;
+
+    const scrollDistance = Math.max(
+      1,
+      track.offsetHeight - window.innerHeight
+    );
+
+    const chapterProgress = [0.08, 0.43, 0.78][index];
+
+    const destination =
+      trackTop + scrollDistance * chapterProgress;
+
+    window.scrollTo({
+      top: destination,
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'auto' : 'smooth'
+    });
+
+  });
+
+});
+
+/* MOVIMENTO DO BANCO NO SCROLL */
+
+const bench = document.querySelector('.hero-bench');
+const hero = document.querySelector('.hero');
+
+let benchScheduled = false;
+
+function animateBench() {
+
+  if (benchScheduled || !bench || !hero) return;
+
+  benchScheduled = true;
+
+  requestAnimationFrame(() => {
+
+    const progress = Math.max(
+      0,
+      Math.min(
+        1,
+        -hero.getBoundingClientRect().top / hero.offsetHeight
+      )
+    );
+
+    let baseOpacity = .35;
+
+    if (window.innerWidth <= 480) {
+      baseOpacity = .18;
+    } else if (window.innerWidth <= 850) {
+      baseOpacity = .25;
+    }
+
+    bench.style.transform =
+      `translateY(calc(-50% - ${progress * 90}px)) rotate(${progress * 4}deg)`;
+
+    bench.style.opacity =
+      String(baseOpacity * (1 - progress));
+
+    benchScheduled = false;
+
+  });
+
+}
+
+window.addEventListener(
+  'scroll',
+  animateBench,
+  { passive: true }
+);
+
+window.addEventListener('resize', animateBench);
+
+animateBench();
 
 /* ESCAPE ROOM */
 
