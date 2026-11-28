@@ -1376,6 +1376,40 @@ a {
 @media (max-width: 850px) {
   .scrollcue span { margin-left: 10px; }
 }
+
+/* MOBILE — transições contínuas entre capítulos e banco.
+   Mantém as posições, a geometria e as animações de scroll existentes. */
+@media (max-width: 850px) {
+  .chapter {
+    transform: translateY(16px);
+    transition:
+      opacity .85s cubic-bezier(.22, 1, .36, 1),
+      transform .85s cubic-bezier(.22, 1, .36, 1),
+      visibility .85s;
+  }
+  .chapter.is-active {
+    transform: translateY(0);
+  }
+  .chapter.is-exiting {
+    transform: translateY(-16px);
+  }
+  .story-step {
+    transform: translateY(16px);
+    transition:
+      opacity .75s cubic-bezier(.22, 1, .36, 1),
+      transform .75s cubic-bezier(.22, 1, .36, 1),
+      visibility .75s;
+  }
+  .story-step.exit {
+    transform: translateY(-16px);
+  }
+  .hero-bench {
+    transition: right .65s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+@media (max-width: 850px) and (prefers-reduced-motion: reduce) {
+  .chapter, .story-step, .hero-bench { transition: none; }
+}
 </style>
 </head>
 
@@ -2045,7 +2079,12 @@ function scheduleMobileGraphicPosition() {
     positionMobileGraphics();
   });
 }
-window.addEventListener('resize', scheduleMobileGraphicPosition);
+let lastMobileLayoutWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastMobileLayoutWidth) return;
+  lastMobileLayoutWidth = window.innerWidth;
+  scheduleMobileGraphicPosition();
+});
 window.addEventListener('load', scheduleMobileGraphicPosition);
 document.fonts?.ready.then(scheduleMobileGraphicPosition);
 
@@ -2402,8 +2441,11 @@ const hero = document.querySelector('.hero');
    o primeiro traço visível do banco, quando ocupam a mesma altura. */
 function positionMobileBench() {
   if (!bench) return;
+  if (window.innerWidth > 480) {
+    bench.style.removeProperty('right');
+    return;
+  }
   bench.style.removeProperty('right');
-  if (window.innerWidth > 480) return;
   const heading = document.querySelector('.hero h1');
   if (!heading) return;
   const title = heading.getBoundingClientRect();
@@ -2417,7 +2459,12 @@ function positionMobileBench() {
     bench.style.right = `${computedRight - overlap}px`;
   }
 }
-window.addEventListener('resize', positionMobileBench);
+let lastBenchLayoutWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastBenchLayoutWidth) return;
+  lastBenchLayoutWidth = window.innerWidth;
+  positionMobileBench();
+});
 window.addEventListener('load', positionMobileBench);
 document.fonts?.ready.then(positionMobileBench);
 positionMobileBench();
