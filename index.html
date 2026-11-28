@@ -1496,8 +1496,6 @@ a {
         L245 100
         L330 65
         L330 45
-        M245 80
-        L245 100
       "/>
 
       <!-- PERNA TRASEIRA ESQUERDA -->
@@ -2565,22 +2563,28 @@ function paintBench(now = performance.now()) {
 
   // Construção progressiva: tampo, pernas desencontradas e barras.
   // Cada traço começa num momento diferente, como as linhas do labirinto.
+  // Desenho por segmentos consecutivos: nenhum traço começa
+  // enquanto outro ainda está a surgir. Evita pontos soltos.
   const benchWindows = [
-    [0.00, 0.42], // tampo
-    [0.24, 0.79], // perna traseira esquerda
-    [0.35, 0.88], // perna traseira direita
-    [0.18, 0.72], // perna dianteira esquerda
-    [0.29, 0.83], // perna dianteira direita
-    [0.67, 0.94], // barra lateral esquerda
-    [0.72, 0.97], // barra traseira
-    [0.77, 1.00], // barra lateral direita
-    [0.70, 0.98]  // barra da frente
+    [0.00, 0.23], // tampo
+    [0.23, 0.35], // perna traseira esquerda
+    [0.35, 0.47], // perna traseira direita
+    [0.47, 0.59], // perna dianteira esquerda
+    [0.59, 0.71], // perna dianteira direita
+    [0.71, 0.78], // barra lateral esquerda
+    [0.78, 0.85], // barra traseira
+    [0.85, 0.92], // barra lateral direita
+    [0.92, 1.00]  // barra da frente
   ];
   benchPaths.forEach((path, i) => {
     const [start, end] = benchWindows[i] || [0, 1];
     const t = Math.max(0, Math.min(1, (drawProgress - start) / (end - start)));
     const eased = t * t * (3 - 2 * t);
     path.style.strokeDashoffset = String(benchLengths[i] * (1 - eased));
+    // Um traço com comprimento quase nulo é visualizado como
+    // um ponto por causa de stroke-linecap: round.
+    // Escondemo-lo até ter comprimento suficiente para parecer linha.
+    path.style.opacity = t <= 0.075 ? '0' : String(Math.min(1, (t - .075) / .075));
   });
 
   /* MINI ANIMAÇÃO DURANTE O SCROLL */
