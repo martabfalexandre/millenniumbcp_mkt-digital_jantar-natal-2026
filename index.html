@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090b">
+<meta name="description" content="11 de dezembro. O programa está aqui.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jantar de Natal '26 • Marketing Digital">
+<meta property="og:description" content="11 de dezembro. O programa está aqui.">
 <title>Jantar de Natal '26 • Marketing Digital</title>
   
 <!-- FAVICON: BANCO ROSA MINIMALISTA -->
@@ -16,6 +20,7 @@
 <style>
 :root {
   --pink: #E41D79;
+  --pink-readable: #D4146C;
   --black: #08090b;
   --header-height: 100px;
 }
@@ -1284,7 +1289,7 @@ a {
     max-height: none;
     opacity: .13;
     transform: translateY(var(--graphic-y, 0px)) !important;
-    transition: transform .15s linear !important;
+    transition: none !important;
   }
   #purista .graphic {
     width: 68vw;
@@ -1331,6 +1336,15 @@ a {
   .chapter .dinner-actions { margin-top: 18px; }
 }
 
+/* Contraste de texto pequeno: não altera o rosa decorativo da marca. */
+.chapter.white .time-label,
+.mapsection .time-label {
+  color: var(--pink-readable);
+}
+.action {
+  background-color: var(--pink-readable);
+  border-color: var(--pink-readable);
+}
 </style>
 </head>
 
@@ -1845,8 +1859,8 @@ a {
     <div class="menu-category">
       <h3>Bebidas incluídas</h3>
       <p>Vinho branco e tinto</p>
-      <p>Imperiais à descrição</p>
-      <p>Água à descrição</p>
+      <p>Imperiais à discrição</p>
+      <p>Água à discrição</p>
     </div>
 
     <p class="menu-note">
@@ -1971,11 +1985,16 @@ function checkHeaderOverlap() {
 }
 
 let headerCheckScheduled = false;
+let lastMobileHeaderCheck = -Infinity;
 function scheduleHeaderCheck() {
   if (headerCheckScheduled) return;
   headerCheckScheduled = true;
-  requestAnimationFrame(() => {
+  requestAnimationFrame((now) => {
     headerCheckScheduled = false;
+    // No mobile, evitar medições de layout em todos os frames de scroll.
+    // No desktop, preservar o comportamento original.
+    if (window.innerWidth <= 850 && now - lastMobileHeaderCheck < 32) return;
+    lastMobileHeaderCheck = now;
     checkHeaderOverlap();
   });
 }
