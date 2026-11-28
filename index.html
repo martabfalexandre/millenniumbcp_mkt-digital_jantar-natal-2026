@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pt">
 <head>
@@ -16,6 +15,7 @@
   --pink: #E41D79;
   --black: #08090b;
   --white: #fff;
+  --grey: #777;
   --header-height: 100px;
 }
 
@@ -148,7 +148,7 @@ a { color: inherit; }
   50% { transform: translateY(8px); }
 }
 
-/* BANCO MILLENNIUM — VERSÃO APROVADA */
+/* BANCO MILLENNIUM */
 
 .hero-bench {
   position: absolute;
@@ -164,9 +164,11 @@ a { color: inherit; }
   will-change: transform, opacity;
 }
 
+/* O banco começa quase desenhado; o traço termina com o scroll. */
 .hero-bench .bench-lines path {
   transition: none;
 }
+
 
 .hero-bench .bench-lines {
   fill: none;
@@ -401,6 +403,7 @@ a { color: inherit; }
 }
 
 .story-step h2 { margin-bottom: 25px; }
+
 .story-step p { max-width: 660px; }
 
 .story-step .intro {
@@ -756,6 +759,7 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   border: 0;
+  filter: none;
   opacity: 1;
   transition: opacity .25s ease;
 }
@@ -826,6 +830,7 @@ a { color: inherit; }
   :root { --header-height: 90px; }
 
   .cinematic { height: 610svh; }
+
   .timeline-rail { width: 95px; }
 
   .chapter {
@@ -854,7 +859,9 @@ a { color: inherit; }
     margin-bottom: 50px;
   }
 
-  .map-container { height: 340px; }
+  .map-container {
+    height: 340px;
+  }
 
   .rail-inner {
     --dot-size: 19px;
@@ -886,7 +893,9 @@ a { color: inherit; }
 
   :root { --header-height: 80px; }
 
-  .topbar { padding: 22px 20px; }
+  .topbar {
+    padding: 22px 20px;
+  }
 
   .hero h1 {
     font-size: clamp(51px, 13vw, 70px);
@@ -935,6 +944,7 @@ a { color: inherit; }
   }
 
   .places { gap: 32px; }
+
   .map-container { height: 300px; }
 
   .dinner-actions {
@@ -1027,75 +1037,22 @@ a { color: inherit; }
 
   </div>
 
-  <!-- BANCO APROVADO -->
-
   <svg class="hero-bench" viewBox="0 0 400 560"
        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-
-    <g class="bench-lines"
-       fill="none"
-       stroke="#E41D79"
-       stroke-width="4"
-       stroke-linecap="round"
-       stroke-linejoin="round">
-
+    <g class="bench-lines" fill="none" stroke="#E41D79"
+       stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <!-- TAMPO -->
-      <path d="
-        M70 65
-        L155 30
-        L330 45
-        L245 80
-        L70 65
-        L70 85
-        L245 100
-        L330 65
-        L330 45
-        M245 80
-        L245 100
-      "/>
-
+      <path d="M70 65 L155 30 L330 45 L245 80 L70 65 L70 85 L245 100 L330 65 L330 45 M245 80 L245 100"/>
       <!-- PERNA TRASEIRA ESQUERDA -->
-      <path d="
-        M151.5 94.7
-        L151.5 445
-        L183.5 445
-        L183.5 95.5
-      "/>
-
+      <path d="M151.5 94.7 L151.5 445 L183.5 445 L183.5 95.5"/>
       <!-- PERNA TRASEIRA DIREITA -->
-      <path d="
-        M296.5 82
-        L346.5 465
-        L378.5 465
-        L328.5 66
-      "/>
-
+      <path d="M296.5 82 L346.5 465 L378.5 465 L328.5 66"/>
       <!-- PERNA DIANTEIRA ESQUERDA -->
-      <path d="
-        M81.5 87
-        L46.5 515
-        L78.5 515
-        L113.5 91
-      "/>
-
+      <path d="M81.5 87 L46.5 515 L78.5 515 L113.5 91"/>
       <!-- PERNA DIANTEIRA DIREITA -->
-      <path d="
-        M231.5 99
-        L266.5 530
-        L298.5 530
-        L263.5 92
-      "/>
-
-      <!-- BARRAS DE APOIO -->
-      <path d="
-        M93 330
-        L151.5 306
-        L183.5 309
-        L327 321
-        L252 345
-        L93 330
-      "/>
-
+      <path d="M231.5 99 L266.5 530 L298.5 530 L263.5 92"/>
+      <!-- BARRAS DE APOIO: MESMA PERSPETIVA DO TAMPO -->
+      <path d="M93 330 L151.5 306 L183.5 309 L327 321 L252 345 L93 330"/>
     </g>
   </svg>
 
@@ -1572,8 +1529,11 @@ const chapters = [
 ];
 
 const ticks = [...document.querySelectorAll('.tick')];
+
 const track = document.getElementById('percurso');
+
 const rail = document.querySelector('.timeline-rail');
+
 const storySteps = [...document.querySelectorAll('.story-step')];
 
 let scrollScheduled = false;
@@ -1747,89 +1707,49 @@ ticks.forEach(tick => {
 
 });
 
-/* BANCO: ANIMAÇÃO CURTA */
+/* BANCO: ENTRADA CURTA + PEQUENO ACABAMENTO NO SCROLL */
 
 const bench = document.querySelector('.hero-bench');
 const hero = document.querySelector('.hero');
-
-const benchPaths = bench
-  ? [...bench.querySelectorAll('.bench-lines path')]
-  : [];
-
-const reducedMotion = window.matchMedia(
-  '(prefers-reduced-motion: reduce)'
-);
-
-const benchLengths = benchPaths.map(
-  path => path.getTotalLength()
-);
-
+const benchPaths = bench ? [...bench.querySelectorAll('.bench-lines path')] : [];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const benchLengths = benchPaths.map(path => path.getTotalLength());
 const benchStart = performance.now();
-const benchDuration = 850;
-
+const benchDuration = 850; // A animação termina mesmo sem scroll.
 let benchScheduled = false;
 let benchFinished = false;
 
 benchPaths.forEach((path, i) => {
-
   const length = benchLengths[i];
-
   path.style.strokeDasharray = `${length} ${length}`;
-
-  path.style.strokeDashoffset =
-    reducedMotion.matches ? '0' : String(length * .05);
-
+  path.style.strokeDashoffset = reducedMotion.matches ? '0' : String(length * .05);
 });
 
 function paintBench(now = performance.now()) {
-
   if (!bench || !hero) return;
 
-  const scrolled = Math.max(
-    0,
-    -hero.getBoundingClientRect().top
-  );
-
+  // Os primeiros 60 px de scroll bastam para concluir o desenho.
+  const scrolled = Math.max(0, -hero.getBoundingClientRect().top);
   const scrollProgress = Math.min(1, scrolled / 60);
-
-  const timeProgress = Math.min(
-    1,
-    (now - benchStart) / benchDuration
-  );
-
-  const drawProgress = reducedMotion.matches
-    ? 1
-    : Math.max(scrollProgress, timeProgress);
+  const timeProgress = Math.min(1, (now - benchStart) / benchDuration);
+  const drawProgress = reducedMotion.matches ? 1 : Math.max(scrollProgress, timeProgress);
 
   benchPaths.forEach((path, i) => {
-
-    path.style.strokeDashoffset = String(
-      benchLengths[i] * .05 * (1 - drawProgress)
-    );
-
+    path.style.strokeDashoffset = String(benchLengths[i] * .05 * (1 - drawProgress));
   });
 
-  const movement = reducedMotion.matches
-    ? 0
-    : Math.min(scrolled * .08, 12);
-
-  bench.style.transform =
-    `translateY(calc(-50% - ${movement}px))`;
-
-  bench.style.opacity =
-    window.innerWidth <= 480 ? '.18'
-    : window.innerWidth <= 850 ? '.25'
-    : '.35';
+  // Mantém o banco visível: não reduzir a opacidade com o scroll.
+  const movement = reducedMotion.matches ? 0 : Math.min(scrolled * .08, 12);
+  bench.style.transform = `translateY(calc(-50% - ${movement}px))`;
+  bench.style.opacity = window.innerWidth <= 480 ? '.18'
+    : window.innerWidth <= 850 ? '.25' : '.35';
 
   benchFinished = drawProgress >= 1;
 }
 
 function scheduleBench() {
-
   if (benchScheduled) return;
-
   benchScheduled = true;
-
   requestAnimationFrame(now => {
     benchScheduled = false;
     paintBench(now);
@@ -1837,27 +1757,13 @@ function scheduleBench() {
 }
 
 function finishBenchOnLoad(now) {
-
   paintBench(now);
-
-  if (!benchFinished) {
-    requestAnimationFrame(finishBenchOnLoad);
-  }
+  if (!benchFinished) requestAnimationFrame(finishBenchOnLoad);
 }
 
-window.addEventListener(
-  'scroll',
-  scheduleBench,
-  { passive: true }
-);
-
+window.addEventListener('scroll', scheduleBench, { passive: true });
 window.addEventListener('resize', scheduleBench);
-
-reducedMotion.addEventListener(
-  'change',
-  scheduleBench
-);
-
+reducedMotion.addEventListener('change', scheduleBench);
 requestAnimationFrame(finishBenchOnLoad);
 
 /* SISTEMA DE POP-UPS */
@@ -1968,10 +1874,7 @@ document.addEventListener('keydown', event => {
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === last
-    ) {
+    } else if (!event.shiftKey && document.activeElement === last) {
       event.preventDefault();
       first.focus();
     }
@@ -1980,60 +1883,18 @@ document.addEventListener('keydown', event => {
 
 });
 
-/* EQUIPAS */
+/* EQUIPAS — A PREENCHER */
 
 const teams = [
-  {
-    room: "Jack The Ripper",
-    members: [
-      "Marta Alexandre",
-      "Beatriz Feliz",
-      "Rodrigo Silva",
-      "Sofia Ataíde",
-      "André Correia",
-      "Gonçalo Moreira"
-    ]
-  },
-  {
-    room: "Forbidden Temple of Montezuma",
-    members: [
-      "Rita Carvalho",
-      "Jorge Magalhães",
-      "Mariana Valente",
-      "Vanessa Mascarenhas",
-      "Carla Barbosa",
-      "António Bentes"
-    ]
-  },
-  {
-    room: "Top Secret",
-    members: [
-      "Nuno Arroja",
-      "Maria Ferreira",
-      "Miguel Almeida",
-      "Cristina Borges",
-      "Lígia Miranda"
-    ]
-  },
-  {
-    room: "War of Thrones",
-    members: [
-      "Carolina Vieira",
-      "Vanda Miranda",
-      "Simone Oliveira",
-      "Bárbara Marques",
-      "Rui Madeira"
-    ]
-  }
-].map(team => ({
-  ...team,
-  members: team.members.sort(
-    (a, b) => a.localeCompare(b, 'pt')
-  )
-}));
+  { room: "Jack The Ripper", members: ["Marta Alexandre", "Beatriz Feliz", "Rodrigo Silva", "Sofia Ataíde", "André Correia", "Gonçalo Moreira"] },
+  { room: "Forbidden Temple of Montezuma", members: ["Rita Carvalho", "Jorge Magalhães", "Mariana Valente", "Vanessa Mascarenhas", "Carla Barbosa", "António Bentes"] },
+  { room: "Top Secret", members: ["Nuno Arroja", "Maria Ferreira", "Miguel Almeida", "Cristina Borges", "Lígia Miranda"] },
+  { room: "War of Thrones", members: ["Carolina Vieira", "Vanda Miranda", "Simone Oliveira", "Bárbara Marques", "Rui Madeira"] }
+].map(team => ({ ...team, members: team.members.sort((a, b) => a.localeCompare(b, 'pt')) }));
+
+
 
 function normalizeName(name) {
-
   return name
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -2056,13 +1917,9 @@ document.getElementById('lookupForm').addEventListener(
 
       team.members.forEach(member => {
 
-        const firstName =
-          normalizeName(member).split(' ')[0];
+        const firstName = normalizeName(member).split(' ')[0];
 
-        if (
-          firstName === name ||
-          normalizeName(member) === name
-        ) {
+        if (firstName === name || normalizeName(member) === name) {
           matches.push({ team, member });
         }
 
@@ -2086,7 +1943,6 @@ document.getElementById('lookupForm').addEventListener(
 
       const members = document.createElement('div');
       members.className = 'members';
-
       members.textContent =
         'A tua equipa: ' + match.team.members.join(' · ');
 
