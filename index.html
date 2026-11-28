@@ -202,7 +202,7 @@ a {
 /* TIMELINE */
 
 .cinematic {
-  height: 650svh;
+  height: 390svh;
   position: relative;
   background: var(--black);
 }
@@ -1958,6 +1958,48 @@ const storySteps = [
 
 let scrollScheduled = false;
 
+// A navegação reage ao scroll real; só os desenhos têm inércia suave.
+let smoothGraphicProgress = null;
+let graphicFrameScheduled = false;
+
+function animateTimelineGraphics() {
+  const target = getScrollProgress();
+  if (smoothGraphicProgress === null) smoothGraphicProgress = target;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  smoothGraphicProgress = reduceMotion
+    ? target
+    : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
+
+  chapters.forEach((chapter, i) => {
+    chapter.style.setProperty(
+      '--graphic-y',
+      `${Math.round((smoothGraphicProgress - i * .3) * -120)}px`
+    );
+    chapter.style.setProperty(
+      '--graphic-rotate',
+      `${Math.round((smoothGraphicProgress - i * .3) * 8)}deg`
+    );
+    chapter.style.setProperty(
+      '--draw',
+      `${Math.round((1 - smoothGraphicProgress) * 750)}`
+    );
+  });
+
+  if (Math.abs(target - smoothGraphicProgress) > .0005) {
+    requestAnimationFrame(animateTimelineGraphics);
+  } else {
+    smoothGraphicProgress = target;
+    graphicFrameScheduled = false;
+  }
+}
+
+function scheduleTimelineGraphics() {
+  if (graphicFrameScheduled) return;
+  graphicFrameScheduled = true;
+  requestAnimationFrame(animateTimelineGraphics);
+}
+
+
 function clamp(value, min = 0, max = 1) {
   return Math.max(min, Math.min(max, value));
 }
@@ -1980,6 +2022,7 @@ function updateTimeline() {
 
   requestAnimationFrame(() => {
     const progress = getScrollProgress();
+    scheduleTimelineGraphics();
 
     let chapterIndex = 0;
 
@@ -2007,20 +2050,6 @@ function updateTimeline() {
         chapter.inert = !active;
       }
 
-      chapter.style.setProperty(
-        '--graphic-y',
-        `${Math.round((progress - i * .3) * -120)}px`
-      );
-
-      chapter.style.setProperty(
-        '--graphic-rotate',
-        `${Math.round((progress - i * .3) * 8)}deg`
-      );
-
-      chapter.style.setProperty(
-        '--draw',
-        `${Math.round((1 - progress) * 750)}`
-      );
     });
 
     ticks.forEach((tick, i) => {
