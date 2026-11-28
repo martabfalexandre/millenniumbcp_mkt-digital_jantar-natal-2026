@@ -2180,11 +2180,21 @@ function animateTimelineGraphics() {
     : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
 
   const mobileIllustrations = window.matchMedia('(max-width: 850px)').matches;
+  // No mobile, o prato continua a desenhar-se enquanto a timeline sai
+  // do ecrã, sem alterar a progressão nem as outras ilustrações.
+  const trackBounds = track.getBoundingClientRect();
+  const afterTimeline = mobileIllustrations
+    ? clamp((window.innerHeight - trackBounds.bottom) / (window.innerHeight * .85))
+    : 0;
   chapters.forEach((chapter, i) => {
     if (mobileIllustrations) {
-      chapter.style.setProperty('--graphic-y', `${Math.round((smoothGraphicProgress - i * .3) * -28)}px`);
+      const isPlate = chapter.id === 'dinner';
+      const plateContinuation = isPlate ? afterTimeline : 0;
+      chapter.style.setProperty('--graphic-y',
+        `${Math.round((smoothGraphicProgress - i * .3) * -28 - plateContinuation * 18)}px`);
       chapter.style.setProperty('--graphic-rotate', '0deg');
-      chapter.style.setProperty('--draw', `${Math.round((1 - smoothGraphicProgress) * 750)}`);
+      chapter.style.setProperty('--draw',
+        `${Math.round((1 - smoothGraphicProgress) * 750 - plateContinuation * 150)}`);
       return;
     }
     chapter.style.setProperty(
@@ -2482,7 +2492,7 @@ const benchLengths = benchPaths.map(
 );
 
 const benchStart = performance.now();
-const benchDuration = 850;
+const benchDuration = window.innerWidth <= 850 ? 1900 : 850;
 
 let benchScheduled = false;
 let benchFinished = false;
@@ -2511,7 +2521,7 @@ function paintBench(now = performance.now()) {
 
   const scrollProgress = Math.min(
     1,
-    scrolled / 60
+    scrolled / (window.innerWidth <= 850 ? 240 : 60)
   );
 
   const timeProgress = Math.min(
