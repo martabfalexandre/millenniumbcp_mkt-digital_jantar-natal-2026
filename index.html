@@ -731,7 +731,7 @@ a {
   background: #fff;
   color: var(--black);
   padding:
-    clamp(145px, 15vw, 200px)
+    clamp(72px, 7vw, 105px)
     clamp(24px, 8vw, 130px)
     110px;
   scroll-margin-top: 0;
@@ -908,7 +908,7 @@ a {
   }
 
   .mapsection {
-    padding: 145px 25px 90px;
+    padding: 78px 25px 90px;
   }
 
   .mapsection h2 {
@@ -1017,7 +1017,7 @@ a {
   }
 
   .mapsection {
-    padding: 130px 22px 85px;
+    padding: 70px 22px 85px;
   }
 
   .mapsection h2 {
@@ -2547,11 +2547,6 @@ function paintBench(now = performance.now()) {
 
   /* DESENHO INICIAL */
 
-  const scrollProgress = Math.min(
-    1,
-    scrolled / 520
-  );
-
   const timeProgress = Math.min(
     1,
     (now - benchStart) / benchDuration
@@ -2559,32 +2554,30 @@ function paintBench(now = performance.now()) {
 
   const drawProgress = reducedMotion.matches
     ? 1
-    : Math.max(scrollProgress, timeProgress);
+    : timeProgress;
 
-  // Construção progressiva: tampo, pernas desencontradas e barras.
-  // Cada traço começa num momento diferente, como as linhas do labirinto.
-  // Desenho por segmentos consecutivos: nenhum traço começa
-  // enquanto outro ainda está a surgir. Evita pontos soltos.
+  /* Traçado contínuo: segmentos ligeiramente sobrepostos no tempo.
+     A aceleração e desaceleração são globais, sem arranques bruscos
+     em cada uma das nove linhas. */
+  const easedDraw = drawProgress * drawProgress * (3 - 2 * drawProgress);
   const benchWindows = [
-    [0.00, 0.23], // tampo
-    [0.23, 0.35], // perna traseira esquerda
-    [0.35, 0.47], // perna traseira direita
-    [0.47, 0.59], // perna dianteira esquerda
-    [0.59, 0.71], // perna dianteira direita
-    [0.71, 0.78], // barra lateral esquerda
-    [0.78, 0.85], // barra traseira
-    [0.85, 0.92], // barra lateral direita
-    [0.92, 1.00]  // barra da frente
+    [0.00, 0.30], // tampo
+    [0.15, 0.48], // perna traseira esquerda
+    [0.24, 0.57], // perna traseira direita
+    [0.35, 0.69], // perna dianteira esquerda
+    [0.43, 0.77], // perna dianteira direita
+    [0.62, 0.87], // barra lateral esquerda
+    [0.68, 0.92], // barra traseira
+    [0.75, 0.97], // barra lateral direita
+    [0.79, 1.00]  // barra da frente
   ];
   benchPaths.forEach((path, i) => {
     const [start, end] = benchWindows[i] || [0, 1];
-    const t = Math.max(0, Math.min(1, (drawProgress - start) / (end - start)));
-    const eased = t * t * (3 - 2 * t);
-    path.style.strokeDashoffset = String(benchLengths[i] * (1 - eased));
-    // Um traço com comprimento quase nulo é visualizado como
-    // um ponto por causa de stroke-linecap: round.
-    // Escondemo-lo até ter comprimento suficiente para parecer linha.
-    path.style.opacity = t <= 0.075 ? '0' : String(Math.min(1, (t - .075) / .075));
+    const t = Math.max(0, Math.min(1, (easedDraw - start) / (end - start)));
+    path.style.strokeDashoffset = String(benchLengths[i] * (1 - t));
+    // As extremidades arredondadas de segmentos quase invisíveis
+    // não devem aparecer como pontos isolados.
+    path.style.opacity = t < .035 ? '0' : String(Math.min(1, (t - .035) / .055));
   });
 
   /* MINI ANIMAÇÃO DURANTE O SCROLL */
