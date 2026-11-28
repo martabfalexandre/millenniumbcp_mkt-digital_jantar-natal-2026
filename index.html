@@ -181,7 +181,7 @@ a {
   top: 50%;
   transform: translateY(-50%);
   color: var(--pink);
-  opacity: .43;
+  opacity: .52;
   pointer-events: none;
   z-index: 1;
   will-change: transform, opacity;
@@ -1511,7 +1511,7 @@ a {
             <h2>Team<br>building</h2>
 
             <p>
-              Este ano, o primeiro desafio começa antes do jantar.
+              Este ano, começamos mais cedo. Antes do jantar, temos um desafio que vai pôr à prova o nosso espírito de equipa.
             </p>
           </div>
 
@@ -1519,9 +1519,7 @@ a {
             <h2>Um Escape<br>Room</h2>
 
             <p>
-              Quatro salas. Quatro desafios diferentes.
-              Equipas escolhidas aleatoriamente, com uma missão
-              em comum: trabalhar em conjunto para encontrar a saída.
+              Quatro salas, quatro desafios diferentes e equipas escolhidas aleatoriamente. O objetivo é simples: trabalhar em conjunto para encontrar a saída antes que o tempo acabe.
             </p>
           </div>
 
@@ -1634,7 +1632,7 @@ a {
              href="https://www.instagram.com/tabernameiaporta"
              target="_blank"
              rel="noopener noreferrer">
-            Instagram ↗
+            Instagram do restaurante ↗
           </a>
 
         </div>
@@ -2370,10 +2368,10 @@ function paintBench(now = performance.now()) {
   /* OPACIDADE DINÂMICA */
 
   const baseOpacity = window.innerWidth <= 480
-    ? .23
+    ? .30
     : window.innerWidth <= 850
-      ? .32
-      : .43;
+      ? .39
+      : .52;
 
   bench.style.opacity = String(
     baseOpacity + scrollEffect * .07
