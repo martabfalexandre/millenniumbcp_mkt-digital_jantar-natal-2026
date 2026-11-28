@@ -1361,7 +1361,7 @@ a {
   /* O labirinto tem mais espaço vazio no próprio SVG.
      Aproximamo-lo ligeiramente do conteúdo, sem mexer nos outros. */
   #team .graphic {
-    top: calc(var(--mobile-graphic-top, 70%) - 16px) !important;
+    top: var(--mobile-graphic-top, 70%) !important;
   }
 }
 /* Mobile: banco com distância equilibrada em relação ao título. */
@@ -2106,10 +2106,15 @@ function positionMobileGraphics() {
     if (!content || !graphic) return;
     const visibleStep = chapter.querySelector('.story-step.active');
     const label = chapter.querySelector('.time-label');
-    const contentBottom = visibleStep
-      ? Math.max(visibleStep.getBoundingClientRect().bottom,
-                 label ? label.getBoundingClientRect().bottom : -Infinity)
-      : content.getBoundingClientRect().bottom;
+    // No Team Building, medir o conteúdo real da etapa, não a caixa fixa
+    // .story-frame (365px), que criava um vazio excessivo antes do labirinto.
+    const visibleItems = visibleStep
+      ? [...visibleStep.querySelectorAll('h2, p, .actions')]
+      : [...content.querySelectorAll('h2, p, .actions')];
+    const contentBottom = Math.max(
+      label ? label.getBoundingClientRect().bottom : -Infinity,
+      ...visibleItems.map(item => item.getBoundingClientRect().bottom)
+    );
     const chapterTop = chapter.getBoundingClientRect().top;
     // Coordenada relativa à secção, não à janela.
     graphic.style.setProperty('--mobile-graphic-top',
@@ -2383,6 +2388,30 @@ document.addEventListener('keydown', event => {
 
 const bench = document.querySelector('.hero-bench');
 const hero = document.querySelector('.hero');
+
+/* Mobile: garantir pelo menos 38px entre o texto do título e
+   o primeiro traço visível do banco, quando ocupam a mesma altura. */
+function positionMobileBench() {
+  if (!bench) return;
+  bench.style.removeProperty('right');
+  if (window.innerWidth > 480) return;
+  const heading = document.querySelector('.hero h1');
+  if (!heading) return;
+  const title = heading.getBoundingClientRect();
+  const box = bench.getBoundingClientRect();
+  // O primeiro traço do SVG começa aproximadamente em x=46/400.
+  const firstStrokeX = box.left + box.width * (46 / 400);
+  const minimumGap = 38;
+  const overlap = title.right + minimumGap - firstStrokeX;
+  if (overlap > 0) {
+    const computedRight = parseFloat(getComputedStyle(bench).right);
+    bench.style.right = `${computedRight - overlap}px`;
+  }
+}
+window.addEventListener('resize', positionMobileBench);
+window.addEventListener('load', positionMobileBench);
+document.fonts?.ready.then(positionMobileBench);
+positionMobileBench();
 
 const benchPaths = bench
   ? [...bench.querySelectorAll('.bench-lines path')]
