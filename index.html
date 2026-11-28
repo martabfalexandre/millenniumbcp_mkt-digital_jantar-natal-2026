@@ -39,8 +39,26 @@ a{color:inherit}
 @keyframes bob{50%{transform:translateY(8px)}}
 
 /* BANCO */
-.hero-bench{position:absolute;width:min(36vw,500px);height:auto;right:4%;top:50%;transform:translateY(-50%);color:var(--pink);opacity:.35;pointer-events:none;z-index:1;will-change:transform,opacity}
-.hero-bench .bench-lines{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hero-bench{
+  position:absolute;
+  width:min(30vw,425px);
+  height:auto;
+  right:0%;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--pink);
+  opacity:.35;
+  pointer-events:none;
+  z-index:1;
+  will-change:transform,opacity;
+}
+.hero-bench .bench-lines{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
 
 /* TIMELINE */
 .cinematic{height:650svh;position:relative;background:var(--black)}
@@ -216,38 +234,48 @@ html{scroll-behavior:auto}
 
 <main>
 
+<!-- ABERTURA -->
 <section class="hero" id="inicio">
   <div class="hero-content">
     <h1 class="reveal">Jantar<br>de Natal<br><em>2026</em></h1>
     <p class="date reveal">11 de dezembro · Lisboa</p>
   </div>
 
+  <!-- BANCO COM QUATRO BARRAS SIMPLES -->
   <svg class="hero-bench" viewBox="0 0 400 560"
        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g class="bench-lines" fill="none" stroke="#E41D79"
-       stroke-width="4" stroke-linecap="round"
-       stroke-linejoin="round">
-      <!-- Tampo -->
+    <g class="bench-lines" fill="none"
+       stroke="#E41D79" stroke-width="4"
+       stroke-linecap="round" stroke-linejoin="round">
+
+      <!-- Assento -->
       <path d="M72 63 L157 30 L333 42 L273 75 Z"/>
       <path d="M72 63 V85 L273 96 V75"/>
       <path d="M273 96 L333 60 V42"/>
+
       <!-- Pernas traseiras -->
       <path d="M150 93 L144 440 Q144 450 153 450 H165 Q174 450 174 440 L180 93"/>
       <path d="M288 88 L343 462 Q345 470 352 468 L358 466 Q364 464 363 458 L309 84"/>
-      <!-- Travessas -->
-      <path d="M171 276 L312 282 L316 300 L171 294 Z"/>
-      <path d="M100 315 L168 282 L171 294 L101 333 Z"/>
-      <path d="M279 315 L318 295 L323 315 L282 339 Z"/>
-      <path d="M96 318 L258 327 L260 346 L99 337 Z"/>
+
+      <!-- Quatro barras simples -->
+      <path d="M108 310 L164 285"/>
+      <path d="M174 285 L310 291"/>
+      <path d="M310 310 L275 333"/>
+      <path d="M101 330 L265 339"/>
+
       <!-- Pernas dianteiras -->
       <path d="M90 90 L51 508 Q50 516 58 516 H68 Q76 516 77 508 L129 93"/>
       <path d="M234 96 L270 524 Q271 532 279 532 H289 Q297 532 297 524 L261 99"/>
+
     </g>
   </svg>
 
-  <div class="scrollcue">EXPLORA O DIA <span aria-hidden="true">↓</span></div>
+  <div class="scrollcue">
+    EXPLORA O DIA <span aria-hidden="true">↓</span>
+  </div>
 </section>
 
+<!-- TIMELINE -->
 <div class="cinematic" id="percurso">
   <div class="sticky-stage">
 
@@ -265,17 +293,27 @@ html{scroll-behavior:auto}
       <svg class="graphic" viewBox="0 0 600 650" aria-hidden="true">
         <path d="M50 40H550V610H50V40 M130 40V140H290V210H120V310H420V160H550 M50 420H250V360H500V500H320V610 M140 500V560H230 M370 40V100 M420 280H550 M50 220H90"/>
       </svg>
+
       <div class="content">
         <div class="time-label">17H00 / GAME OVER BAIRRO ALTO</div>
+
         <div class="story-frame">
           <div class="story-step active" data-step="0">
             <h2>Team<br>building</h2>
-            <p class="intro">Este ano, o primeiro desafio começa antes do jantar.</p>
+            <p class="intro">
+              Este ano, o primeiro desafio começa antes do jantar.
+            </p>
           </div>
+
           <div class="story-step" data-step="1">
             <h2>Um Escape<br>Room</h2>
-            <p>Quatro salas. Quatro desafios diferentes. Equipas escolhidas aleatoriamente, com uma missão em comum: trabalhar em conjunto para encontrar a saída.</p>
+            <p>
+              Quatro salas. Quatro desafios diferentes.
+              Equipas escolhidas aleatoriamente, com uma missão em comum:
+              trabalhar em conjunto para encontrar a saída.
+            </p>
           </div>
+
           <div class="story-step" data-step="2">
             <h2>Com quem<br>vais escapar?</h2>
             <p>Descobre quem vai enfrentar o desafio contigo.</p>
@@ -294,11 +332,17 @@ html{scroll-behavior:auto}
       <svg class="graphic" viewBox="0 0 600 650" aria-hidden="true">
         <path d="M115 80H485L425 390Q300 450 175 390Z M300 427V545 M195 555H405 M125 190H475 M435 100L525 25 M465 55L535 115"/>
       </svg>
+
       <div class="content">
         <div class="time-label">19H00 / PURISTA</div>
         <h2>O sítio<br>do costume</h2>
-        <p class="purista-copy">Voltamos ao Purista para descontrair, brindar às conquistas e aos desafios superados ao longo deste ano.</p>
-        <p class="purista-highlight">O primeiro copo é por nossa conta</p>
+        <p class="purista-copy">
+          Voltamos ao Purista para descontrair, brindar às conquistas
+          e aos desafios superados ao longo deste ano.
+        </p>
+        <p class="purista-highlight">
+          O primeiro copo é por nossa conta
+        </p>
       </div>
     </section>
 
@@ -309,17 +353,24 @@ html{scroll-behavior:auto}
         <ellipse cx="310" cy="330" rx="125" ry="125"/>
         <path d="M90 140V545 M60 140V250Q90 285 120 250V140 M520 140V545 M500 140Q550 250 520 340"/>
       </svg>
+
       <div class="content">
         <div class="time-label">21H00 / TABERNA MEIA PORTA</div>
         <h2>Jantar</h2>
-        <p class="dinner-copy">Depois dos desafios e dos brindes, chegou a hora de terminar o dia à mesa, com boa comida e em boa companhia.</p>
+        <p class="dinner-copy">
+          Depois dos desafios e dos brindes, chegou a hora de terminar
+          o dia à mesa, com boa comida e em boa companhia.
+        </p>
+
         <div class="actions dinner-actions">
           <button class="action" type="button" id="openMenuModal">
             Descobrir o menu ↗
           </button>
           <a class="text-link"
              href="https://www.instagram.com/tabernameiaporta"
-             target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+             target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+          </a>
         </div>
       </div>
     </section>
@@ -330,6 +381,7 @@ html{scroll-behavior:auto}
 <!-- LOCALIZAÇÕES -->
 <section class="mapsection" id="mapas">
   <h2 class="reveal">O percurso</h2>
+
   <div class="maplayout">
     <div class="places reveal">
 
@@ -377,7 +429,9 @@ html{scroll-behavior:auto}
           src="https://maps.google.com/maps?q=Game%20Over%20Rua%20do%20S%C3%A9culo%204B%20Lisboa&t=&z=15&ie=UTF8&iwloc=&output=embed">
         </iframe>
       </div>
-      <div class="mapnote">Seleciona um local para atualizar o mapa.</div>
+      <div class="mapnote">
+        Seleciona um local para atualizar o mapa.
+      </div>
     </div>
   </div>
 </section>
@@ -399,15 +453,24 @@ html{scroll-behavior:auto}
   <div class="modal-card">
     <button class="modal-close" id="closeTeamModal"
             type="button" aria-label="Fechar">×</button>
+
     <div class="modal-kicker">GAME OVER / 17H00</div>
     <h2 id="modalTitle">Descobre a tua equipa</h2>
-    <p>Escreve o teu nome para descobrir a sala e os colegas que vão enfrentar o desafio contigo.</p>
+
+    <p>
+      Escreve o teu nome para descobrir a sala e os colegas
+      que vão enfrentar o desafio contigo.
+    </p>
+
     <form id="lookupForm">
       <label for="personName">NOME</label>
       <input id="personName" type="text" autocomplete="name"
              placeholder="O teu nome" maxlength="80" required>
-      <button class="action" type="submit">Revelar equipa ↗</button>
+      <button class="action" type="submit">
+        Revelar equipa ↗
+      </button>
     </form>
+
     <div class="team-result" id="teamResult"
          role="status" aria-live="polite"></div>
   </div>
@@ -420,6 +483,7 @@ html{scroll-behavior:auto}
   <div class="modal-card menu-modal-card">
     <button class="modal-close" id="closeMenuModal"
             type="button" aria-label="Fechar menu">×</button>
+
     <div class="modal-kicker">TABERNA MEIA PORTA</div>
     <h2 id="menuModalTitle">O menu</h2>
 
@@ -450,7 +514,9 @@ html{scroll-behavior:auto}
       <p>Água à descrição</p>
     </div>
 
-    <p class="menu-note">Os pratos serão servidos ao centro, para partilhar.</p>
+    <p class="menu-note">
+      Os pratos serão servidos ao centro, para partilhar.
+    </p>
   </div>
 </div>
 
@@ -458,11 +524,16 @@ html{scroll-behavior:auto}
 /* REVEAL GERAL */
 const observer = new IntersectionObserver(
   entries => entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
   }),
-  {threshold:.12}
+  { threshold: .12 }
 );
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.reveal').forEach(
+  el => observer.observe(el)
+);
 
 /* TIMELINE */
 const chapters = [
@@ -470,238 +541,371 @@ const chapters = [
   document.getElementById('purista'),
   document.getElementById('dinner')
 ];
+
 const ticks = [...document.querySelectorAll('.tick')];
 const track = document.getElementById('percurso');
 const rail = document.querySelector('.timeline-rail');
 const storySteps = [...document.querySelectorAll('.story-step')];
+
 let scrollScheduled = false;
 
-function clamp(value,min=0,max=1){
-  return Math.max(min,Math.min(max,value));
+function clamp(value, min = 0, max = 1) {
+  return Math.max(min, Math.min(max, value));
 }
 
-function getScrollProgress(){
+function getScrollProgress() {
   const bounds = track.getBoundingClientRect();
-  const distance = Math.max(1,track.offsetHeight-window.innerHeight);
-  return clamp(-bounds.top/distance);
+  const distance = Math.max(
+    1,
+    track.offsetHeight - window.innerHeight
+  );
+  return clamp(-bounds.top / distance);
 }
 
-function updateTimeline(){
-  if(scrollScheduled)return;
-  scrollScheduled=true;
+function updateTimeline() {
+  if (scrollScheduled) return;
+  scrollScheduled = true;
 
-  requestAnimationFrame(()=>{
-    const progress=getScrollProgress();
-    let chapterIndex=0;
-    if(progress>=.80)chapterIndex=2;
-    else if(progress>=.60)chapterIndex=1;
+  requestAnimationFrame(() => {
+    const progress = getScrollProgress();
 
-    chapters.forEach((chapter,i)=>{
-      const active=i===chapterIndex;
-      chapter.classList.toggle('is-active',active);
-      chapter.classList.toggle('is-exiting',i===chapterIndex-1);
-      chapter.setAttribute('aria-hidden',active?'false':'true');
-      if('inert' in chapter)chapter.inert=!active;
-      chapter.style.setProperty('--graphic-y',
-        `${Math.round((progress-i*.3)*-120)}px`);
-      chapter.style.setProperty('--graphic-rotate',
-        `${Math.round((progress-i*.3)*8)}deg`);
-      chapter.style.setProperty('--draw',
-        `${Math.round((1-progress)*750)}`);
+    let chapterIndex = 0;
+    if (progress >= .80) chapterIndex = 2;
+    else if (progress >= .60) chapterIndex = 1;
+
+    chapters.forEach((chapter, i) => {
+      const active = i === chapterIndex;
+
+      chapter.classList.toggle('is-active', active);
+      chapter.classList.toggle(
+        'is-exiting',
+        i === chapterIndex - 1
+      );
+
+      chapter.setAttribute(
+        'aria-hidden',
+        active ? 'false' : 'true'
+      );
+
+      if ('inert' in chapter) {
+        chapter.inert = !active;
+      }
+
+      chapter.style.setProperty(
+        '--graphic-y',
+        `${Math.round((progress - i * .3) * -120)}px`
+      );
+
+      chapter.style.setProperty(
+        '--graphic-rotate',
+        `${Math.round((progress - i * .3) * 8)}deg`
+      );
+
+      chapter.style.setProperty(
+        '--draw',
+        `${Math.round((1 - progress) * 750)}`
+      );
     });
 
-    ticks.forEach((tick,i)=>{
-      tick.classList.toggle('active',i===chapterIndex);
-      tick.setAttribute('aria-current',
-        i===chapterIndex?'step':'false');
+    ticks.forEach((tick, i) => {
+      tick.classList.toggle(
+        'active',
+        i === chapterIndex
+      );
+
+      tick.setAttribute(
+        'aria-current',
+        i === chapterIndex ? 'step' : 'false'
+      );
     });
 
-    rail.classList.toggle('light-rail',chapterIndex!==1);
+    rail.classList.toggle(
+      'light-rail',
+      chapterIndex !== 1
+    );
 
-    const inner=rail.querySelector('.rail-inner');
-    const fill=document.getElementById('railFill');
-    const dotSize=parseFloat(
+    const inner = rail.querySelector('.rail-inner');
+    const fill = document.getElementById('railFill');
+
+    const dotSize = parseFloat(
       getComputedStyle(inner).getPropertyValue('--dot-size')
-    )||29;
-    const availableLineHeight=inner.offsetHeight-20-dotSize;
-    fill.style.height=`${availableLineHeight*progress}px`;
+    ) || 29;
 
-    let stepIndex=0;
-    if(progress>=.40)stepIndex=2;
-    else if(progress>=.20)stepIndex=1;
+    const availableLineHeight =
+      inner.offsetHeight - 20 - dotSize;
 
-    storySteps.forEach((step,i)=>{
-      step.classList.toggle('active',i===stepIndex);
-      step.classList.toggle('exit',i===stepIndex-1);
-      if('inert' in step)step.inert=i!==stepIndex;
+    fill.style.height =
+      `${availableLineHeight * progress}px`;
+
+    let stepIndex = 0;
+
+    if (progress >= .40) stepIndex = 2;
+    else if (progress >= .20) stepIndex = 1;
+
+    storySteps.forEach((step, i) => {
+      step.classList.toggle(
+        'active',
+        i === stepIndex
+      );
+
+      step.classList.toggle(
+        'exit',
+        i === stepIndex - 1
+      );
+
+      if ('inert' in step) {
+        step.inert = i !== stepIndex;
+      }
     });
 
-    scrollScheduled=false;
+    scrollScheduled = false;
   });
 }
 
-window.addEventListener('scroll',updateTimeline,{passive:true});
-window.addEventListener('resize',updateTimeline);
+window.addEventListener(
+  'scroll',
+  updateTimeline,
+  { passive: true }
+);
+
+window.addEventListener('resize', updateTimeline);
 updateTimeline();
 
 /* TIMELINE CLICÁVEL */
-ticks.forEach(tick=>{
-  tick.addEventListener('click',()=>{
-    const index=Number(tick.dataset.index);
-    const trackTop=window.scrollY+track.getBoundingClientRect().top;
-    const distance=Math.max(1,track.offsetHeight-window.innerHeight);
-    const destinations=[.03,.68,.88];
+ticks.forEach(tick => {
+  tick.addEventListener('click', () => {
+    const index = Number(tick.dataset.index);
+
+    const trackTop =
+      window.scrollY + track.getBoundingClientRect().top;
+
+    const distance = Math.max(
+      1,
+      track.offsetHeight - window.innerHeight
+    );
+
+    const destinations = [.03, .68, .88];
+
     window.scrollTo({
-      top:trackTop+distance*destinations[index],
-      behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ?'auto':'smooth'
+      top: trackTop + distance * destinations[index],
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'auto' : 'smooth'
     });
   });
 });
 
 /* BANCO: 95% VISÍVEL + FINAL EM 0,85 SEGUNDOS */
-const bench=document.querySelector('.hero-bench');
-const hero=document.querySelector('.hero');
-const benchPaths=bench
-  ?[...bench.querySelectorAll('.bench-lines path')]
-  :[];
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const benchLengths=benchPaths.map(path=>path.getTotalLength());
-const benchStart=performance.now();
-const benchDuration=850;
-let benchScheduled=false;
-let benchFinished=false;
+const bench = document.querySelector('.hero-bench');
+const hero = document.querySelector('.hero');
 
-benchPaths.forEach((path,i)=>{
-  const length=benchLengths[i];
-  path.style.strokeDasharray=`${length} ${length}`;
-  path.style.strokeDashoffset=reducedMotion.matches
-    ?'0':String(length*.05);
+const benchPaths = bench
+  ? [...bench.querySelectorAll('.bench-lines path')]
+  : [];
+
+const reducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+);
+
+const benchLengths = benchPaths.map(
+  path => path.getTotalLength()
+);
+
+const benchStart = performance.now();
+const benchDuration = 850;
+
+let benchScheduled = false;
+let benchFinished = false;
+
+benchPaths.forEach((path, i) => {
+  const length = benchLengths[i];
+
+  path.style.strokeDasharray =
+    `${length} ${length}`;
+
+  path.style.strokeDashoffset =
+    reducedMotion.matches
+      ? '0'
+      : String(length * .05);
 });
 
-function paintBench(now=performance.now()){
-  if(!bench||!hero)return;
+function paintBench(now = performance.now()) {
+  if (!bench || !hero) return;
 
-  const scrolled=Math.max(0,-hero.getBoundingClientRect().top);
-  const scrollProgress=Math.min(1,scrolled/60);
-  const timeProgress=Math.min(1,(now-benchStart)/benchDuration);
-  const drawProgress=reducedMotion.matches
-    ?1:Math.max(scrollProgress,timeProgress);
+  const scrolled = Math.max(
+    0,
+    -hero.getBoundingClientRect().top
+  );
 
-  benchPaths.forEach((path,i)=>{
-    path.style.strokeDashoffset=String(
-      benchLengths[i]*.05*(1-drawProgress)
+  const scrollProgress = Math.min(
+    1,
+    scrolled / 60
+  );
+
+  const timeProgress = Math.min(
+    1,
+    (now - benchStart) / benchDuration
+  );
+
+  const drawProgress = reducedMotion.matches
+    ? 1
+    : Math.max(scrollProgress, timeProgress);
+
+  benchPaths.forEach((path, i) => {
+    path.style.strokeDashoffset = String(
+      benchLengths[i] * .05 * (1 - drawProgress)
     );
   });
 
-  const movement=reducedMotion.matches
-    ?0:Math.min(scrolled*.08,12);
+  const movement = reducedMotion.matches
+    ? 0
+    : Math.min(scrolled * .08, 12);
 
-  bench.style.transform=
+  bench.style.transform =
     `translateY(calc(-50% - ${movement}px))`;
 
-  bench.style.opacity=window.innerWidth<=480
-    ?'.18':window.innerWidth<=850?'.25':'.35';
+  bench.style.opacity =
+    window.innerWidth <= 480
+      ? '.18'
+      : window.innerWidth <= 850
+        ? '.25'
+        : '.35';
 
-  benchFinished=drawProgress>=1;
+  benchFinished = drawProgress >= 1;
 }
 
-function scheduleBench(){
-  if(benchScheduled)return;
-  benchScheduled=true;
-  requestAnimationFrame(now=>{
-    benchScheduled=false;
+function scheduleBench() {
+  if (benchScheduled) return;
+
+  benchScheduled = true;
+
+  requestAnimationFrame(now => {
+    benchScheduled = false;
     paintBench(now);
   });
 }
 
-function finishBenchOnLoad(now){
+function finishBenchOnLoad(now) {
   paintBench(now);
-  if(!benchFinished)requestAnimationFrame(finishBenchOnLoad);
+
+  if (!benchFinished) {
+    requestAnimationFrame(finishBenchOnLoad);
+  }
 }
 
-window.addEventListener('scroll',scheduleBench,{passive:true});
-window.addEventListener('resize',scheduleBench);
-reducedMotion.addEventListener('change',scheduleBench);
+window.addEventListener(
+  'scroll',
+  scheduleBench,
+  { passive: true }
+);
+
+window.addEventListener('resize', scheduleBench);
+
+reducedMotion.addEventListener(
+  'change',
+  scheduleBench
+);
+
 requestAnimationFrame(finishBenchOnLoad);
 
 /* SISTEMA DE POP-UPS */
-let activeModal=null;
-let previousFocus=null;
+let activeModal = null;
+let previousFocus = null;
 
-function openModal(modal){
-  previousFocus=document.activeElement;
-  activeModal=modal;
+function openModal(modal) {
+  previousFocus = document.activeElement;
+  activeModal = modal;
+
   modal.classList.add('open');
-  modal.setAttribute('aria-hidden','false');
+  modal.setAttribute('aria-hidden', 'false');
+
   document.body.classList.add('modal-open');
-  const closeButton=modal.querySelector('.modal-close');
-  setTimeout(()=>closeButton.focus(),100);
+
+  const closeButton =
+    modal.querySelector('.modal-close');
+
+  setTimeout(() => closeButton.focus(), 100);
 }
 
-function closeModal(modal){
-  if(!modal)return;
+function closeModal(modal) {
+  if (!modal) return;
+
   modal.classList.remove('open');
-  modal.setAttribute('aria-hidden','true');
+  modal.setAttribute('aria-hidden', 'true');
+
   document.body.classList.remove('modal-open');
-  activeModal=null;
-  if(previousFocus&&previousFocus.isConnected){
+  activeModal = null;
+
+  if (previousFocus && previousFocus.isConnected) {
     previousFocus.focus();
   }
 }
 
 /* POP-UP EQUIPAS */
-const teamModal=document.getElementById('teamModal');
-const nameInput=document.getElementById('personName');
-const teamResult=document.getElementById('teamResult');
+const teamModal = document.getElementById('teamModal');
+const nameInput = document.getElementById('personName');
+const teamResult = document.getElementById('teamResult');
 
-document.getElementById('openTeamModal').addEventListener('click',()=>{
-  nameInput.value='';
-  teamResult.classList.remove('show');
-  teamResult.replaceChildren();
-  openModal(teamModal);
-});
+document.getElementById('openTeamModal')
+  .addEventListener('click', () => {
+    nameInput.value = '';
+    teamResult.classList.remove('show');
+    teamResult.replaceChildren();
+    openModal(teamModal);
+  });
 
 /* POP-UP MENU */
-const menuModal=document.getElementById('menuModal');
-document.getElementById('openMenuModal').addEventListener(
-  'click',()=>openModal(menuModal)
-);
+const menuModal = document.getElementById('menuModal');
+
+document.getElementById('openMenuModal')
+  .addEventListener('click', () => {
+    openModal(menuModal);
+  });
 
 /* FECHAR POP-UPS */
-document.querySelectorAll('.modal').forEach(modal=>{
-  modal.querySelector('.modal-close').addEventListener(
-    'click',()=>closeModal(modal)
-  );
-  modal.addEventListener('click',event=>{
-    if(event.target===modal)closeModal(modal);
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.querySelector('.modal-close')
+    .addEventListener('click', () => {
+      closeModal(modal);
+    });
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) {
+      closeModal(modal);
+    }
   });
 });
 
-document.addEventListener('keydown',event=>{
-  if(!activeModal)return;
+document.addEventListener('keydown', event => {
+  if (!activeModal) return;
 
-  if(event.key==='Escape'){
+  if (event.key === 'Escape') {
     closeModal(activeModal);
     return;
   }
 
-  if(event.key==='Tab'){
-    const focusable=[
+  if (event.key === 'Tab') {
+    const focusable = [
       ...activeModal.querySelectorAll(
         'button:not([disabled]), input:not([disabled]), a[href]'
       )
-    ].filter(element=>element.getClientRects().length);
+    ].filter(element => element.getClientRects().length);
 
-    if(!focusable.length)return;
+    if (!focusable.length) return;
 
-    const first=focusable[0];
-    const last=focusable[focusable.length-1];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
 
-    if(event.shiftKey&&document.activeElement===first){
+    if (
+      event.shiftKey &&
+      document.activeElement === first
+    ) {
       event.preventDefault();
       last.focus();
-    }else if(!event.shiftKey&&document.activeElement===last){
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === last
+    ) {
       event.preventDefault();
       first.focus();
     }
@@ -709,109 +913,137 @@ document.addEventListener('keydown',event=>{
 });
 
 /* EQUIPAS */
-const teams=[
+const teams = [
   {
-    room:"Jack The Ripper",
-    members:[
-      "Marta Alexandre","Beatriz Feliz","Rodrigo Silva",
-      "Sofia Ataíde","André Correia","Gonçalo Moreira"
+    room: "Jack The Ripper",
+    members: [
+      "Marta Alexandre",
+      "Beatriz Feliz",
+      "Rodrigo Silva",
+      "Sofia Ataíde",
+      "André Correia",
+      "Gonçalo Moreira"
     ]
   },
   {
-    room:"Forbidden Temple of Montezuma",
-    members:[
-      "Rita Carvalho","Jorge Magalhães","Mariana Valente",
-      "Vanessa Mascarenhas","Carla Barbosa","António Bentes"
+    room: "Forbidden Temple of Montezuma",
+    members: [
+      "Rita Carvalho",
+      "Jorge Magalhães",
+      "Mariana Valente",
+      "Vanessa Mascarenhas",
+      "Carla Barbosa",
+      "António Bentes"
     ]
   },
   {
-    room:"Top Secret",
-    members:[
-      "Nuno Arroja","Maria Ferreira","Miguel Almeida",
-      "Cristina Borges","Lígia Miranda"
+    room: "Top Secret",
+    members: [
+      "Nuno Arroja",
+      "Maria Ferreira",
+      "Miguel Almeida",
+      "Cristina Borges",
+      "Lígia Miranda"
     ]
   },
   {
-    room:"War of Thrones",
-    members:[
-      "Carolina Vieira","Vanda Miranda","Simone Oliveira",
-      "Bárbara Marques","Rui Madeira"
+    room: "War of Thrones",
+    members: [
+      "Carolina Vieira",
+      "Vanda Miranda",
+      "Simone Oliveira",
+      "Bárbara Marques",
+      "Rui Madeira"
     ]
   }
-].map(team=>({
+].map(team => ({
   ...team,
-  members:team.members.sort((a,b)=>a.localeCompare(b,'pt'))
+  members: team.members.sort(
+    (a, b) => a.localeCompare(b, 'pt')
+  )
 }));
 
-function normalizeName(name){
+function normalizeName(name) {
   return name
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[\u0300-\u036f]/g, '')
     .trim()
     .toLowerCase()
-    .replace(/\s+/g,' ');
+    .replace(/\s+/g, ' ');
 }
 
-document.getElementById('lookupForm').addEventListener('submit',event=>{
-  event.preventDefault();
+document.getElementById('lookupForm')
+  .addEventListener('submit', event => {
+    event.preventDefault();
 
-  const name=normalizeName(nameInput.value);
-  const matches=[];
+    const name = normalizeName(nameInput.value);
+    const matches = [];
 
-  teams.forEach(team=>{
-    team.members.forEach(member=>{
-      const firstName=normalizeName(member).split(' ')[0];
-      if(firstName===name||normalizeName(member)===name){
-        matches.push({team,member});
-      }
+    teams.forEach(team => {
+      team.members.forEach(member => {
+        const firstName =
+          normalizeName(member).split(' ')[0];
+
+        if (
+          firstName === name ||
+          normalizeName(member) === name
+        ) {
+          matches.push({ team, member });
+        }
+      });
     });
+
+    teamResult.replaceChildren();
+    teamResult.classList.add('show');
+
+    if (matches.length === 1) {
+      const match = matches[0];
+
+      const title = document.createElement('strong');
+      title.textContent = match.team.room;
+
+      const description = document.createElement('p');
+      description.textContent =
+        'Esta é a tua sala. Agora só falta encontrar a saída.';
+
+      const members = document.createElement('div');
+      members.className = 'members';
+      members.textContent =
+        'A tua equipa: ' + match.team.members.join(' · ');
+
+      teamResult.append(title, description, members);
+
+    } else if (matches.length > 1) {
+      const message = document.createElement('p');
+
+      message.textContent =
+        'Há mais do que uma pessoa com esse primeiro nome. ' +
+        'Escreve o teu nome e apelido.';
+
+      teamResult.append(message);
+
+    } else {
+      const message = document.createElement('p');
+
+      message.textContent =
+        'Não encontrámos esse nome. ' +
+        'Confirma a escrita e tenta novamente.';
+
+      teamResult.append(message);
+    }
   });
 
-  teamResult.replaceChildren();
-  teamResult.classList.add('show');
-
-  if(matches.length===1){
-    const match=matches[0];
-    const title=document.createElement('strong');
-    title.textContent=match.team.room;
-
-    const description=document.createElement('p');
-    description.textContent=
-      'Esta é a tua sala. Agora só falta encontrar a saída.';
-
-    const members=document.createElement('div');
-    members.className='members';
-    members.textContent=
-      'A tua equipa: '+match.team.members.join(' · ');
-
-    teamResult.append(title,description,members);
-
-  }else if(matches.length>1){
-    const message=document.createElement('p');
-    message.textContent=
-      'Há mais do que uma pessoa com esse primeiro nome. Escreve o teu nome e apelido.';
-    teamResult.append(message);
-
-  }else{
-    const message=document.createElement('p');
-    message.textContent=teams.length===0
-      ?'As equipas ainda estão a ser preparadas. Volta em breve.'
-      :'Não encontrámos esse nome. Confirma a escrita e tenta novamente.';
-    teamResult.append(message);
-  }
-});
-
 /* GOOGLE MAPS */
-const maps={
-  game:[
+const maps = {
+  game: [
     'Game Over Rua do Século 4B Lisboa',
     'Game Over'
   ],
-  purista:[
+  purista: [
     'Purista Rua Nova da Trindade 16C Lisboa',
     'Purista'
   ],
-  meia:[
+  meia: [
     'Taberna Meia Porta Travessa do Alcaide 22A Lisboa',
     'Taberna Meia Porta'
   ]
@@ -819,31 +1051,39 @@ const maps={
 
 let mapChangeTimer;
 
-document.querySelectorAll('[data-place]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('[data-place]').forEach(item=>{
-      item.classList.remove('selected');
+document.querySelectorAll('[data-place]')
+  .forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-place]')
+        .forEach(item => {
+          item.classList.remove('selected');
+        });
+
+      button.classList.add('selected');
+
+      const [query, label] =
+        maps[button.dataset.place];
+
+      const frame =
+        document.getElementById('mapFrame');
+
+      clearTimeout(mapChangeTimer);
+      frame.classList.add('changing');
+
+      mapChangeTimer = setTimeout(() => {
+        frame.src =
+          'https://maps.google.com/maps?q=' +
+          encodeURIComponent(query) +
+          '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+
+        frame.title =
+          'Localização de ' + label + ' no Google Maps';
+
+        frame.classList.remove('changing');
+      }, 220);
     });
-
-    button.classList.add('selected');
-
-    const [query,label]=maps[button.dataset.place];
-    const frame=document.getElementById('mapFrame');
-
-    clearTimeout(mapChangeTimer);
-    frame.classList.add('changing');
-
-    mapChangeTimer=setTimeout(()=>{
-      frame.src=
-        'https://maps.google.com/maps?q='+
-        encodeURIComponent(query)+
-        '&t=&z=15&ie=UTF8&iwloc=&output=embed';
-
-      frame.title='Localização de '+label+' no Google Maps';
-      frame.classList.remove('changing');
-    },220);
   });
-});
 </script>
+
 </body>
 </html>
