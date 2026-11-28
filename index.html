@@ -2045,7 +2045,6 @@ function scheduleMobileGraphicPosition() {
     positionMobileGraphics();
   });
 }
-window.addEventListener('scroll', scheduleMobileGraphicPosition, { passive: true });
 window.addEventListener('resize', scheduleMobileGraphicPosition);
 window.addEventListener('load', scheduleMobileGraphicPosition);
 document.fonts?.ready.then(scheduleMobileGraphicPosition);
@@ -2096,6 +2095,8 @@ let smoothGraphicProgress = null;
 let graphicFrameScheduled = false;
 
 /* Posiciona cada ilustração 32px abaixo do conteúdo efetivamente visível.
+   A posição só é recalculada ao carregar/redimensionar, não durante o scroll,
+   para preservar a composição fixa e a animação do desenho.
    No Team Building, mede apenas a etapa ativa (não o story-frame inteiro).
    Só atua no mobile; o desktop mantém os estilos e movimentos originais. */
 function positionMobileGraphics() {
@@ -2190,7 +2191,6 @@ function updateTimeline() {
   requestAnimationFrame(() => {
     const progress = getScrollProgress();
     scheduleTimelineGraphics();
-    scheduleMobileGraphicPosition();
 
     let chapterIndex = 0;
 
@@ -2401,7 +2401,7 @@ function positionMobileBench() {
   const box = bench.getBoundingClientRect();
   // O primeiro traço do SVG começa aproximadamente em x=46/400.
   const firstStrokeX = box.left + box.width * (46 / 400);
-  const minimumGap = 38;
+  const minimumGap = 34;
   const overlap = title.right + minimumGap - firstStrokeX;
   if (overlap > 0) {
     const computedRight = parseFloat(getComputedStyle(bench).right);
