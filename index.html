@@ -1638,7 +1638,7 @@ const headerParts = siteHeader
    contentores grandes nem capítulos inativos. */
 const headerOverlapTargets = [
   ...document.querySelectorAll(
-    '.hero h1, .hero .date, .scrollcue, ' +
+    '.hero h1, .hero .date, .scrollcue, .tick, ' +
     '.chapter .time-label, .chapter h2, .chapter p, ' +
     '.chapter .actions .action, .chapter .actions .text-link, ' +
     '.mapsection h2, .place button, .place p, .place a, ' +
@@ -1695,7 +1695,7 @@ function checkHeaderOverlap() {
     if (bounds.bottom < 0 || bounds.top > window.innerHeight) return false;
     if (!headerRects.some(header => rectsIntersect(header, bounds))) return false;
 
-    const isControl = element.matches('button, a:not(.brand)');
+    const isControl = element.matches('button, a:not(.brand), .tick');
     const contentRects = isControl
       ? [bounds]
       : visibleTextRects(element);
