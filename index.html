@@ -1204,6 +1204,54 @@ a {
   }
 }
 
+
+/* Indicação de navegação: apenas durante a timeline. */
+.timeline-scroll-hint {
+  position: absolute;
+  z-index: 30;
+  bottom: clamp(18px, 3.2svh, 36px);
+  left: calc(50% + 45px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #08090b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: .8;
+  transition: color .35s ease, opacity .35s ease;
+}
+.timeline-scroll-hint.on-dark { color: #fff; }
+.timeline-scroll-hint.is-finished { opacity: 0; }
+.timeline-scroll-hint .hint-arrow {
+  font-size: 22px;
+  line-height: 1;
+  animation: timelineHintMove 1.8s ease-in-out infinite;
+}
+@keyframes timelineHintMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+@media (max-width: 850px) {
+  .timeline-scroll-hint { left: calc(50% + 42px); }
+}
+@media (max-width: 480px) {
+  .timeline-scroll-hint {
+    left: calc(50% + 34px);
+    bottom: 17px;
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-scroll-hint .hint-arrow { animation: none; }
+}
+
 </style>
 </head>
 
@@ -1348,6 +1396,11 @@ a {
         </button>
       </div>
     </nav>
+
+    <div class="timeline-scroll-hint" id="timelineScrollHint" aria-hidden="true">
+      <span>DESLIZA PARA CONTINUAR</span>
+      <span class="hint-arrow">↓</span>
+    </div>
 
     <!-- TEAM BUILDING -->
 
@@ -1972,6 +2025,12 @@ function updateTimeline() {
       'light-rail',
       chapterIndex !== 1
     );
+
+    const scrollHint = document.getElementById('timelineScrollHint');
+    if (scrollHint) {
+      scrollHint.classList.toggle('on-dark', chapterIndex === 1);
+      scrollHint.classList.toggle('is-finished', progress >= .98);
+    }
 
     const inner = rail.querySelector('.rail-inner');
     const fill = document.getElementById('railFill');
