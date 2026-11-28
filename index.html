@@ -1266,6 +1266,55 @@ a {
   }
 }
 
+
+/* COMPOSIÇÃO DAS ILUSTRAÇÕES EXCLUSIVA PARA MOBILE/TABLET.
+   O CSS desktop e a animação desktop permanecem intocados. */
+@media (max-width: 850px) {
+  .chapter .content {
+    top: clamp(125px, 19svh, 245px);
+  }
+  .chapter .graphic,
+  .chapter.white .graphic {
+    position: absolute;
+    top: auto;
+    bottom: 7%;
+    right: 2%;
+    width: min(58vw, 345px);
+    max-height: 39svh;
+    opacity: .14;
+    transform: none !important;
+    transition: none !important;
+  }
+  #purista .graphic {
+    width: min(58vw, 340px);
+    right: 4%;
+    bottom: 6%;
+    opacity: .19;
+  }
+  #dinner .graphic {
+    width: min(63vw, 365px);
+    right: 1%;
+    bottom: 5%;
+    opacity: .12;
+  }
+  #team .graphic {
+    width: min(61vw, 360px);
+    right: 1%;
+    bottom: 5%;
+    opacity: .12;
+  }
+}
+@media (max-width: 480px) {
+  .chapter .content {
+    top: clamp(125px, 18svh, 205px);
+  }
+  .chapter .graphic,
+  .chapter.white .graphic {
+    max-height: 36svh;
+    bottom: 8%;
+  }
+}
+
 </style>
 </head>
 
@@ -1970,7 +2019,14 @@ function animateTimelineGraphics() {
     ? target
     : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
 
+  const mobileIllustrations = window.matchMedia('(max-width: 850px)').matches;
   chapters.forEach((chapter, i) => {
+    if (mobileIllustrations) {
+      chapter.style.setProperty('--graphic-y', '0px');
+      chapter.style.setProperty('--graphic-rotate', '0deg');
+      chapter.style.setProperty('--draw', `${Math.round((1 - smoothGraphicProgress) * 750)}`);
+      return;
+    }
     chapter.style.setProperty(
       '--graphic-y',
       `${Math.round((smoothGraphicProgress - i * .3) * -120)}px`
