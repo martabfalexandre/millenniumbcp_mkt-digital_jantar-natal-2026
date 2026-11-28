@@ -202,7 +202,7 @@ a {
 /* TIMELINE */
 
 .cinematic {
-  height: 390svh;
+  height: 330svh;
   position: relative;
   background: var(--black);
 }
@@ -877,7 +877,7 @@ a {
   }
 
   .cinematic {
-    height: 610svh;
+    height: 360svh;
   }
 
   .timeline-rail {
@@ -2086,7 +2086,7 @@ function updateTimeline() {
       inner.offsetHeight - 20 - dotSize;
 
     // A linha só alcança cada bola quando começa o capítulo seguinte.
-    // Team Building: 0–60% do scroll -> primeira metade da linha.
+    // Team Building: 0–60% do percurso -> primeira metade da linha.
     // Purista: 60–80% -> segunda metade; Jantar: linha completa.
     const railProgress = progress < .60
       ? (progress / .60) * .5
@@ -2162,6 +2162,48 @@ ticks.forEach(tick => {
         '(prefers-reduced-motion: reduce)'
       ).matches ? 'auto' : 'smooth'
     });
+  });
+});
+
+/* NAVEGAÇÃO POR ETAPAS COM AS SETAS DO TECLADO
+   Cinco momentos: três revelações do Team Building, Purista e Jantar.
+   Mantém as animações dependentes do scroll e evita dezenas de toques. */
+const timelineStops = [.015, .215, .415, .615, .815];
+let lastTimelineKeyTime = 0;
+
+document.addEventListener('keydown', event => {
+  if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.repeat || activeModal) return;
+  const focused = document.activeElement;
+  if (focused && focused.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+
+  const bounds = track.getBoundingClientRect();
+  const insideTimeline = bounds.top <= 0 && bounds.bottom >= window.innerHeight;
+  if (!insideTimeline) return;
+
+  const now = performance.now();
+  if (now - lastTimelineKeyTime < 340) {
+    event.preventDefault();
+    return;
+  }
+
+  const progress = getScrollProgress();
+  const down = event.key === 'ArrowDown';
+  const epsilon = .012;
+  const next = down
+    ? timelineStops.find(stop => stop > progress + epsilon)
+    : [...timelineStops].reverse().find(stop => stop < progress - epsilon);
+
+  // Nas extremidades, devolve o controlo ao scroll normal.
+  if (next === undefined) return;
+  event.preventDefault();
+  lastTimelineKeyTime = now;
+  const trackTop = window.scrollY + bounds.top;
+  const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+  window.scrollTo({
+    top: trackTop + distance * next,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   });
 });
 
