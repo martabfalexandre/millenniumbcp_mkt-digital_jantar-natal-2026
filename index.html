@@ -1706,7 +1706,36 @@ function checkHeaderOverlap() {
     );
   });
 
-  siteHeader.classList.toggle('is-obstructed', overlap);
+  /* A linha vertical da timeline também não pode atravessar o logótipo.
+     A linha é desenhada com ::before e .rail-fill, por isso não é
+     detetada pela verificação normal de texto e botões. */
+  let railLineOverlap = false;
+  const railInner = document.querySelector('.rail-inner');
+  const stickyStage = document.querySelector('.sticky-stage');
+
+  if (railInner && stickyStage) {
+    const stageRect = stickyStage.getBoundingClientRect();
+    const innerRect = railInner.getBoundingClientRect();
+    const dotSize = parseFloat(
+      getComputedStyle(railInner).getPropertyValue('--dot-size')
+    ) || 29;
+
+    const lineX = innerRect.left + dotSize / 2;
+    const lineTop = innerRect.top + 10 + dotSize / 2;
+    const lineBottom = innerRect.bottom - 10 - dotSize / 2;
+
+    const stageVisible =
+      stageRect.bottom > 0 && stageRect.top < window.innerHeight;
+
+    railLineOverlap = stageVisible && headerRects.some(header =>
+      lineX >= header.left - 5 &&
+      lineX <= header.right + 5 &&
+      lineTop < header.bottom + 5 &&
+      lineBottom > header.top - 5
+    );
+  }
+
+  siteHeader.classList.toggle('is-obstructed', overlap || railLineOverlap);
 }
 
 let headerCheckScheduled = false;
