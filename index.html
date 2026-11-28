@@ -2056,8 +2056,17 @@ function updateTimeline() {
     const availableLineHeight =
       inner.offsetHeight - 20 - dotSize;
 
+    // A linha só alcança cada bola quando começa o capítulo seguinte.
+    // Team Building: 0–60% do scroll -> primeira metade da linha.
+    // Purista: 60–80% -> segunda metade; Jantar: linha completa.
+    const railProgress = progress < .60
+      ? (progress / .60) * .5
+      : progress < .80
+        ? .5 + ((progress - .60) / .20) * .5
+        : 1;
+
     fill.style.height =
-      `${availableLineHeight * progress}px`;
+      `${availableLineHeight * clamp(railProgress)}px`;
 
     let stepIndex = 0;
 
