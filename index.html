@@ -1102,6 +1102,108 @@ a {
   }
 }
 
+
+/* MOBILE / TABLET — COMPOSIÇÃO CONSISTENTE DOS CAPÍTULOS
+   O desktop (a partir de 851px) mantém-se inalterado. */
+@media (max-width: 850px) {
+  .chapter {
+    align-items: flex-start;
+  }
+
+  /* Os três capítulos começam exatamente à mesma altura. */
+  .chapter .content {
+    position: absolute;
+    top: 30%;
+    left: 115px;
+    right: 24px;
+    width: auto;
+  }
+
+  .chapter .time-label {
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+
+  .chapter h2,
+  .story-step h2 {
+    margin: 0 0 25px;
+    line-height: 1.06;
+  }
+
+  .chapter p,
+  .story-step p {
+    margin-top: 0;
+  }
+
+  /* O primeiro capítulo também segue a mesma grelha. */
+  .story-frame {
+    min-height: 0;
+    height: 390px;
+  }
+
+  .story-step {
+    justify-content: flex-start;
+  }
+
+  /* Desenhos grandes, numa área inferior própria. */
+  .chapter .graphic {
+    top: 70%;
+    right: -17%;
+    width: 78vw;
+    max-width: none;
+    opacity: .10;
+  }
+
+  .chapter.white .graphic {
+    opacity: .075;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter .content {
+    top: 28%;
+    left: 88px;
+    right: 17px;
+  }
+
+  .chapter .time-label {
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: .075em;
+  }
+
+  .chapter h2,
+  .story-step h2 {
+    margin-bottom: 22px;
+  }
+
+  .story-frame {
+    height: 365px;
+  }
+
+  .chapter .graphic {
+    top: 73%;
+    right: -24%;
+    width: 92vw;
+  }
+}
+
+/* Ecrãs baixos: o conteúdo continua visível e alinhado. */
+@media (max-width: 850px) and (max-height: 700px) {
+  .chapter .content {
+    top: 23%;
+  }
+
+  .chapter .graphic {
+    top: 76%;
+  }
+
+  .chapter h2,
+  .story-step h2 {
+    font-size: clamp(34px, 7vw, 54px);
+  }
+}
+
 </style>
 </head>
 
