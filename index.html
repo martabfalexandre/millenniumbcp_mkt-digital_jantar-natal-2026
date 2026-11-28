@@ -1345,6 +1345,21 @@ a {
   background-color: var(--pink-readable);
   border-color: var(--pink-readable);
 }
+
+/* MOBILE — relação espacial estável entre o conteúdo e a ilustração.
+   A variável é atualizada a partir da última linha/ação visível do capítulo.
+   A ilustração mantém o recorte lateral e os movimentos existentes. */
+@media (max-width: 850px) {
+  .chapter .graphic,
+  .chapter.white .graphic,
+  #team .graphic,
+  #purista .graphic,
+  #dinner .graphic {
+    top: var(--mobile-graphic-top, 70%) !important;
+    bottom: auto !important;
+  }
+}
+
 </style>
 </head>
 
@@ -1981,7 +1996,13 @@ function checkHeaderOverlap() {
     );
   }
 
-  siteHeader.classList.toggle('is-obstructed', overlap || railLineOverlap);
+  // No mobile, o mapa incorporado é uma superfície opaca: não tem
+  // texto mensurável, mas também não deve ficar por baixo do cabeçalho.
+  const mapSurface = document.querySelector('.map-container');
+  const mapOverlap = window.innerWidth <= 850 && mapSurface &&
+    headerRects.some(header => rectsIntersect(header, mapSurface.getBoundingClientRect(), 0));
+
+  siteHeader.classList.toggle('is-obstructed', overlap || railLineOverlap || Boolean(mapOverlap));
 }
 
 let headerCheckScheduled = false;
@@ -1998,6 +2019,20 @@ function scheduleHeaderCheck() {
     checkHeaderOverlap();
   });
 }
+
+let mobileGraphicPositionScheduled = false;
+function scheduleMobileGraphicPosition() {
+  if (window.innerWidth > 850 || mobileGraphicPositionScheduled) return;
+  mobileGraphicPositionScheduled = true;
+  requestAnimationFrame(() => {
+    mobileGraphicPositionScheduled = false;
+    positionMobileGraphics();
+  });
+}
+window.addEventListener('scroll', scheduleMobileGraphicPosition, { passive: true });
+window.addEventListener('resize', scheduleMobileGraphicPosition);
+window.addEventListener('load', scheduleMobileGraphicPosition);
+document.fonts?.ready.then(scheduleMobileGraphicPosition);
 
 window.addEventListener('scroll', scheduleHeaderCheck, { passive: true });
 window.addEventListener('resize', scheduleHeaderCheck);
@@ -2043,6 +2078,28 @@ let scrollScheduled = false;
 // A navegação reage ao scroll real; só os desenhos têm inércia suave.
 let smoothGraphicProgress = null;
 let graphicFrameScheduled = false;
+
+/* Posiciona cada ilustração 32px abaixo do conteúdo efetivamente visível.
+   No Team Building, mede apenas a etapa ativa (não o story-frame inteiro).
+   Só atua no mobile; o desktop mantém os estilos e movimentos originais. */
+function positionMobileGraphics() {
+  if (window.innerWidth > 850) return;
+  document.querySelectorAll('.chapter').forEach(chapter => {
+    const content = chapter.querySelector('.content');
+    const graphic = chapter.querySelector('.graphic');
+    if (!content || !graphic) return;
+    const visibleStep = chapter.querySelector('.story-step.active');
+    const label = chapter.querySelector('.time-label');
+    const contentBottom = visibleStep
+      ? Math.max(visibleStep.getBoundingClientRect().bottom,
+                 label ? label.getBoundingClientRect().bottom : -Infinity)
+      : content.getBoundingClientRect().bottom;
+    const chapterTop = chapter.getBoundingClientRect().top;
+    // Coordenada relativa à secção, não à janela.
+    graphic.style.setProperty('--mobile-graphic-top',
+      `${Math.max(0, Math.ceil(contentBottom - chapterTop + 32))}px`);
+  });
+}
 
 function animateTimelineGraphics() {
   const target = getScrollProgress();
@@ -2112,6 +2169,7 @@ function updateTimeline() {
   requestAnimationFrame(() => {
     const progress = getScrollProgress();
     scheduleTimelineGraphics();
+    scheduleMobileGraphicPosition();
 
     let chapterIndex = 0;
 
