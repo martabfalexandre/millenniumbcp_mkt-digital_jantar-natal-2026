@@ -2094,30 +2094,39 @@ let scrollScheduled = false;
 let smoothGraphicProgress = null;
 let graphicFrameScheduled = false;
 
-/* Posiciona cada ilustração 32px abaixo do conteúdo efetivamente visível.
-   A posição só é recalculada ao carregar/redimensionar, não durante o scroll,
-   para preservar a composição fixa e a animação do desenho.
-   No Team Building, mede apenas a etapa ativa (não o story-frame inteiro).
-   Só atua no mobile; o desktop mantém os estilos e movimentos originais. */
+/* No Team Building, a posição do labirinto é calculada UMA VEZ a partir
+   da etapa mais alta (incluindo o botão), não da etapa ativa.
+   Assim, as três etapas partilham a mesma posição durante a animação.
+   Nas restantes secções, mantém-se a medição do conteúdo visível. */
 function positionMobileGraphics() {
   if (window.innerWidth > 850) return;
   document.querySelectorAll('.chapter').forEach(chapter => {
     const content = chapter.querySelector('.content');
     const graphic = chapter.querySelector('.graphic');
     if (!content || !graphic) return;
-    const visibleStep = chapter.querySelector('.story-step.active');
-    const label = chapter.querySelector('.time-label');
-    // No Team Building, medir o conteúdo real da etapa, não a caixa fixa
-    // .story-frame (365px), que criava um vazio excessivo antes do labirinto.
-    const visibleItems = visibleStep
-      ? [...visibleStep.querySelectorAll('h2, p, .actions')]
-      : [...content.querySelectorAll('h2, p, .actions')];
-    const contentBottom = Math.max(
-      label ? label.getBoundingClientRect().bottom : -Infinity,
-      ...visibleItems.map(item => item.getBoundingClientRect().bottom)
-    );
     const chapterTop = chapter.getBoundingClientRect().top;
-    // Coordenada relativa à secção, não à janela.
+    const label = chapter.querySelector('.time-label');
+    let contentBottom = label ? label.getBoundingClientRect().bottom : -Infinity;
+
+    if (chapter.id === 'team') {
+      const frame = chapter.querySelector('.story-frame');
+      if (frame) {
+        // offsetTop/offsetHeight ignoram as animações de entrada e saída.
+        // Medem também as etapas ocultas, sem as tornar visíveis.
+        const frameTop = frame.getBoundingClientRect().top;
+        frame.querySelectorAll('.story-step').forEach(step => {
+          step.querySelectorAll('h2, p, .actions').forEach(item => {
+            const itemBottom = frameTop + step.offsetTop + item.offsetTop + item.offsetHeight;
+            contentBottom = Math.max(contentBottom, itemBottom);
+          });
+        });
+      }
+    } else {
+      content.querySelectorAll('h2, p, .actions').forEach(item => {
+        contentBottom = Math.max(contentBottom, item.getBoundingClientRect().bottom);
+      });
+    }
+
     graphic.style.setProperty('--mobile-graphic-top',
       `${Math.max(0, Math.ceil(contentBottom - chapterTop + 32))}px`);
   });
