@@ -1252,6 +1252,20 @@ a {
   .timeline-scroll-hint .hint-arrow { animation: none; }
 }
 
+
+/* ALINHAMENTO EXATO DA TIMELINE — DESKTOP E MOBILE */
+.rail-inner .tick::before {
+  box-sizing: border-box;
+}
+
+/* No mobile, os horários já estão no conteúdo de cada capítulo. */
+@media (max-width: 850px) {
+  .timeline-rail .tick {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
 </style>
 </head>
 
