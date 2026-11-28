@@ -1358,8 +1358,24 @@ a {
     top: var(--mobile-graphic-top, 70%) !important;
     bottom: auto !important;
   }
+  /* O labirinto tem mais espaço vazio no próprio SVG.
+     Aproximamo-lo ligeiramente do conteúdo, sem mexer nos outros. */
+  #team .graphic {
+    top: calc(var(--mobile-graphic-top, 70%) - 16px) !important;
+  }
+}
+/* Mobile: banco com distância equilibrada em relação ao título. */
+@media (max-width: 480px) {
+  .hero-bench {
+    right: -28%;
+    top: 56.5%;
+  }
 }
 
+/* MOBILE: seta de EXPLORA O DIA mais próxima do texto. */
+@media (max-width: 850px) {
+  .scrollcue span { margin-left: 10px; }
+}
 </style>
 </head>
 
