@@ -25,7 +25,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
   scroll-padding-top: var(--header-height);
 }
@@ -202,7 +202,7 @@ a {
 /* TIMELINE */
 
 .cinematic {
-  height: 330svh;
+  height: 270svh;
   position: relative;
   background: var(--black);
 }
@@ -877,7 +877,7 @@ a {
   }
 
   .cinematic {
-    height: 360svh;
+    height: 280svh;
   }
 
   .timeline-rail {
@@ -2180,7 +2180,16 @@ document.addEventListener('keydown', event => {
 
   const bounds = track.getBoundingClientRect();
   const insideTimeline = bounds.top <= 0 && bounds.bottom >= window.innerHeight;
-  if (!insideTimeline) return;
+  if (!insideTimeline) {
+    // Fora da timeline, as setas percorrem uma parte visível do ecrã
+    // em vez dos pequenos incrementos nativos do browser.
+    event.preventDefault();
+    window.scrollBy({
+      top: (event.key === 'ArrowDown' ? 1 : -1) * Math.round(window.innerHeight * .72),
+      behavior: 'instant'
+    });
+    return;
+  }
 
   const now = performance.now();
   if (now - lastTimelineKeyTime < 340) {
