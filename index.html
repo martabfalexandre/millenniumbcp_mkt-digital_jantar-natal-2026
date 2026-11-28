@@ -2522,7 +2522,7 @@ const benchLengths = benchPaths.map(
 );
 
 const benchStart = performance.now();
-const benchDuration = 1900;
+const benchDuration = 3000;
 
 let benchScheduled = false;
 let benchFinished = false;
@@ -2536,7 +2536,7 @@ benchPaths.forEach((path, i) => {
   path.style.strokeDashoffset =
     reducedMotion.matches
       ? '0'
-      : String(length * .05);
+      : String(length);
 });
 
 function paintBench(now = performance.now()) {
@@ -2551,7 +2551,7 @@ function paintBench(now = performance.now()) {
 
   const scrollProgress = Math.min(
     1,
-    scrolled / 240
+    scrolled / 520
   );
 
   const timeProgress = Math.min(
@@ -2563,10 +2563,24 @@ function paintBench(now = performance.now()) {
     ? 1
     : Math.max(scrollProgress, timeProgress);
 
+  // Construção progressiva: tampo, pernas desencontradas e barras.
+  // Cada traço começa num momento diferente, como as linhas do labirinto.
+  const benchWindows = [
+    [0.00, 0.42], // tampo
+    [0.24, 0.79], // perna traseira esquerda
+    [0.35, 0.88], // perna traseira direita
+    [0.18, 0.72], // perna dianteira esquerda
+    [0.29, 0.83], // perna dianteira direita
+    [0.67, 0.94], // barra lateral esquerda
+    [0.72, 0.97], // barra traseira
+    [0.77, 1.00], // barra lateral direita
+    [0.70, 0.98]  // barra da frente
+  ];
   benchPaths.forEach((path, i) => {
-    path.style.strokeDashoffset = String(
-      benchLengths[i] * .05 * (1 - drawProgress)
-    );
+    const [start, end] = benchWindows[i] || [0, 1];
+    const t = Math.max(0, Math.min(1, (drawProgress - start) / (end - start)));
+    const eased = t * t * (3 - 2 * t);
+    path.style.strokeDashoffset = String(benchLengths[i] * (1 - eased));
   });
 
   /* MINI ANIMAÇÃO DURANTE O SCROLL */
