@@ -1627,90 +1627,109 @@ a {
 <script>
 /* ANIMAÇÕES DE ENTRADA */
 
-/* ESCONDER CABEÇALHO QUANDO HÁ SOBREPOSIÇÃO */
+/* CABEÇALHO — OCULTAR APENAS PERANTE SOBREPOSIÇÃO REAL */
 
 const siteHeader = document.querySelector('.topbar');
+const headerParts = siteHeader
+  ? [...siteHeader.querySelectorAll('.brand, .topright')]
+  : [];
+
+/* Apenas conteúdos visíveis: não considerar SVGs decorativos,
+   contentores grandes nem capítulos inativos. */
+const headerOverlapTargets = [
+  ...document.querySelectorAll(
+    '.hero h1, .hero .date, .scrollcue, ' +
+    '.chapter .time-label, .chapter h2, .chapter p, ' +
+    '.chapter .actions .action, .chapter .actions .text-link, ' +
+    '.mapsection h2, .place button, .place p, .place a, ' +
+    '.section-end h2, .section-end p'
+  )
+];
+
+function rectsIntersect(a, b, margin = 5) {
+  return a.left < b.right + margin &&
+         a.right > b.left - margin &&
+         a.top < b.bottom + margin &&
+         a.bottom > b.top - margin;
+}
+
+function isActuallyVisible(element) {
+  if (element.closest('.chapter:not(.is-active)')) return false;
+  if (element.closest('.story-step:not(.active)')) return false;
+  if (element.closest('.modal:not(.open)')) return false;
+
+  /* Um elemento pode estar dentro de um ancestral oculto. */
+  let current = element;
+  while (current && current !== document.body) {
+    const style = getComputedStyle(current);
+    if (style.display === 'none' ||
+        style.visibility === 'hidden' ||
+        Number(style.opacity) < 0.05) return false;
+    current = current.parentElement;
+  }
+  return true;
+}
+
+function visibleTextRects(element) {
+  /* Mede as linhas reais de texto, não a caixa inteira do bloco. */
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const rectangles = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.textContent.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    rectangles.push(...range.getClientRects());
+  }
+  return rectangles;
+}
 
 function checkHeaderOverlap() {
-  if (!siteHeader) return;
+  if (!siteHeader || !headerParts.length) return;
 
-  const headerItems = [
-    ...siteHeader.querySelectorAll('.brand, .topright')
-  ];
+  const headerRects = headerParts.map(item => item.getBoundingClientRect());
+  const overlap = headerOverlapTargets.some(element => {
+    if (!isActuallyVisible(element)) return false;
 
-  const targets = [
-    ...document.querySelectorAll(
-      'main h1, main h2, main h3, main p, ' +
-      'main button, main .time-label, ' +
-      'main .hero-bench, main .graphic, ' +
-      'main .tick, main .map-container'
-    )
-  ];
+    const bounds = element.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return false;
+    if (!headerRects.some(header => rectsIntersect(header, bounds))) return false;
 
-  let overlap = false;
+    const isControl = element.matches('button, a:not(.brand)');
+    const contentRects = isControl
+      ? [bounds]
+      : visibleTextRects(element);
 
-  for (const headerItem of headerItems) {
-    const a = headerItem.getBoundingClientRect();
-
-    for (const target of targets) {
-      const style = getComputedStyle(target);
-
-      if (
-        style.display === 'none' ||
-        style.visibility === 'hidden' ||
-        Number(style.opacity) === 0 ||
-        target.closest('.modal:not(.open)')
-      ) {
-        continue;
-      }
-
-      const b = target.getBoundingClientRect();
-      const margin = 8;
-
-      if (
-        a.left < b.right + margin &&
-        a.right > b.left - margin &&
-        a.top < b.bottom + margin &&
-        a.bottom > b.top - margin
-      ) {
-        overlap = true;
-        break;
-      }
-    }
-
-    if (overlap) break;
-  }
+    return contentRects.some(rect =>
+      rect.width > 0 && rect.height > 0 &&
+      headerRects.some(header => rectsIntersect(header, rect))
+    );
+  });
 
   siteHeader.classList.toggle('is-obstructed', overlap);
 }
 
 let headerCheckScheduled = false;
-
 function scheduleHeaderCheck() {
   if (headerCheckScheduled) return;
-
   headerCheckScheduled = true;
-
   requestAnimationFrame(() => {
     headerCheckScheduled = false;
     checkHeaderOverlap();
   });
 }
 
-window.addEventListener('scroll', scheduleHeaderCheck, {
-  passive: true
-});
-
+window.addEventListener('scroll', scheduleHeaderCheck, { passive: true });
 window.addEventListener('resize', scheduleHeaderCheck);
-
 window.addEventListener('load', scheduleHeaderCheck);
-
+document.fonts?.ready.then(scheduleHeaderCheck);
 scheduleHeaderCheck();
 
 const observer = new IntersectionObserver(
   entries => entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      scheduleHeaderCheck();
     }
   }),
   { threshold: .12 }
@@ -1861,6 +1880,7 @@ function updateTimeline() {
     });
 
     scrollScheduled = false;
+    scheduleHeaderCheck();
   });
 }
 
