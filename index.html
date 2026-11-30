@@ -1568,6 +1568,106 @@ a {
   .awards-controls{margin-top:8px}
 }
 
+
+/* AJUSTES FINAIS — escalas fluidas e cabeçalho sem sobreposição */
+:root { --content-gutter: clamp(22px, 5.2vw, 88px); }
+.awards-section {
+  padding-block: clamp(66px, 7.5vh, 105px) clamp(65px, 7.5vh, 105px);
+  border-bottom: 0;
+}
+.awards-inner,
+.awards-track,
+.awards-controls {
+  width: min(calc(100% - 2 * var(--content-gutter)), 1420px);
+  margin-inline: auto;
+}
+.awards-inner { padding: 0; }
+.awards-section h2,
+.mapsection h2 {
+  font-size: clamp(39px, 5.25vw, 78px);
+  line-height: 1.075;
+  letter-spacing: -.052em;
+  max-width: min(100%, 22ch);
+}
+.awards-section h2 { margin: 0 0 clamp(20px, 2.8vh, 30px); }
+.awards-intro {
+  max-width: min(100%, 92ch);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.65;
+}
+.awards-emphasis { margin-block: clamp(18px, 2.5vh, 25px) 13px; }
+.awards-instruction {
+  max-width: min(100%, 92ch);
+  margin-bottom: clamp(22px, 3.8vh, 44px);
+  line-height: 1.6;
+}
+.awards-deadline {
+  display: block;
+  margin-top: 7px;
+  font-size: .82em;
+  opacity: .8;
+}
+.awards-track { max-width: 1420px; }
+.mapsection {
+  padding: clamp(66px, 7.5vh, 105px) var(--content-gutter) clamp(72px, 8vh, 115px);
+}
+.mapsection h2 { margin-bottom: clamp(32px, 4.5vh, 60px); }
+/* Em monitores muito largos, conteúdo e cartões continuam agrupados. */
+@media (min-width: 1800px) {
+  .awards-inner, .awards-track, .awards-controls { max-width: 1420px; }
+}
+@media (max-width: 850px) {
+  .awards-section { padding-block: clamp(62px, 7vh, 85px); }
+  .awards-inner, .awards-track, .awards-controls {
+    width: calc(100% - 2 * var(--content-gutter));
+  }
+  .awards-section h2, .mapsection h2 { font-size: clamp(37px, 7.6vw, 64px); }
+  .mapsection { padding-inline: var(--content-gutter); }
+}
+@media (max-width: 480px) {
+  .awards-section h2, .mapsection h2 { font-size: clamp(36px, 9.2vw, 49px); }
+  .awards-section h2 { max-width: 100%; }
+  .awards-intro { font-size: 14px; }
+  .awards-instruction { font-size: 13px; }
+}
+
+
+/* V9 — continuidade visual entre módulos e navegação coerente */
+.awards-section { border-bottom: 0 !important; }
+.mapsection { border-top: 0 !important; box-shadow: none !important; }
+@media (max-width: 850px) {
+  .mapsection { margin-top: -1px; }
+}
+/* Mesma escala, tracking, peso e ritmo das outras indicações do site. */
+.awards-swipe-hint {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  gap: 7px;
+  line-height: 1.4;
+}
+.awards-swipe-hint .hint-arrow {
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  margin-left: 0;
+  animation: awardsHintMove 1.8s ease-in-out infinite;
+}
+.awards-arrow {
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  font-family: Montserrat, Arial, sans-serif;
+}
+@media (max-width: 480px) {
+  .awards-swipe-hint { font-size: 9px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awards-swipe-hint .hint-arrow { animation: none; }
+}
+
 </style>
 </head>
 
@@ -1882,9 +1982,9 @@ a {
 <section class="awards-section" id="awards" aria-labelledby="awardsTitle">
   <div class="awards-inner">
     <h2 class="reveal" id="awardsTitle">Quem é o mais<br>provável de…?</h2>
-    <p class="awards-intro reveal">Este ano não há Elogio Secreto, mas há cinco categorias e queremos descobrir quem é o mais provável de…</p>
+    <p class="awards-intro reveal">Este ano não há Elogio Secreto, mas há cinco categorias e queremos descobrir quem é o mais provável</p>
     <p class="awards-emphasis reveal">Cinco categorias. 23 participantes. Tu escolhes.</p>
-    <p class="awards-instruction reveal">Escolhe uma pessoa por categoria. Os vencedores serão revelados no jantar!<br>Podes alterar o teu voto até dia 10 de dezembro.</p>
+    <p class="awards-instruction reveal">Escolhe uma pessoa por categoria. Os vencedores serão revelados no jantar!<span class="awards-deadline">Podes alterar o teu voto até dia 10 de dezembro.</span></p>
     <p class="awards-status" id="awardsStatus" role="status" aria-live="polite">A carregar votação…</p>
   </div>
   <div class="awards-track" id="awardsTrack" aria-label="Categorias dos Awards" tabindex="0"></div>
@@ -2129,6 +2229,7 @@ const headerOverlapTargets = [
     '.chapter .time-label, .chapter h2, .chapter p, ' +
     '.chapter .actions .action, .chapter .actions .text-link, ' +
     '.mapsection h2, .place button, .place p, .place a, ' +
+    '.awards-section h2, .awards-intro, .awards-emphasis, .awards-instruction, .awards-swipe-hint, ' +
     '.section-end h2, .section-end p'
   )
 ];
@@ -3191,7 +3292,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
     bottom.appendChild(label);
     const wrap = el('div', 'award-input-wrap');
     const input = el('input', 'award-input');
-    input.type = 'text'; input.id = inputId; input.placeholder = 'Pesquisar um nome…';
+    input.type = 'text'; input.id = inputId; input.placeholder = 'Pesquisar um nome';
     input.autocomplete = 'off'; input.maxLength = 90;
     input.setAttribute('role', 'combobox');
     input.setAttribute('aria-autocomplete', 'list');
@@ -3242,15 +3343,18 @@ document.querySelectorAll('[data-place]').forEach(button => {
       if (!connected) { message.textContent = 'A ligação ao Google ainda não está disponível.'; return; }
       const name = chosen || participants.find(n => n === input.value.trim());
       if (!name) { message.textContent = 'Seleciona um nome da lista.'; input.focus(); return; }
-      submit.disabled = true; submit.textContent = 'A guardar…'; message.textContent = '';
+      submit.disabled = true; submit.textContent = 'A guardar…'; message.textContent = 'A confirmar o voto';
+      card.setAttribute('aria-busy', 'true');
       try {
         const response = await api({ action: 'vote', visitor, category: cat.id, name });
         if (!response.ok) throw new Error(response.error || 'Não foi possível guardar o voto.');
         votes[cat.id] = name;
+        card.removeAttribute('aria-busy');
         render();
         track.children[index]?.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
         status.textContent = '';
       } catch (e) {
+        card.removeAttribute('aria-busy');
         message.textContent = e.message;
         submit.disabled = false; submit.textContent = 'Tentar novamente ↗';
       }
@@ -3264,13 +3368,15 @@ document.querySelectorAll('[data-place]').forEach(button => {
     // nesta pré-visualização local. Só permitir votar após confirmar a API.
     render();
     try {
-      const config = await api({ action: 'config' });
+      const [config, mine] = await Promise.all([
+        api({ action: 'config' }),
+        api({ action: 'mine', visitor })
+      ]);
       if (!config.ok) throw new Error(config.error || 'Erro na configuração.');
       participants = config.participants;
       categories = config.categories;
       isOpen = !!config.open;
       if (!Array.isArray(participants) || !Array.isArray(categories) || categories.length !== 5) throw new Error('Dados da votação incompletos.');
-      const mine = await api({ action: 'mine', visitor });
       if (!mine.ok) throw new Error(mine.error || 'Não foi possível recuperar os teus votos.');
       votes = mine.votes || {};
       isOpen = !!mine.open;
