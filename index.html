@@ -1703,6 +1703,42 @@ a {
   .awards-swipe-hint .hint-arrow { animation:none; }
 }
 
+
+/* V11 — um único desenho de seta, com o mesmo glifo das indicações originais. */
+.awards-swipe-hint .hint-arrow,
+.awards-arrow {
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+.awards-swipe-hint { font-size: 11px; font-weight: 700; letter-spacing: .16em; gap: 20px; }
+.awards-swipe-hint .hint-arrow {
+  margin: 0;
+  transform: rotate(-90deg);
+  animation: awardsArrowRight 1.8s ease-in-out infinite;
+}
+.awards-arrow { width: 44px; height: 44px; }
+#awardsPrev { transform: rotate(90deg); }
+#awardsNext { transform: rotate(-90deg); }
+/* Hierarquia e distâncias consistentes com os capítulos do programa. */
+.awards-section h2 { margin-bottom: clamp(26px, 3.2vw, 36px); }
+.awards-intro {
+  margin-top: 0;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  line-height: 1.65;
+}
+.awards-emphasis { margin-top: 0; margin-bottom: clamp(24px, 2.5vw, 32px); }
+.awards-instruction { margin-top: 0; margin-bottom: clamp(35px, 4vw, 52px); }
+.awards-deadline { margin-top: clamp(10px, 1.5vw, 18px); }
+@media (max-width: 480px) {
+  .awards-swipe-hint { font-size: 10px; gap: 12px; }
+  .awards-section h2 { margin-bottom: 26px; }
+  .awards-intro { margin-bottom: 25px; }
+  .awards-emphasis { margin-bottom: 25px; }
+  .awards-instruction { margin-bottom: 36px; }
+}
+
 </style>
 </head>
 
@@ -2017,17 +2053,17 @@ a {
 <section class="awards-section" id="awards" aria-labelledby="awardsTitle">
   <div class="awards-inner">
     <h2 class="reveal" id="awardsTitle">Quem é o mais<br>provável de…?</h2>
-    <p class="awards-intro reveal">Este ano não há Elogio Secreto, mas há cinco categorias e queremos descobrir quem é o mais provável</p>
+    <p class="awards-intro reveal">Este ano não há Elogio Secreto, mas há cinco categorias e queremos descobrir quem é o mais provável.</p>
     <p class="awards-emphasis reveal">Cinco categorias. 23 participantes. Tu escolhes.</p>
     <p class="awards-instruction reveal">Escolhe uma pessoa por categoria. Os vencedores serão revelados no jantar!<span class="awards-deadline">Podes alterar o teu voto até dia 10 de dezembro.</span></p>
     <p class="awards-status" id="awardsStatus" role="status" aria-live="polite">A carregar votação…</p>
   </div>
   <div class="awards-track" id="awardsTrack" aria-label="Categorias dos Awards" tabindex="0"></div>
   <div class="awards-controls">
-    <span class="awards-swipe-hint">DESLIZA PARA VER MAIS <span class="hint-arrow" aria-hidden="true">⬇</span></span>
+    <span class="awards-swipe-hint">DESLIZA PARA VER MAIS <span class="hint-arrow" aria-hidden="true">↓</span></span>
     <div class="awards-arrows">
-      <button class="awards-arrow" type="button" id="awardsPrev" aria-label="Categoria anterior">⬇</button>
-      <button class="awards-arrow" type="button" id="awardsNext" aria-label="Categoria seguinte">⬇</button>
+      <button class="awards-arrow" type="button" id="awardsPrev" aria-label="Categoria anterior">↓</button>
+      <button class="awards-arrow" type="button" id="awardsNext" aria-label="Categoria seguinte">↓</button>
     </div>
   </div>
 </section>
