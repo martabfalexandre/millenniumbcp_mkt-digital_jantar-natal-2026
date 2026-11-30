@@ -1483,6 +1483,91 @@ a {
 @media(max-width:600px){.awards-section{padding:78px 0 85px}.awards-inner{padding:0 22px}.awards-track{padding-left:22px;padding-right:22px;scroll-padding-inline:22px;gap:12px}.award-card{flex-basis:min(342px,calc(100vw - 44px));min-height:465px}.awards-controls{margin-left:22px;margin-right:22px}.awards-section h2{font-size:clamp(40px,10vw,58px)}}
 @media(prefers-reduced-motion:reduce){.award-card{transition:none}.awards-swipe-hint .hint-arrow{animation:none}}
 
+
+/* AWARDS — V7: branco editorial, cartões cinza suaves, carrossel centrado */
+.awards-section{
+  background:#fff;
+  color:#101113;
+  padding:clamp(84px,8vw,125px) 0 clamp(90px,8vw,125px);
+  overflow:hidden;
+}
+.awards-inner{
+  width:min(100% - 2 * clamp(24px,6vw,88px), 1260px);
+  padding:0;
+  margin:0 auto;
+}
+.awards-section h2{color:#111114;max-width:950px;font-size:clamp(44px,6.1vw,88px);margin-bottom:26px}
+.awards-intro{color:#45454a;max-width:720px;margin-bottom:17px}
+.awards-emphasis{font-size:clamp(16px,1.5vw,20px);margin:23px 0 15px}
+.awards-instruction{color:#595960;font-size:clamp(13px,1.15vw,15px);max-width:750px;line-height:1.9;margin:0 0 36px}
+.awards-status{color:#a01351;min-height:0;margin:0 0 10px}
+.awards-status:empty{display:none}
+.awards-track{
+  width:min(calc(100% - 2 * clamp(24px,6vw,88px)), 1260px);
+  max-width:none;
+  margin:0 auto;
+  padding:9px 0 28px;
+  gap:18px;
+  scroll-padding-inline:0;
+  scrollbar-width:thin;
+  scrollbar-color:#d2d2d5 transparent;
+}
+.award-card{
+  flex:0 0 calc((100% - 36px) / 2.45);
+  min-width:0;
+  max-width:none;
+  min-height:495px;
+  padding:clamp(24px,2.4vw,34px);
+  background:#f5f5f6;
+  color:#17171b;
+  border:1px solid #e8e8ea;
+  border-radius:25px;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.award-card:hover{background:#f0f0f2;border-color:#dedee2}
+.award-card.is-voted,.award-card.is-voted:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.award-card-index{color:#717179;opacity:1}
+.award-card.is-voted .award-card-index{color:#fff;opacity:.82}
+.award-card-heading .award-card-prefix{color:#595960;font-size:clamp(17px,1.45vw,19px);font-weight:700;line-height:1.4;margin-bottom:11px}
+.award-card-heading .award-card-main{color:#17171b;font-size:clamp(21px,1.85vw,27px);font-weight:700;line-height:1.34;letter-spacing:-.025em}
+.award-card.is-voted .award-card-prefix{color:rgba(255,255,255,.9)}
+.award-card.is-voted .award-card-main{color:#fff}
+.award-label{color:#38383d}
+.award-card.is-voted .award-label{color:#fff}
+.award-input{background:#fff;border:1px solid #d5d5da;color:#18181c}
+.award-input::placeholder{color:#85858b}
+.award-input:focus{background:#fff;border-color:var(--pink)}
+.award-card.is-voted .award-input{color:#18181c}
+.award-voted-name{font-weight:700}
+.award-card-message{color:#a01351}
+.awards-controls{
+  width:min(calc(100% - 2 * clamp(24px,6vw,88px)), 1260px);
+  max-width:none;
+  padding:0;
+  margin:12px auto 0;
+  box-sizing:border-box;
+}
+.awards-swipe-hint{color:#77777e}
+.awards-arrow{color:#29292f}
+@media(min-width:1600px){
+  .award-card{flex-basis:calc((100% - 54px)/3.45)}
+}
+@media(max-width:850px){
+  .awards-section{padding:80px 0 88px}
+  .awards-inner,.awards-track,.awards-controls{width:calc(100% - 44px)}
+  .awards-track{gap:14px}
+  .award-card{flex:0 0 calc((100% - 14px)/1.2);min-height:465px}
+  .award-card-heading .award-card-main{font-size:clamp(21px,3vw,26px)}
+}
+@media(max-width:600px){
+  .awards-section h2{font-size:clamp(40px,10vw,58px)}
+  .awards-track{gap:12px}
+  .award-card{flex:0 0 calc((100% - 12px)/1.12);min-height:465px;padding:26px 24px}
+  .award-card-heading .award-card-main{font-size:clamp(21px,5.7vw,25px)}
+  .awards-controls{margin-top:8px}
+}
+
 </style>
 </head>
 
@@ -1799,7 +1884,7 @@ a {
     <h2 class="reveal" id="awardsTitle">Quem é o mais<br>provável de…?</h2>
     <p class="awards-intro reveal">Este ano não há Elogio Secreto, mas há cinco categorias e queremos descobrir quem é o mais provável de…</p>
     <p class="awards-emphasis reveal">Cinco categorias. 23 participantes. Tu escolhes.</p>
-    <p class="awards-instruction reveal">Escolhe uma pessoa para cada categoria. Podes alterar os teus votos até dia 10 de dezembro :)</p>
+    <p class="awards-instruction reveal">Escolhe uma pessoa por categoria. Os vencedores serão revelados no jantar!<br>Podes alterar o teu voto até dia 10 de dezembro.</p>
     <p class="awards-status" id="awardsStatus" role="status" aria-live="polite">A carregar votação…</p>
   </div>
   <div class="awards-track" id="awardsTrack" aria-label="Categorias dos Awards" tabindex="0"></div>
@@ -3064,7 +3149,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
     categories.forEach((cat, index) => {
       const selected = votes[cat.id];
       const card = el('article', 'award-card' + (selected ? ' is-voted' : ''));
-      card.appendChild(el('div', 'award-card-index', 'CATEGORIA ' + String(index + 1).padStart(2, '0') + ' / 05'));
+      card.appendChild(el('div', 'award-card-index', 'CATEGORIA ' + String(index + 1).padStart(2, '0')));
       const heading = el('h3', 'award-card-heading');
       const prefix = 'Mais provável de ';
       if (cat.pergunta.toLocaleLowerCase('pt-PT').startsWith(prefix.toLocaleLowerCase('pt-PT'))) {
@@ -3164,7 +3249,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
         votes[cat.id] = name;
         render();
         track.children[index]?.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
-        status.textContent = 'Voto registado. Podes alterá-lo até 10 de dezembro.';
+        status.textContent = '';
       } catch (e) {
         message.textContent = e.message;
         submit.disabled = false; submit.textContent = 'Tentar novamente ↗';
@@ -3191,7 +3276,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
       isOpen = !!mine.open;
       connected = true;
       render();
-      status.textContent = isOpen ? 'Votação aberta até 10 de dezembro · os teus votos são guardados automaticamente.' : 'Votação encerrada · obrigada por participares.';
+      status.textContent = isOpen ? '' : 'Votação encerrada · obrigada por participares.';
     } catch (e) {
       connected = false;
       isOpen = true;
