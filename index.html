@@ -814,6 +814,16 @@ input {
 @media (max-aspect-ratio:1.1499) {
   .chapter .graphic {width:152%;max-width:none;height:100%;transform-origin:8% 50%;}
 }
+/* V57: mobile — os três desenhos partilham a mesma caixa e alinhamento.
+   205svh criava apenas ~1 viewport para cinco estados; corrigir cadência. */
+@media (max-aspect-ratio:1.1499) {
+  .cinematic { height:270svh; }
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width:152%; max-width:none; height:100%;
+    transform:translate3d(0,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
+    transform-origin:8% 50%;
+  }
+}
 /* V55: copo apenas ligeiramente maior, sem alterar a grelha. */
 #purista .graphic { width:150%; }
 @media (max-aspect-ratio:1.1499) { #purista .graphic { width:160%; } }
@@ -821,9 +831,9 @@ input {
    Mantém-se a mesma caixa de grelha e a rotação do scroll. */
 @media (max-aspect-ratio:1.1499) {
  #dinner .graphic {
-   width:118%;
-   transform:translate3d(-12%,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
-   transform-origin:50% 50%;
+   width:152%;
+   transform:translate3d(0,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
+   transform-origin:8% 50%;
  }
 }
 /* V37: proporção ótica do traço adaptada à escala disponível. */
@@ -1691,16 +1701,16 @@ function animateTimelineGraphics(timestamp) {
         // V56: ilustrações reconhecíveis logo à entrada do capítulo.
         // Os traços continuam a crescer devagar, de forma constante,
         // até à transição seguinte; nunca ficam 100% completos.
-        const eased = Math.pow(Math.min(1, phase), 1.15);
-        const startVisible = i === 1 ? .64 : isCutlery ? .60 : .68;
-        const visible = startVisible + (.94 - startVisible) * eased;
+        const eased = Math.pow(Math.min(1, phase), .95);
+        const startVisible = i === 1 ? .59 : isCutlery ? .53 : .62;
+        const visible = startVisible + (.93 - startVisible) * eased;
         shape.style.strokeDasharray = `${length * visible} ${length * (2 - visible)}`;
         shape.style.strokeDashoffset = '0';
       }
     });
     // Rotação quase impercetível: menos de meio grau por módulo.
     chapter.style.setProperty('--graphic-rotate',
-      `${graphicReducedMotion.matches ? 0 : (-.25 + .45 * motion).toFixed(3)}deg`);
+      `${graphicReducedMotion.matches ? 0 : (-1.25 + 2.5 * motion).toFixed(3)}deg`);
     chapter.style.setProperty('--graphic-y',
       `${graphicReducedMotion.matches ? 0 : (1 - 2 * motion).toFixed(2)}px`);
   });
@@ -1728,7 +1738,7 @@ function getScrollProgress() {
 
   const distance = Math.max(
     1,
-    track.offsetHeight - window.innerHeight
+    track.offsetHeight - track.querySelector('.sticky-stage').offsetHeight
   );
 
   return clamp(-bounds.top / distance);
