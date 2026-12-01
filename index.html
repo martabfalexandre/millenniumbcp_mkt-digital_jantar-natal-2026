@@ -757,12 +757,12 @@ input {
  transform-origin:center;transition:none;overflow:visible;
 }
 .chapter.black .graphic {opacity:.18}
-.chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,0));transition:none}
+.chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,.17));transition:none}
 /* V41 — o labirinto mantém segmentos desenhados e apagados em movimento.
    O desenho não se completa e continua a evoluir nos três passos. */
 #team .graphic path {
   stroke-dasharray: calc(var(--path-length,1100) * .22) calc(var(--path-length,1100) * .105);
-  stroke-dashoffset: calc(var(--path-length,1100) * var(--maze-phase,1));
+  stroke-dashoffset: calc(var(--path-length,1100) * var(--maze-phase,.28));
 }
 .time-label {font-size:clamp(10px,min(1.05vw,1.65svh),17px);font-weight:800;letter-spacing:.11em;color:var(--pink);margin-bottom:clamp(12px,2svh,22px)}
 .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {
@@ -1628,31 +1628,50 @@ chapters.forEach(chapter => {
     });
 });
 
-function animateTimelineGraphics() {
-  // V45: a navegação e os traços usam exatamente o mesmo progresso.
-  // Recupera o princípio da V20: deslocamento contínuo dos traços,
-  // sem janelas de revelação independentes nem animação temporal.
-  const progress = getScrollProgress();
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// V46 — O capítulo responde ao scroll imediatamente. Só a coreografia
+// gráfica tem uma inércia curta, limitada, para evitar tremores e flashes.
+let graphicProgress = null;
+let graphicTarget = null;
+let graphicLastFrame = 0;
+const graphicReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function animateTimelineGraphics(timestamp) {
+  const target = getScrollProgress();
+  if (graphicProgress === null) graphicProgress = target;
+  graphicTarget = target;
+  const elapsed = graphicLastFrame ? Math.min(48, timestamp - graphicLastFrame) : 16;
+  graphicLastFrame = timestamp;
+  // Inércia de ~130 ms: sem saltos visuais, mas sem consumir scroll extra.
+  const factor = graphicReducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 130);
+  graphicProgress += (graphicTarget - graphicProgress) * factor;
+  if (Math.abs(graphicTarget - graphicProgress) < .00015) graphicProgress = graphicTarget;
+  const progress = graphicProgress;
+
   chapters.forEach((chapter, i) => {
+    const start = i === 0 ? 0 : i === 1 ? .60 : .80;
+    const end = i === 0 ? .60 : i === 1 ? .80 : 1;
+    const local = clamp((progress - start) / (end - start));
     if (i === 0) {
-      // Três passos (0–.60): os segmentos do labirinto deslizam ao longo
-      // de todo o percurso, em vez de acabarem de desenhar no passo 1.
-      const p = clamp(progress / .60);
-      chapter.style.setProperty('--maze-phase', String(reduced ? .36 : .82 - p * 1.18));
+      // Labirinto: o mesmo traçado vai mudando discretamente ao longo
+      // dos TRÊS passos, sem se redesenhar do zero em cada um.
+      chapter.style.setProperty('--maze-phase', String(graphicReducedMotion.matches ? .20 : .28 - .22 * local));
     } else {
-      // O copo e o prato permanecem parcialmente desenhados, com o
-      // offset a acompanhar o scroll. Nunca chegam a 100%.
-      const start = i === 1 ? .60 : .80;
-      const end = i === 1 ? .80 : 1;
-      const p = clamp((progress - start) / (end - start));
-      chapter.style.setProperty('--undrawn', String(reduced ? .46 : .80 - p * .43));
+      // Copo e prato começam reconhecíveis (~83%) e chegam perto
+      // de completos (~96%), nunca a metade nem a zero.
+      chapter.style.setProperty('--undrawn', String(graphicReducedMotion.matches ? .07 : .17 - .13 * local));
     }
-    // Mantém a caixa e o enquadramento absolutamente estáveis.
-    chapter.style.setProperty('--graphic-rotate', '-1.5deg');
-    chapter.style.setProperty('--graphic-y', '0px');
+    // Rotação contínua de apenas 1.2 graus, mesmo sentido nos 3 SVG.
+    // A translação é menor que 5 px e nunca muda a caixa do desenho.
+    chapter.style.setProperty('--graphic-rotate', `${graphicReducedMotion.matches ? 0 : (-1.6 + 1.2 * local).toFixed(3)}deg`);
+    chapter.style.setProperty('--graphic-y', `${graphicReducedMotion.matches ? 0 : (3 - 5 * local).toFixed(2)}px`);
   });
-  graphicFrameScheduled = false;
+
+  if (Math.abs(graphicTarget - graphicProgress) > .00015) {
+    requestAnimationFrame(animateTimelineGraphics);
+  } else {
+    graphicFrameScheduled = false;
+    graphicLastFrame = 0;
+  }
 }
 
 function scheduleTimelineGraphics() {
@@ -1660,7 +1679,6 @@ function scheduleTimelineGraphics() {
   graphicFrameScheduled = true;
   requestAnimationFrame(animateTimelineGraphics);
 }
-
 
 function clamp(value, min = 0, max = 1) {
   return Math.max(min, Math.min(max, value));
