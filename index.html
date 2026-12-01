@@ -489,6 +489,9 @@ a {
 }
 
 .graphic path,
+.graphic line,
+.graphic rect,
+.graphic circle,
 .graphic ellipse {
   stroke-dasharray: 1100;
   stroke-dashoffset: var(--draw, 0);
@@ -2402,7 +2405,7 @@ a {
 }
 
 
-/* V28 — movimento orgânico consistente em todos os formatos.
+/* V29 — desenho progressivo original + movimento subtil, mantendo a V27.
    As coordenadas e dimensões definidas na V27 permanecem intactas. */
 .chapter .graphic, .chapter.white .graphic,
 #team .graphic, #purista .graphic, #dinner .graphic {
@@ -3221,18 +3224,25 @@ function animateTimelineGraphics() {
     ? target
     : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
 
-  // Movimento suave e reversível: cada ilustração conserva SEMPRE o mesmo
-  // tamanho e ponto de ancoragem. O scroll altera apenas a inclinação e
-  // uma pequena deslocação, sem reposicionar os elementos entre etapas.
-  const reduced = reduceMotion;
-  const phase = smoothGraphicProgress * Math.PI * 2;
+  // V29: recuperar o efeito ORIGINAL de traçado progressivo da timeline.
+  // Mantém a geometria, dimensão e posição fixas da V27: apenas as linhas
+  // se revelam/recolhem com o scroll, com uma inclinação discreta.
+  const trackBounds = track.getBoundingClientRect();
+  const afterTimeline = clamp((window.innerHeight - trackBounds.bottom) / (window.innerHeight * .85));
+  const mobile = window.matchMedia('(max-width: 850px)').matches;
   chapters.forEach((chapter, i) => {
-    const offset = i * 0.48;
-    const sway = Math.sin(phase - offset);
-    const drift = Math.cos(phase - offset);
-    chapter.style.setProperty('--graphic-y', `${reduced ? 0 : (drift * 12).toFixed(2)}px`);
-    chapter.style.setProperty('--graphic-rotate', `${reduced ? 0 : (sway * 5).toFixed(2)}deg`);
-    chapter.style.setProperty('--draw', '0');
+    const plateContinuation = chapter.id === 'dinner' ? afterTimeline : 0;
+    const progress = smoothGraphicProgress;
+    const draw = Math.max(0, Math.min(1100,
+      Math.round((1 - progress) * 750 - plateContinuation * 150)));
+    // O desenho regressa ao início quando se faz scroll para cima.
+    chapter.style.setProperty('--draw', reduceMotion ? '0' : String(draw));
+    // Movimento discreto, sem mudar o enquadramento nem saltar entre cenas.
+    const tilt = mobile ? 2.2 : 4;
+    chapter.style.setProperty('--graphic-rotate', reduceMotion ? '0deg' :
+      `${((progress - i * .3) * tilt).toFixed(2)}deg`);
+    chapter.style.setProperty('--graphic-y', reduceMotion ? '0px' :
+      `${((progress - i * .3) * (mobile ? -10 : -24)).toFixed(2)}px`);
   });
 
   if (Math.abs(target - smoothGraphicProgress) > .0005) {
