@@ -2002,6 +2002,39 @@ a {
   #hero-bench-webgl { height: 67svh; max-height: calc(100svh - 90px); }
 }
 
+
+/* V21 — tipografia editorial menos dominante; desktop sem títulos em 3 linhas. */
+@media (min-width: 851px) {
+  .hero h1 { font-size: clamp(64px, 7.7vw, 122px); }
+  .chapter h2 { font-size: clamp(48px, 5vw, 76px); line-height: 1.07; }
+  .story-step h2 { font-size: clamp(46px, 4.55vw, 70px); line-height: 1.09; }
+  .story-step .escape-question { font-size: clamp(43px, 4.5vw, 68px); }
+  .story-step .escape-definition-title { white-space: nowrap; font-size: clamp(36px, 3.8vw, 61px); letter-spacing: -.05em; }
+  .story-frame { min-height: 430px; }
+  .story-step { padding-top: 20px; box-sizing: border-box; }
+  .time-label { margin-bottom: 22px; }
+  #hero-bench-webgl {
+    width: min(47vw, 780px);
+    height: min(80svh, 820px);
+    right: clamp(8px, 3vw, 60px);
+    top: 52%;
+  }
+}
+@media (min-width: 1600px) {
+  .story-step .escape-definition-title { font-size: clamp(48px, 3.6vw, 68px); }
+}
+@media (min-width: 851px) and (max-width: 1150px) {
+  .story-step .escape-definition-title { font-size: clamp(34px, 3.6vw, 44px); }
+  #hero-bench-webgl { width: 43vw; height: 72svh; right: 1vw; }
+}
+@media (max-width: 850px) {
+  .story-step .escape-definition-title { font-size: clamp(31px, 7vw, 53px); text-wrap: balance; }
+  #hero-bench-webgl { width: min(63vw, 460px); height: min(58svh, 560px); right: -2vw; }
+}
+@media (max-width: 480px) {
+  #hero-bench-webgl { width: 65vw; height: min(52svh, 440px); right: -3vw; }
+}
+
 </style>
 </head>
 
@@ -2188,7 +2221,7 @@ a {
           </div>
 
           <div class="story-step" data-step="1">
-            <h2>Um Escape<br>Room</h2>
+            <h2 class="escape-definition-title">Um Escape Room</h2>
 
             <p>
               Quatro salas, quatro desafios diferentes e equipas escolhidas aleatoriamente. O objetivo é simples: trabalhar em conjunto para encontrar a saída antes que o tempo acabe.
@@ -3801,7 +3834,7 @@ function rotY(a){let c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s
 function rotX(a){let c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])}
 function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0])}
 function draw(){const dpr=Math.min(devicePixelRatio||1,2.5),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}W=canvas.clientWidth;H=canvas.clientHeight;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
-const model=mul(rotX(el),mul(rotY(az),translate(0,-1.73,0)));const safeDistance=Math.max(12.6, 8.8/Math.max(W/H,0.3));const view=translate(0,0,-safeDistance/zoom);const proj=perspective(.77,W/H,.1,100);gl.uniformMatrix4fv(mvpLoc,false,mul(proj,mul(view,model)));
+const model=mul(rotX(el),mul(rotY(az),translate(0,-1.73,0)));const safeDistance=Math.max(10.0, 7.9/Math.max(W/H,0.3));const view=translate(0,0,-safeDistance/zoom);const proj=perspective(.77,W/H,.1,100);gl.uniformMatrix4fv(mvpLoc,false,mul(proj,mul(view,model)));
 // Normal matrix from pure rotation (translation omitted).
 const r=mul(rotX(el),rotY(az));gl.uniformMatrix3fv(normalLoc,false,new Float32Array([r[0],r[1],r[2],r[4],r[5],r[6],r[8],r[9],r[10]]));gl.drawArrays(gl.TRIANGLES,0,positions.length/3)}
 window.addEventListener('resize',draw);
