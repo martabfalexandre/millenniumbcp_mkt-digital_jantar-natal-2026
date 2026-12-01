@@ -2072,6 +2072,181 @@ a {
 }
 /* Mantém a rotação e o enquadramento do banco V21 no hero. */
 
+
+/* V23 — mobile: banco fora da tipografia, ilustrações grandes e botões compactos. */
+@media (max-width: 850px) {
+  #hero-bench-webgl {
+    right: -12vw !important;
+    width: 58vw !important;
+    height: min(49svh, 420px) !important;
+    top: 62% !important;
+  }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    top: auto !important;
+    bottom: 3% !important;
+    width: 65vw !important;
+    right: -9vw !important;
+    max-width: none !important;
+    height: auto !important;
+    opacity: .14 !important;
+  }
+  #purista .graphic { opacity: .19 !important; }
+  .chapter .actions { flex-wrap: nowrap; gap: 10px; }
+  .chapter .actions .action {
+    padding: 15px 13px;
+    font-size: clamp(10px, 2.85vw, 12px);
+    line-height: 1.15;
+    white-space: nowrap;
+    width: auto;
+    max-width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+  .chapter .actions .text-link {
+    font-size: clamp(10px, 2.8vw, 12px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 480px) {
+  #hero-bench-webgl { right: -14vw !important; width: 57vw !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 67vw !important;
+    right: -10vw !important;
+    bottom: 3% !important;
+  }
+  .chapter .actions { flex-wrap: wrap; }
+}
+
+
+/* V24 — uma escala tipográfica única por nível, sem exceções entre
+   os três momentos do Team Building e os restantes módulos. */
+:root {
+  --type-h2: clamp(42px, 5vw, 76px);
+  --type-body: clamp(15px, 1.4vw, 18px);
+  --type-eyebrow: clamp(12px, 1.4vw, 17px);
+}
+.chapter h2,
+.chapter .story-step h2,
+.chapter .story-step .escape-question,
+.chapter .story-step .escape-definition-title,
+.awards-section h2,
+.mapsection h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: var(--type-h2) !important;
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.07;
+}
+.chapter .story-step .escape-definition-title { white-space: normal !important; }
+.chapter p, .chapter .story-step p, .chapter .story-step .intro,
+.awards-intro, .awards-instruction {
+  font-family: 'Montserrat', sans-serif;
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.65;
+}
+.chapter .time-label { font-size: var(--type-eyebrow); font-weight: 800; }
+.award-card-heading { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 850px) {
+  :root { --type-h2: clamp(34px, 8.3vw, 58px); --type-body: clamp(15px, 3.8vw, 18px); }
+}
+@media (max-width: 480px) {
+  :root { --type-h2: clamp(32px, 8vw, 40px); }
+}
+
+
+/* V25 — composição por largura REAL do viewport, incluindo iPad Pro.
+   O conteúdo recebe a largura necessária antes de se decidir a quebra. */
+@media (min-width: 851px) and (max-width: 1250px) {
+  .chapter { padding-left: clamp(140px, 16vw, 205px); padding-right: 28px; }
+  .chapter .content { width: min(670px, 62vw); max-width: 62vw; }
+  .chapter h2, .chapter .story-step h2,
+  .chapter .story-step .escape-question,
+  .chapter .story-step .escape-definition-title {
+    font-size: clamp(38px, 4.1vw, 53px) !important;
+    line-height: 1.1;
+    text-wrap: pretty;
+  }
+  .story-step .escape-definition-title { white-space: normal !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 31vw !important;
+    right: 0 !important;
+    top: 35% !important;
+    opacity: .11;
+  }
+  .story-frame { min-height: 390px; }
+}
+@media (max-width: 850px) {
+  /* Não deslocar o texto duas vezes: padding do capítulo + left da content. */
+  .chapter { padding-left: 0; padding-right: 0; }
+  .chapter .content {
+    left: clamp(86px, 13vw, 118px) !important;
+    right: clamp(17px, 4vw, 32px) !important;
+    width: auto !important;
+    max-width: none !important;
+    top: clamp(100px, 15svh, 165px) !important;
+  }
+  .chapter h2, .chapter .story-step h2,
+  .chapter .story-step .escape-question,
+  .chapter .story-step .escape-definition-title {
+    font-size: clamp(30px, 5.7vw, 46px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.05em;
+    text-wrap: pretty;
+  }
+  .chapter .story-step .escape-definition-title { white-space: normal !important; }
+  .chapter p, .chapter .story-step p, .chapter .story-step .intro {
+    font-size: clamp(14px, 2.45vw, 17px) !important;
+    line-height: 1.52;
+    max-width: 100%;
+  }
+  .chapter .time-label { margin-bottom: 15px; }
+  .chapter h2 { margin-bottom: 17px; }
+  .story-frame { height: min(45svh, 390px); min-height: 290px; }
+  .timeline-scroll-hint { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; z-index: 40; }
+  /* Ilustrações amplas, com a sua própria área inferior. */
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 77vw !important;
+    right: -9vw !important;
+    top: auto !important;
+    bottom: 7% !important;
+    max-width: none !important;
+    max-height: none !important;
+    opacity: .13 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #purista .graphic { opacity: .18 !important; }
+}
+@media (max-width: 480px) {
+  .chapter .content {
+    left: 84px !important;
+    right: 19px !important;
+    top: clamp(105px, 16svh, 155px) !important;
+  }
+  .chapter h2, .chapter .story-step h2,
+  .chapter .story-step .escape-question,
+  .chapter .story-step .escape-definition-title {
+    font-size: clamp(29px, 7.5vw, 36px) !important;
+  }
+  .chapter p, .chapter .story-step p, .chapter .story-step .intro {
+    font-size: clamp(13px, 3.5vw, 15px) !important;
+  }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 82vw !important;
+    right: -12vw !important;
+    bottom: 6% !important;
+  }
+  .chapter .actions .action { font-size: 11px !important; padding: 14px 12px; white-space: nowrap; }
+  .chapter .actions .text-link { font-size: 11px !important; white-space: nowrap; }
+  .story-frame { min-height: 275px; height: 39svh; }
+}
+
 </style>
 </head>
 
@@ -2276,7 +2451,7 @@ a {
               <button class="action"
                       type="button"
                       id="openTeamModal">
-                Descobrir a minha equipa ↗
+                Descobrir a minha equipa ↗︎
               </button>
             </div>
           </div>
@@ -2367,14 +2542,14 @@ a {
           <button class="action"
                   type="button"
                   id="openMenuModal">
-            Descobrir o menu ↗
+            Descobrir o menu ↗︎
           </button>
 
           <a class="text-link"
              href="https://www.instagram.com/tabernameiaporta"
              target="_blank"
              rel="noopener noreferrer">
-            Instagram do restaurante ↗
+            Instagram do restaurante ↗︎
           </a>
 
         </div>
@@ -2862,14 +3037,9 @@ function positionMobileGraphics() {
       });
     }
 
-    // Área reservada à ilustração: nunca entra no texto nem sai pelo fundo.
-    const stageHeight = chapter.getBoundingClientRect().height;
-    const graphicRatio = 650 / 600; // viewBox dos desenhos
-    const availableHeight = Math.max(100, stageHeight - (contentBottom - chapterTop) - 24);
-    const maxGraphicWidth = Math.min(window.innerWidth * .46, 205, availableHeight / graphicRatio);
-    graphic.style.setProperty('width', `${Math.max(90, maxGraphicWidth)}px`, 'important');
-    graphic.style.setProperty('--mobile-graphic-top',
-      `${Math.max(0, Math.ceil(contentBottom - chapterTop + 18))}px`);
+    // A dimensão é controlada pelo CSS, não reduzida a cada mudança de etapa.
+    graphic.style.removeProperty('width');
+    graphic.style.removeProperty('--mobile-graphic-top');
   });
 }
 
