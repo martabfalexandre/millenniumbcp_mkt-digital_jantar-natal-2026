@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="11 de dezembro.">
+<meta name="description" content="11 de dezembro">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jantar de Natal '26 • Marketing Digital">
-<meta property="og:description" content="11 de dezembro. O programa está aqui.">
+<meta property="og:description" content="11 de dezembro">
 <title>Jantar de Natal '26 • Marketing Digital</title>
   
 <!-- FAVICON: BANCO ROSA MINIMALISTA -->
@@ -1743,6 +1743,28 @@ a {
   .awards-intro { margin-bottom: 25px; }
   .awards-emphasis { margin-bottom: 25px; }
   .awards-instruction { margin-bottom: 36px; }
+}
+
+
+/* V13 — espaçamento partilhado e transições sem separadores */
+:root { --section-space: clamp(68px, 7.5svh, 108px); }
+.awards-section, .mapsection {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #fff;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+/* A zona final da timeline e a abertura dos Awards usam o mesmo branco.
+   Sobreposição mínima evita a costura de subpíxeis no Safari iOS. */
+.awards-section { position: relative; z-index: 4; margin-top: -2px; }
+.awards-section::before { content: none !important; }
+.mapsection { position: relative; margin-top: -2px; }
+@media (max-width: 850px) {
+  .cinematic { margin-bottom: 0 !important; }
+  .awards-section { margin-top: -2px !important; }
+  .mapsection { margin-top: -2px !important; }
 }
 
 </style>
