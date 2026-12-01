@@ -872,6 +872,19 @@ input {
 @media (min-aspect-ratio:1.15) and (max-height:500px) {
   .chapter .content { transform:translateY(clamp(8px, 3svh, 18px)); }
 }
+
+/* V64 — desktop: texto na posição horizontal original (V62),
+   mais abaixo para ocupar a zona central vertical do ecrã.
+   Mantém as ilustrações maiores da V63. Mobile inalterado. */
+@media (min-width: 851px) and (min-aspect-ratio: 1.15) and (min-height: 501px) {
+  .chapter .content {
+    transform: translateY(clamp(105px, 22svh, 220px));
+  }
+  .chapter .graphic {
+    transform: translate3d(-3vw, var(--graphic-y, 0px), 0)
+               rotate(var(--graphic-rotate, 0deg)) scale(1.17);
+  }
+}
 </style>
 </head>
 
