@@ -2247,6 +2247,88 @@ a {
   .story-frame { min-height: 275px; height: 39svh; }
 }
 
+
+/* V26 — grelha responsiva e zona de segurança calculada entre texto e desenho.
+   O desenho nunca é usado como fundo do texto. */
+@media (max-width: 1250px) {
+  .chapter { box-sizing: border-box !important; }
+  .chapter .content {
+    box-sizing: border-box !important;
+    position: absolute !important;
+    left: clamp(94px, 17vw, 190px) !important;
+    right: clamp(18px, 5vw, 48px) !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    top: clamp(110px, 19svh, 230px) !important;
+  }
+  .chapter .content > *, .chapter .story-frame, .chapter .story-step {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .chapter p, .chapter .story-step p, .chapter .story-step .intro {
+    max-width: 100% !important;
+    overflow-wrap: break-word;
+  }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    position: absolute !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: 3vw !important;
+    width: min(60vw, 440px) !important;
+    height: auto !important;
+    max-width: none !important;
+    opacity: .14 !important;
+  }
+  #purista .graphic { opacity: .19 !important; }
+}
+@media (max-width: 850px) {
+  .chapter .content {
+    left: clamp(90px, 16vw, 132px) !important;
+    right: clamp(19px, 4vw, 34px) !important;
+    top: clamp(112px, 18svh, 195px) !important;
+  }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: min(67vw, 390px) !important;
+    right: 2vw !important;
+  }
+  .chapter .time-label { font-size: clamp(11px, 1.65vw, 14px) !important; }
+  .chapter h2, .chapter .story-step h2,
+  .chapter .story-step .escape-question,
+  .chapter .story-step .escape-definition-title {
+    font-size: clamp(31px, 5.3vw, 46px) !important;
+  }
+  .chapter .actions { max-width: 100%; }
+  .chapter .actions .action { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .chapter .content { left: 87px !important; right: 19px !important; top: clamp(110px, 18svh, 160px) !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 65vw !important;
+    right: 3vw !important;
+  }
+  .chapter .time-label { font-size: 10px !important; letter-spacing: .06em; }
+  .chapter h2, .chapter .story-step h2,
+  .chapter .story-step .escape-question,
+  .chapter .story-step .escape-definition-title { font-size: clamp(29px, 7.3vw, 36px) !important; }
+  .chapter p, .chapter .story-step p { font-size: clamp(13px, 3.45vw, 15px) !important; }
+}
+/* Banco com mais presença, deslocado para a direita e sem atravessar a headline. */
+@media (min-width: 851px) {
+  #hero-bench-webgl { width: min(51vw, 820px) !important; height: min(84svh, 850px) !important; right: -2vw !important; }
+}
+@media (max-width: 850px) {
+  #hero-bench-webgl { width: 70vw !important; height: min(58svh, 560px) !important; right: -20vw !important; top: 65% !important; }
+}
+@media (max-width: 480px) {
+  #hero-bench-webgl { width: 73vw !important; height: min(53svh, 480px) !important; right: -24vw !important; top: 65% !important; }
+}
+
 </style>
 </head>
 
@@ -4054,6 +4136,55 @@ window.addEventListener('resize',draw);
 canvas.addEventListener('pointerdown',e=>{cancelAnimationFrame(inertiaFrame);velX=0;velY=0;drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;velX=(e.clientX-px)*.009;velY=(e.clientY-py)*.007;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));px=e.clientX;py=e.clientY;draw()});function coast(){if(drag)return;velX*=.88;velY*=.88;if(Math.abs(velX)+Math.abs(velY)<.00015)return;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));draw();inertiaFrame=requestAnimationFrame(coast)}canvas.addEventListener('pointerup',()=>{drag=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)inertiaFrame=requestAnimationFrame(coast)});canvas.addEventListener('pointercancel',()=>{drag=false});draw();
 let idleLast=0;function idleSpin(t){if(!drag && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.getBoundingClientRect().bottom>0){if(idleLast)az+=Math.min((t-idleLast)*0.000075,0.005);draw()}idleLast=t;requestAnimationFrame(idleSpin)}requestAnimationFrame(idleSpin);
 
+</script>
+<script>
+
+/* V26 — reservar uma distância real entre conteúdo e ilustrações.
+   Mede o conteúdo visível após as transições e ao redimensionar. */
+(function(){
+  const chapters = [...document.querySelectorAll('.chapter')];
+  let scheduled = false;
+  function update(){
+    scheduled = false;
+    if(window.innerWidth > 1250) return;
+    chapters.forEach(chapter => {
+      const content = chapter.querySelector('.content');
+      const graphic = chapter.querySelector('.graphic');
+      if(!content || !graphic) return;
+      const step = content.querySelector('.story-step.active');
+      const label = content.querySelector('.time-label');
+      let bottom = label ? label.getBoundingClientRect().bottom : content.getBoundingClientRect().top;
+      if(step){
+        for(const node of step.querySelectorAll('h2,p,.actions')) bottom = Math.max(bottom,node.getBoundingClientRect().bottom);
+      } else {
+        for(const node of content.children) bottom = Math.max(bottom,node.getBoundingClientRect().bottom);
+      }
+      const area = chapter.getBoundingClientRect();
+      const hint = document.getElementById('timelineScrollHint');
+      const hintTop = hint ? hint.getBoundingClientRect().top : area.bottom - 80;
+      const safeTop = bottom + 26;
+      const safeBottom = Math.min(hintTop - 22, area.bottom - 26);
+      const available = Math.max(0, safeBottom - safeTop);
+      // A imagem pode encolher se necessário, mas nunca invade o texto.
+      const naturalWidth = Math.min(window.innerWidth * (window.innerWidth <= 480 ? .65 : .67),390);
+      const aspect = 650/600;
+      const width = Math.min(naturalWidth, available/aspect);
+      graphic.style.setProperty('width',Math.max(0,width)+'px','important');
+      graphic.style.setProperty('top',Math.max(0,safeTop-area.top)+'px','important');
+      graphic.style.setProperty('bottom','auto','important');
+      graphic.style.setProperty('right',window.innerWidth<=480?'3vw':'4vw','important');
+      graphic.style.visibility = width >= 70 ? 'visible':'hidden';
+    });
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('orientationchange',schedule,{passive:true});
+  document.addEventListener('transitionend',schedule,true);
+  const observer = new MutationObserver(schedule);
+  chapters.forEach(c=>observer.observe(c,{subtree:true,attributes:true,attributeFilter:['class']}));
+  document.fonts?.ready.then(schedule);
+  schedule();
+})();
 </script>
 </body>
 </html>
