@@ -2405,6 +2405,23 @@ a {
 }
 
 
+/* V30 — dimensões visuais equivalentes, sem alterar a área reservada aos desenhos.
+   O viewBox normaliza os três ícones sem os cortar. */
+@media (min-width: 1251px) {
+  #purista .graphic { top: 24% !important; }
+  #dinner .graphic { top: 27% !important; }
+}
+@media (min-width: 851px) and (max-width: 1250px) {
+  #purista .graphic { top: 26% !important; }
+  #dinner .graphic { top: 29% !important; }
+}
+/* Em mobile, manter a zona dos desenhos abaixo dos textos e botões. */
+@media (max-width: 850px) {
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    bottom: 8% !important;
+  }
+}
+
 /* V29 — desenho progressivo original + movimento subtil, mantendo a V27.
    As coordenadas e dimensões definidas na V27 permanecem intactas. */
 .chapter .graphic, .chapter.white .graphic,
@@ -2638,7 +2655,7 @@ a {
     <section class="chapter black" id="purista">
 
       <svg class="graphic"
-           viewBox="0 0 600 650"
+           viewBox="55 0 490 650"
            aria-hidden="true">
         <path d="
           M115 80H485
@@ -2677,7 +2694,7 @@ a {
     <section class="chapter white" id="dinner">
 
       <svg class="graphic"
-           viewBox="0 0 600 650"
+           viewBox="35 90 530 480"
            aria-hidden="true">
         <ellipse cx="310"
                  cy="330"
@@ -3234,13 +3251,14 @@ function animateTimelineGraphics() {
     const plateContinuation = chapter.id === 'dinner' ? afterTimeline : 0;
     const progress = smoothGraphicProgress;
     const draw = Math.max(0, Math.min(1100,
-      Math.round((1 - progress) * 750 - plateContinuation * 150)));
+      Math.round((1 - progress) * 750 - plateContinuation * 450)));
     // O desenho regressa ao início quando se faz scroll para cima.
     chapter.style.setProperty('--draw', reduceMotion ? '0' : String(draw));
     // Movimento discreto, sem mudar o enquadramento nem saltar entre cenas.
-    const tilt = mobile ? 2.2 : 4;
+    const tilt = mobile ? 2.4 : 3.2;
+    const baseTilt = [-3.5, 4, -3][i];
     chapter.style.setProperty('--graphic-rotate', reduceMotion ? '0deg' :
-      `${((progress - i * .3) * tilt).toFixed(2)}deg`);
+      `${(baseTilt + (progress - i * .3) * tilt).toFixed(2)}deg`);
     chapter.style.setProperty('--graphic-y', reduceMotion ? '0px' :
       `${((progress - i * .3) * (mobile ? -10 : -24)).toFixed(2)}px`);
   });
