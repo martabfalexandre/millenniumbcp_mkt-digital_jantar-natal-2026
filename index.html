@@ -840,6 +840,14 @@ input {
  .timeline-scroll-hint .hint-arrow {animation:none}
 }
 @media (prefers-reduced-motion:reduce) {.chapter,.story-step,.chapter .graphic {transition:none}}
+/* V38 — alteração única: descer o bloco de texto, mantendo a grelha e os gráficos intactos. */
+.chapter .content { transform:translateY(clamp(38px, 11svh, 115px)); }
+@media (max-aspect-ratio:1.1499) {
+  .chapter .content { transform:translateY(clamp(24px, 7svh, 64px)); }
+}
+@media (min-aspect-ratio:1.15) and (max-height:500px) {
+  .chapter .content { transform:translateY(clamp(8px, 3svh, 18px)); }
+}
 </style>
 </head>
 
