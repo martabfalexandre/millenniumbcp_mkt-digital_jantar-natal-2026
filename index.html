@@ -754,7 +754,7 @@ input {
  width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;
  object-fit:contain;place-self:center;opacity:.14;pointer-events:none;z-index:1;
  transform:translate3d(0,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
- transform-origin:center;transition:transform .15s linear;overflow:visible;
+ transform-origin:center;transition:none;overflow:visible;
 }
 .chapter.black .graphic {opacity:.18}
 .chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,0));transition:none}
@@ -1629,26 +1629,28 @@ chapters.forEach(chapter => {
 });
 
 function animateTimelineGraphics() {
-  // V44: o mesmo progresso que muda os cinco estados move os traços.
-  // Nenhuma animação consome scroll adicional ou usa temporizadores.
+  // V45: a navegação e os traços usam exatamente o mesmo progresso.
+  // Recupera o princípio da V20: deslocamento contínuo dos traços,
+  // sem janelas de revelação independentes nem animação temporal.
   const progress = getScrollProgress();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const windows = [[0, .60], [.60, .80], [.80, 1]];
   chapters.forEach((chapter, i) => {
-    const [start, end] = windows[i];
-    const local = clamp((progress - start) / (end - start));
     if (i === 0) {
-      // O labirinto desenha e apaga segmentos continuamente ao longo dos
-      // três estados de texto, sem mudar de posição ou reiniciar.
-      chapter.style.setProperty('--maze-phase', reduced ? '.35' : String(.85 - .94 * local));
+      // Três passos (0–.60): os segmentos do labirinto deslizam ao longo
+      // de todo o percurso, em vez de acabarem de desenhar no passo 1.
+      const p = clamp(progress / .60);
+      chapter.style.setProperty('--maze-phase', String(reduced ? .36 : .82 - p * 1.18));
     } else {
-      // Copo e prato: revelação incompleta ao longo do MESMO intervalo
-      // em que o respetivo texto está visível, nunca um segmento extra.
-      chapter.style.setProperty('--undrawn', reduced ? '.38' : String(.89 - .46 * local));
+      // O copo e o prato permanecem parcialmente desenhados, com o
+      // offset a acompanhar o scroll. Nunca chegam a 100%.
+      const start = i === 1 ? .60 : .80;
+      const end = i === 1 ? .80 : 1;
+      const p = clamp((progress - start) / (end - start));
+      chapter.style.setProperty('--undrawn', String(reduced ? .46 : .80 - p * .43));
     }
-    // O movimento é sobretudo o desenho; deslocação mínima e uniforme.
-    chapter.style.setProperty('--graphic-rotate', reduced ? '0deg' : '-1.5deg');
-    chapter.style.setProperty('--graphic-y', reduced ? '0px' : `${(-2 * local).toFixed(2)}px`);
+    // Mantém a caixa e o enquadramento absolutamente estáveis.
+    chapter.style.setProperty('--graphic-rotate', '-1.5deg');
+    chapter.style.setProperty('--graphic-y', '0px');
   });
   graphicFrameScheduled = false;
 }
