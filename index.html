@@ -1767,6 +1767,241 @@ a {
   .mapsection { margin-top: -2px !important; }
 }
 
+
+/* V14 — banco WebGL integrado no hero, sem dependências externas. */
+#hero-bench-webgl {
+  position:absolute; right:clamp(4%, 8vw, 11%); top:50%;
+  width:clamp(220px, 35vw, 540px); height:clamp(360px, 72vh, 690px);
+  transform:translateY(-50%); z-index:1; display:block;
+  background:transparent; touch-action:pan-y; cursor:grab;
+}
+#hero-bench-webgl:active { cursor:grabbing; }
+.hero .hero-bench { display:none; }
+@media (max-width:850px) {
+  #hero-bench-webgl { right:-7%; width:52vw; height:62vh; opacity:.87; }
+}
+@media (max-width:480px) {
+  #hero-bench-webgl { right:-20%; top:61%; width:62vw; height:53vh; opacity:.76; }
+}
+/* V14 — redução discreta da escala tipográfica, mantendo hierarquia e legibilidade. */
+.hero h1 { font-size:clamp(52px,8.65vw,132px); }
+.chapter h2 { font-size:clamp(44px,5.9vw,89px); }
+.mapsection h2, .awards-section h2 { font-size:clamp(38px,5vw,74px); }
+.award-card-heading .award-card-main { font-size:clamp(21px,2vw,27px); }
+.award-card-heading .award-card-prefix { font-size:clamp(16px,1.4vw,18px); }
+.awards-intro { font-size:clamp(15px,1.3vw,17px); }
+.awards-emphasis { font-size:clamp(16px,1.5vw,19px); }
+@media (max-width:850px) {
+  .hero h1 {font-size:clamp(48px,12.2vw,67px);}
+  .mapsection h2,.awards-section h2 {font-size:clamp(36px,7.2vw,61px);}
+}
+@media (max-width:480px) {
+  .hero h1 {font-size:clamp(48px,12.2vw,66px);}
+  .mapsection h2,.awards-section h2 {font-size:clamp(35px,8.7vw,47px);}
+}
+
+
+/* V15 — hierarquia tipográfica única e legibilidade consistente. */
+:root { --body-copy-size: clamp(15px, 1.25vw, 17px); }
+.chapter p, .story-step .intro, .story-step p,
+.awards-intro, .awards-instruction, .mapsection p {
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: var(--body-copy-size);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -.01em;
+}
+.awards-emphasis { font-family: Montserrat, Arial, sans-serif; font-weight: 700; }
+/* O texto da timeline fica numa zona reservada, longe dos desenhos. */
+@media (min-width: 851px) {
+  .chapter .content { width: min(56%, 740px); max-width: min(56%, 740px); }
+  .chapter .graphic { right: -15vw; width: min(38vw, 590px); opacity: .09; }
+  .chapter p, .story-step .intro, .story-step p { max-width: 100%; }
+}
+@media (max-width: 850px) {
+  .chapter .graphic { right: -38vw; width: 66vw; opacity: .045; }
+  .chapter .content { position: relative; z-index: 4; }
+  .chapter p, .story-step .intro, .story-step p { font-size: 15px; }
+}
+@media (max-width: 600px) {
+  /* Os elementos gráficos não podem passar por trás da cópia no telemóvel. */
+  .chapter .graphic { opacity: .025; right: -52vw; width: 66vw; }
+  .chapter .content { width: 100%; }
+}
+/* Menos tempo vazio na passagem do jantar para os Awards. */
+.cinematic { height: 245svh; }
+@media (max-width: 850px) { .cinematic { height: 250svh; } }
+.awards-section { padding-top: clamp(58px, 6svh, 84px); }
+/* Banco sempre contido na área de desenho, sem cortar pernas ou tampo. */
+#hero-bench-webgl {
+  right: clamp(12px, 5vw, 90px);
+  top: 52%;
+  width: clamp(260px, 38vw, 610px);
+  height: min(78svh, 720px);
+  max-height: calc(100svh - 110px);
+  opacity: 1;
+}
+@media (max-width: 850px) {
+  #hero-bench-webgl { right: 0; top: 55%; width: 55vw; height: 69svh; opacity: .86; }
+}
+@media (max-width: 480px) {
+  #hero-bench-webgl { right: 0; top: 58%; width: 57vw; height: 62svh; opacity: .79; }
+}
+
+
+/* V16 — recuperar a escala original dos desenhos da timeline.
+   Apenas um pequeno desvio lateral; o desenho pode sair da viewport,
+   mas nunca é reduzido para caber artificialmente. */
+@media (min-width: 851px) {
+  .chapter .content { width: auto; max-width: min(950px, 100%); }
+  .chapter .graphic { right: -8vw; width: min(43vw, 740px); opacity: .13; }
+  .chapter p, .story-step .intro, .story-step p { max-width: min(520px, 42vw); }
+}
+@media (min-width: 1600px) {
+  .chapter .content { max-width: min(900px, 52vw); }
+  .chapter p, .story-step .intro, .story-step p { max-width: clamp(480px, 33vw, 600px); }
+}
+@media (max-width: 850px) {
+  .chapter .graphic, .chapter.white .graphic {
+    right: -16%; width: 64vw; opacity: .13;
+  }
+  #purista .graphic { right: -17%; width: 68vw; opacity: .19; }
+  #dinner .graphic { right: -15%; width: 68vw; opacity: .12; }
+  #team .graphic { right: -17%; width: 68vw; opacity: .12; }
+}
+
+
+/* V17 — composição da timeline: desenhos com presença, mas sem disputar o texto. */
+@media (min-width: 851px) {
+  #purista .graphic { top: 24%; right: -7vw; width: min(45vw, 750px); }
+  #dinner .graphic { top: 32%; right: -7vw; width: min(46vw, 770px); }
+  .story-step .escape-question { font-size: clamp(42px, 5.15vw, 76px); letter-spacing: -.055em; }
+}
+@media (max-width: 850px) {
+  #purista .graphic { top: 78%; right: -17%; width: 68vw; }
+  #dinner .graphic { top: 83%; right: -15%; width: 70vw; }
+  .story-step .escape-question { font-size: clamp(32px, 6.7vw, 56px); letter-spacing: -.055em; line-height: 1.08; }
+}
+@media (max-width: 480px) {
+  #purista .graphic { top: 80%; right: -19%; width: 80vw; }
+  #dinner .graphic { top: 85%; right: -17%; width: 82vw; }
+  .story-step .escape-question { font-size: clamp(31px, 7.3vw, 42px); }
+}
+/* Menos distância vazia entre o último capítulo e os Awards. */
+.cinematic { height: 222svh; }
+@media (max-width: 850px) { .cinematic { height: 225svh; } }
+.awards-section { padding-top: clamp(42px, 4.5svh, 66px); }
+
+
+/* V18 — zona de segurança real para o texto, sem encolher os desenhos.
+   O fade incide apenas na zona esquerda do desenho, onde poderia tocar no texto. */
+@media (min-width: 851px) {
+  #dinner .graphic, #purista .graphic, #team .graphic {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 24%, #000 48%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 24%, #000 48%);
+  }
+  #dinner .graphic { right: -9vw; }
+  #purista .graphic { right: -9vw; }
+}
+@media (max-width: 850px) {
+  #dinner .graphic, #purista .graphic, #team .graphic {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 43%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 43%);
+  }
+}
+/* Os textos corridos têm o mesmo peso e contraste em todos os módulos. */
+.chapter p:not(.purista-highlight), .story-step .intro, .story-step p,
+.awards-intro, .awards-instruction, .mapsection p {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -.012em;
+}
+.awards-intro { color: #333338; }
+
+
+/* V19 — preservar os desenhos completos, sem máscaras que apagam os talheres
+   ou o labirinto. Mantê-los à direita do conteúdo com margem de segurança. */
+@media (min-width: 851px) {
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    right: 0 !important;
+    width: min(37vw, 650px) !important;
+  }
+  #team .graphic { top: 21%; }
+  #purista .graphic { top: 33%; }
+  #dinner .graphic { top: 31%; }
+}
+@media (max-width: 850px) {
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    right: -3vw !important;
+    width: min(68vw, 440px) !important;
+    top: 72% !important;
+  }
+}
+@media (max-width: 480px) {
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    right: -4vw !important;
+    width: 73vw !important;
+    top: 75% !important;
+  }
+}
+
+
+/* V20 — margem de segurança real, sem máscaras ou recortes artificiais.
+   O prato e os talheres mantêm-se juntos e visíveis. */
+@media (min-width: 851px) {
+  #dinner .graphic {
+    right: 1.5vw !important;
+    width: min(34vw, 600px) !important;
+    top: 34% !important;
+  }
+  #dinner .chapter-content, #dinner .chapter-inner {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (min-width: 851px) and (max-width: 1120px) {
+  #dinner .graphic { right: 0 !important; width: 31vw !important; }
+}
+/* O banco adapta-se ao espaço disponível e nunca ultrapassa a área do hero.
+   O enquadramento 3D já ajusta a distância da câmara à proporção do canvas. */
+#hero-bench-webgl {
+  box-sizing: border-box;
+  right: clamp(16px, 5vw, 92px);
+  top: 51%;
+  width: min(40vw, 620px);
+  height: min(73svh, 720px);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100svh - 128px);
+}
+@media (min-width: 1600px) {
+  #hero-bench-webgl { width: min(38vw, 700px); height: min(76svh, 780px); }
+}
+@media (max-width: 850px) {
+  #hero-bench-webgl {
+    right: 2vw; top: 59%;
+    width: min(52vw, 390px);
+    height: min(58svh, 550px);
+    max-height: calc(100svh - 120px);
+    opacity: 1;
+  }
+}
+@media (max-width: 480px) {
+  #hero-bench-webgl {
+    right: 0; top: 61%;
+    width: 53vw;
+    height: min(53svh, 430px);
+    max-height: calc(100svh - 115px);
+    opacity: 1;
+  }
+}
+@media (max-height: 600px) {
+  #hero-bench-webgl { height: 67svh; max-height: calc(100svh - 90px); }
+}
+
 </style>
 </head>
 
@@ -1799,7 +2034,10 @@ a {
     </p>
   </div>
 
-  <!-- BANCO APROVADO -->
+  <!-- BANCO 3D WEBGL — geometria V11 aprovada; SVG preservado como fallback -->
+  <canvas id="hero-bench-webgl" aria-label="Banco Millennium tridimensional interativo"></canvas>
+
+  <!-- BANCO ORIGINAL — fallback para navegadores sem WebGL -->
 
   <svg class="hero-bench"
        viewBox="0 0 400 560"
@@ -1958,7 +2196,7 @@ a {
           </div>
 
           <div class="story-step" data-step="2">
-            <h2>Com quem<br>vais escapar?</h2>
+            <h2 class="escape-question">Com quem<br>vais escapar?</h2>
 
             <p>
               Descobre quem vai enfrentar o desafio contigo.
@@ -3506,5 +3744,70 @@ document.querySelectorAll('[data-place]').forEach(button => {
 
 </script>
 
+<script>
+
+const canvas=document.getElementById('hero-bench-webgl');const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,depth:true})||canvas.getContext('webgl',{antialias:true,alpha:true,depth:true});
+if(!gl){canvas.style.display='none';document.querySelector('.hero-bench').style.display='block';throw new Error('WebGL indisponível')}
+let W=0,H=0,az=.62,el=.32,zoom=1,drag=false,px=0,py=0,lastDist=0;let velX=0,velY=0,inertiaFrame=0;
+const boxes=[];function addBox(a,b,w,d,color){let A=a,B=b,dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],len=Math.hypot(dx,dy,dz),up=[dx/len,dy/len,dz/len],helper=Math.abs(up[1])>.9?[1,0,0]:[0,1,0],side=norm(cross(up,helper)),depth=norm(cross(up,side));let pts=[];for(let s of [-1,1])for(let t of [-1,1])for(let u of [-1,1])pts.push([A[0]+(B[0]-A[0])*(s+1)/2+side[0]*t*w/2+depth[0]*u*d/2,A[1]+(B[1]-A[1])*(s+1)/2+side[1]*t*w/2+depth[1]*u*d/2,A[2]+(B[2]-A[2])*(s+1)/2+side[2]*t*w/2+depth[2]*u*d/2]);boxes.push({pts,color})}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function norm(v){let l=Math.hypot(...v);return v.map(x=>x/l)}
+// Geometria revista a partir da fotografia: tampo com maior balanço, pernas mais juntas no topo,
+// avental robusto imediatamente sob o assento e travessas mais altas e largas.
+addBox([0,4.14,0],[0,4.29,0],2.62,2.62,0);
+// Quatro pernas com inclinação suave para fora, afastando-se na base.
+const legTop=0.86, legBottom=1.48, topY=4.22, bottomY=-.72;
+for(let x of [-1,1])for(let z of [-1,1])addBox([x*legTop,topY,z*legTop],[x*legBottom,bottomY,z*legBottom],.30,.30,0);
+// Avental sob o tampo: quatro barras espessas ligando as pernas, sem preencher o centro.
+const apronY=4.045, apron=legTop+(legBottom-legTop)*(topY-apronY)/(topY-bottomY);
+for(let z of [-1,1])addBox([-apron,apronY,z*apron],[apron,apronY,z*apron],.40,.27,1);
+for(let x of [-1,1])addBox([x*apron,apronY,-apron],[x*apron,apronY,apron],.40,.27,1);
+// Travessas intermédias: um pouco acima e com secção maior.
+const y=1.42,s=legTop+(legBottom-legTop)*(topY-y)/(topY-bottomY);
+for(let z of [-1,1])addBox([-s,y,z*s],[s,y,z*s],.25,.25,1);
+for(let x of [-1,1])addBox([x*s,y,-s],[x*s,y,s],.25,.25,1);
+
+// A geometria e as proporções são as mesmas da V8. A diferença é a renderização na GPU.
+const VS=`attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uMVP;uniform mat3 uNormal;varying vec3 vNormal;varying vec3 vPosition;void main(){vNormal=normalize(uNormal*aNormal);vPosition=(uNormal*aPos);gl_Position=uMVP*vec4(aPos,1.);}`;
+const FS=`precision highp float;varying vec3 vNormal;varying vec3 vPosition;
+void main(){
+ vec3 n=normalize(vNormal);
+ vec3 key=normalize(vec3(-0.65,0.95,1.3));
+ vec3 fill=normalize(vec3(1.0,0.35,-0.6));
+ vec3 back=normalize(vec3(-0.3,0.5,-1.0));
+ float kd=max(dot(n,key),0.0);
+ float fd=max(dot(n,fill),0.0);
+ float bd=max(dot(n,back),0.0);
+ vec3 viewDir=normalize(vec3(0.,0.,1.));
+ vec3 halfKey=normalize(key+viewDir);
+ vec3 halfFill=normalize(fill+viewDir);
+ float sheen=pow(max(dot(n,halfKey),0.),27.)*0.24;
+ float highlight=pow(max(dot(n,halfFill),0.),80.)*0.16;
+ float edge=pow(1.0-max(dot(n,viewDir),0.),3.0)*0.10;
+ vec3 cerise=vec3(.88,.045,.41);
+ vec3 color=cerise*(.40+.48*kd+.19*fd+.07*bd)+vec3(1.,.55,.79)*(sheen+highlight+edge);
+ color=pow(color,vec3(.94));
+ gl_FragColor=vec4(color,1.);
+}`;
+function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));return sh}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,VS));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const faces=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+const positions=[],normals=[];
+for(const box of boxes){for(const ids of faces){const p=ids.map(i=>box.pts[i]);const v1=p[1].map((x,i)=>x-p[0][i]),v2=p[2].map((x,i)=>x-p[0][i]);const n=norm(cross(v1,v2));for(const idx of [0,1,2,0,2,3]){positions.push(...p[idx]);normals.push(...n)}}}
+function attrib(name,data){const loc=gl.getAttribLocation(program,name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0)}attrib('aPos',positions);attrib('aNormal',normals);
+const mvpLoc=gl.getUniformLocation(program,'uMVP'),normalLoc=gl.getUniformLocation(program,'uNormal');
+// Column-major matrix multiplication.
+function mul(a,b){const r=new Float32Array(16);for(let c=0;c<4;c++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)r[c*4+row]+=a[k*4+row]*b[c*4+k];return r}
+function translate(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1])}
+function rotY(a){let c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])}
+function rotX(a){let c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])}
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0])}
+function draw(){const dpr=Math.min(devicePixelRatio||1,2.5),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}W=canvas.clientWidth;H=canvas.clientHeight;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+const model=mul(rotX(el),mul(rotY(az),translate(0,-1.73,0)));const safeDistance=Math.max(12.6, 8.8/Math.max(W/H,0.3));const view=translate(0,0,-safeDistance/zoom);const proj=perspective(.77,W/H,.1,100);gl.uniformMatrix4fv(mvpLoc,false,mul(proj,mul(view,model)));
+// Normal matrix from pure rotation (translation omitted).
+const r=mul(rotX(el),rotY(az));gl.uniformMatrix3fv(normalLoc,false,new Float32Array([r[0],r[1],r[2],r[4],r[5],r[6],r[8],r[9],r[10]]));gl.drawArrays(gl.TRIANGLES,0,positions.length/3)}
+window.addEventListener('resize',draw);
+canvas.addEventListener('pointerdown',e=>{cancelAnimationFrame(inertiaFrame);velX=0;velY=0;drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;velX=(e.clientX-px)*.009;velY=(e.clientY-py)*.007;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));px=e.clientX;py=e.clientY;draw()});function coast(){if(drag)return;velX*=.88;velY*=.88;if(Math.abs(velX)+Math.abs(velY)<.00015)return;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));draw();inertiaFrame=requestAnimationFrame(coast)}canvas.addEventListener('pointerup',()=>{drag=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)inertiaFrame=requestAnimationFrame(coast)});canvas.addEventListener('pointercancel',()=>{drag=false});draw();
+let idleLast=0;function idleSpin(t){if(!drag && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.getBoundingClientRect().bottom>0){if(idleLast)az+=Math.min((t-idleLast)*0.000075,0.005);draw()}idleLast=t;requestAnimationFrame(idleSpin)}requestAnimationFrame(idleSpin);
+
+</script>
 </body>
 </html>
