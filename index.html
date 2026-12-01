@@ -758,24 +758,11 @@ input {
 }
 .chapter.black .graphic {opacity:.18}
 .chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,.17));transition:none}
-/* V47 — animação de traço por comprimento real: forma reconhecível,
-   lacunas que percorrem os caminhos, inclusive copo e garfo. */
-#team .graphic path {
-  stroke-dasharray: calc(var(--path-length,1100) * .24) calc(var(--path-length,1100) * .095);
-  stroke-dashoffset: calc(var(--path-length,1100) * var(--maze-phase,.28));
-}
-#purista .graphic path {
-  stroke-dasharray: calc(var(--path-length,1100) * .78) calc(var(--path-length,1100) * .22);
-  stroke-dashoffset: calc(var(--path-length,1100) * var(--cup-phase,.19));
-}
-#dinner .graphic ellipse {
-  stroke-dasharray: calc(var(--path-length,1100) * .88) calc(var(--path-length,1100) * .12);
-  stroke-dashoffset: calc(var(--path-length,1100) * var(--plate-phase,.11));
-}
-#dinner .graphic path {
-  stroke-dasharray: calc(var(--path-length,1100) * .79) calc(var(--path-length,1100) * .21);
-  stroke-dashoffset: calc(var(--path-length,1100) * var(--fork-phase,.18));
-}
+/* V48 — lacunas discretas e progressão contínua */
+#team .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .34) calc(var(--path-length,1100) * .055);stroke-dashoffset:calc(var(--path-length,1100) * var(--maze-phase,.11))}
+#purista .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .90) calc(var(--path-length,1100) * .10);stroke-dashoffset:calc(var(--path-length,1100) * var(--cup-phase,.07))}
+#dinner .graphic ellipse {stroke-dasharray:calc(var(--path-length,1100) * .93) calc(var(--path-length,1100) * .07);stroke-dashoffset:calc(var(--path-length,1100) * var(--plate-phase,.045))}
+#dinner .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .89) calc(var(--path-length,1100) * .11);stroke-dashoffset:calc(var(--path-length,1100) * var(--fork-phase,.07))}
 .time-label {font-size:clamp(10px,min(1.05vw,1.65svh),17px);font-weight:800;letter-spacing:.11em;color:var(--pink);margin-bottom:clamp(12px,2svh,22px)}
 .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {
  font-size:clamp(25px,min(4.5vw,7.6svh),74px);font-weight:800;letter-spacing:-.055em;line-height:1.07;
@@ -1669,22 +1656,15 @@ function animateTimelineGraphics(timestamp) {
     const motion = i === 2 ? Math.min(1.25, local + afterTimeline * .25) : local;
 
     if (i === 0) {
-      chapter.style.setProperty('--maze-phase',
-        String(graphicReducedMotion.matches ? .19 : .28 - .24 * local));
+      chapter.style.setProperty('--maze-phase', String(graphicReducedMotion.matches ? .11 : .11 - .105 * local));
     } else if (i === 1) {
-      chapter.style.setProperty('--cup-phase',
-        String(graphicReducedMotion.matches ? .09 : .19 - .23 * local));
+      chapter.style.setProperty('--cup-phase', String(graphicReducedMotion.matches ? .07 : .07 - .09 * local));
     } else {
-      chapter.style.setProperty('--plate-phase',
-        String(graphicReducedMotion.matches ? .07 : .11 - .15 * motion));
-      chapter.style.setProperty('--fork-phase',
-        String(graphicReducedMotion.matches ? .08 : .18 - .27 * motion));
+      chapter.style.setProperty('--plate-phase', String(graphicReducedMotion.matches ? .045 : .045 - .07 * motion));
+      chapter.style.setProperty('--fork-phase', String(graphicReducedMotion.matches ? .07 : .07 - .10 * motion));
     }
-
-    chapter.style.setProperty('--graphic-rotate',
-      `${graphicReducedMotion.matches ? 0 : (-1.6 + 1.2 * motion).toFixed(3)}deg`);
-    chapter.style.setProperty('--graphic-y',
-      `${graphicReducedMotion.matches ? 0 : (3 - 5 * motion).toFixed(2)}px`);
+    chapter.style.setProperty('--graphic-rotate', `${graphicReducedMotion.matches ? 0 : (-1.2 + 1.0 * motion).toFixed(3)}deg`);
+    chapter.style.setProperty('--graphic-y', `${graphicReducedMotion.matches ? 0 : (2 - 4 * motion).toFixed(2)}px`);
   });
 
   if (Math.abs(graphicTarget - graphicProgress) > .00015) {
