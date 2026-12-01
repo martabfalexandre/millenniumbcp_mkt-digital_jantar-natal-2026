@@ -2347,8 +2347,8 @@ a {
 .chapter .content { min-width: 0; }
 .chapter .story-frame { width: 100%; }
 .chapter .story-step { min-width: 0; }
-/* O labirinto não se move com a progressão das três cenas. */
-#team .graphic { transform: none !important; transition: none !important; }
+/* O labirinto mantém o mesmo enquadramento nas três cenas,
+   mas acompanha o scroll com uma rotação discreta. */
 @media (min-width: 1251px) {
   .chapter { padding-left: clamp(160px, 19vw, 350px); padding-right: 4vw; }
   .chapter .content { width: min(58vw, 900px) !important; max-width: none !important; }
@@ -2401,6 +2401,22 @@ a {
   #hero-bench-webgl { width: 68vw !important; right: -10vw !important; top: 65% !important; }
 }
 
+
+/* V28 — movimento orgânico consistente em todos os formatos.
+   As coordenadas e dimensões definidas na V27 permanecem intactas. */
+.chapter .graphic, .chapter.white .graphic,
+#team .graphic, #purista .graphic, #dinner .graphic {
+  transform: translate3d(0, var(--graphic-y, 0px), 0) rotate(var(--graphic-rotate, 0deg)) !important;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    transform: none !important;
+    transition: none !important;
+  }
+}
 </style>
 </head>
 
@@ -3205,37 +3221,18 @@ function animateTimelineGraphics() {
     ? target
     : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
 
-  const mobileIllustrations = window.matchMedia('(max-width: 850px)').matches;
-  // No mobile, o prato continua a desenhar-se enquanto a timeline sai
-  // do ecrã, sem alterar a progressão nem as outras ilustrações.
-  const trackBounds = track.getBoundingClientRect();
-  const afterTimeline = clamp((window.innerHeight - trackBounds.bottom) / (window.innerHeight * .85));
+  // Movimento suave e reversível: cada ilustração conserva SEMPRE o mesmo
+  // tamanho e ponto de ancoragem. O scroll altera apenas a inclinação e
+  // uma pequena deslocação, sem reposicionar os elementos entre etapas.
+  const reduced = reduceMotion;
+  const phase = smoothGraphicProgress * Math.PI * 2;
   chapters.forEach((chapter, i) => {
-    if (mobileIllustrations) {
-      const isPlate = chapter.id === 'dinner';
-      const plateContinuation = isPlate ? afterTimeline : 0;
-      chapter.style.setProperty('--graphic-y',
-        `${Math.round((smoothGraphicProgress - i * .3) * -10)}px`);
-      chapter.style.setProperty('--graphic-rotate', '0deg');
-      chapter.style.setProperty('--draw',
-        `0`);
-      return;
-    }
-    // No desktop, prolongar também o desenho do prato até deixar
-    // de estar visível na transição para a secção seguinte.
-    const plateContinuation = chapter.id === 'dinner' ? afterTimeline : 0;
-    chapter.style.setProperty(
-      '--graphic-y',
-      `${Math.round((smoothGraphicProgress - i * .3) * -120 - plateContinuation * 18)}px`
-    );
-    chapter.style.setProperty(
-      '--graphic-rotate',
-      `${Math.round((smoothGraphicProgress - i * .3) * 8)}deg`
-    );
-    chapter.style.setProperty(
-      '--draw',
-      `0`
-    );
+    const offset = i * 0.48;
+    const sway = Math.sin(phase - offset);
+    const drift = Math.cos(phase - offset);
+    chapter.style.setProperty('--graphic-y', `${reduced ? 0 : (drift * 12).toFixed(2)}px`);
+    chapter.style.setProperty('--graphic-rotate', `${reduced ? 0 : (sway * 5).toFixed(2)}deg`);
+    chapter.style.setProperty('--draw', '0');
   });
 
   if (Math.abs(target - smoothGraphicProgress) > .0005) {
