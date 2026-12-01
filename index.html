@@ -732,7 +732,7 @@ input {
   --type-eyebrow: clamp(12px, 1.4vw, 17px);
 }.award-card-heading { font-family: "Montserrat", sans-serif; }@media  (max-width: 850px) {:root { --type-h2: clamp(34px, 8.3vw, 58px); --type-body: clamp(15px, 3.8vw, 18px); }}@media  (max-width: 480px) {:root { --type-h2: clamp(32px, 8vw, 40px); }}@media  (min-width: 851px) {#hero-bench-webgl { width: min(51vw, 820px) !important; height: min(84svh, 850px) !important; right: -2vw !important; }}@media  (max-width: 850px) {#hero-bench-webgl { width: 70vw !important; height: min(58svh, 560px) !important; right: -20vw !important; top: 65% !important; }}@media  (max-width: 480px) {#hero-bench-webgl { width: 73vw !important; height: min(53svh, 480px) !important; right: -24vw !important; top: 65% !important; }}:root { --type-h2: clamp(40px, 4.1vw, 66px); }@media  (min-width: 1251px) {#hero-bench-webgl { width: min(44vw, 700px) !important; right: 5vw !important; height: min(78svh, 760px) !important; }}@media  (min-width: 851px) and (max-width: 1250px) {:root { --type-h2: clamp(35px, 3.8vw, 49px); }#hero-bench-webgl { width: 43vw !important; right: 4vw !important; height: 75svh !important; }}@media  (max-width: 850px) {:root { --type-h2: clamp(30px, 5.3vw, 43px); }#hero-bench-webgl { width: 66vw !important; right: -7vw !important; height: 54svh !important; top: 65% !important; }}@media  (max-width: 480px) {:root { --type-h2: clamp(29px, 7.2vw, 36px); }#hero-bench-webgl { width: 68vw !important; right: -10vw !important; top: 65% !important; }}
 /* V33 — TIMELINE: único sistema estrutural de grelha, sem sobreposições */
-.cinematic { height:440svh; position:relative; background:var(--black); }
+.cinematic { height:220svh; position:relative; background:var(--black); }
 .sticky-stage { height:100svh; height:100dvh; position:sticky; top:0; overflow:hidden; isolation:isolate; background:var(--black); }
 .chapter {
  --stage-gap:clamp(20px,3vw,60px); --text-w:minmax(0,1.08fr); --gfx-w:minmax(0,.92fr);
@@ -758,6 +758,12 @@ input {
 }
 .chapter.black .graphic {opacity:.18}
 .chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,0));transition:none}
+/* V41 — o labirinto mantém segmentos desenhados e apagados em movimento.
+   O desenho não se completa e continua a evoluir nos três passos. */
+#team .graphic path {
+  stroke-dasharray: calc(var(--path-length,1100) * .22) calc(var(--path-length,1100) * .105);
+  stroke-dashoffset: calc(var(--path-length,1100) * var(--maze-phase,1));
+}
 .time-label {font-size:clamp(10px,min(1.05vw,1.65svh),17px);font-weight:800;letter-spacing:.11em;color:var(--pink);margin-bottom:clamp(12px,2svh,22px)}
 .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {
  font-size:clamp(25px,min(4.5vw,7.6svh),74px);font-weight:800;letter-spacing:-.055em;line-height:1.07;
@@ -1066,7 +1072,7 @@ input {
     <section class="chapter black" id="purista">
 
       <div class="graphic-slot"><svg class="graphic"
-           viewBox="55 0 490 650" preserveAspectRatio="xMidYMid meet"
+           viewBox="62 12 476 626" preserveAspectRatio="xMidYMid meet"
            aria-hidden="true">
         <path d="
           M115 80H485
@@ -1105,7 +1111,7 @@ input {
     <section class="chapter white" id="dinner">
 
       <div class="graphic-slot"><svg class="graphic"
-           viewBox="35 90 530 480" preserveAspectRatio="xMidYMid meet"
+           viewBox="30 85 540 490" preserveAspectRatio="xMidYMid meet"
            aria-hidden="true">
         <ellipse cx="310"
                  cy="330"
@@ -1602,8 +1608,7 @@ const storySteps = [
 
 let scrollScheduled = false;
 
-// A navegação reage ao scroll real; só os desenhos têm inércia suave.
-let smoothGraphicProgress = null;
+// Navegação e ilustrações partilham o mesmo progresso de scroll.
 let graphicFrameScheduled = false;
 
 /* No Team Building, a posição do labirinto é calculada UMA VEZ a partir
@@ -1624,24 +1629,26 @@ chapters.forEach(chapter => {
 });
 
 function animateTimelineGraphics() {
-  // Uma única fonte de progresso para capítulos, texto e desenho.
+  // V44: o mesmo progresso que muda os cinco estados move os traços.
+  // Nenhuma animação consome scroll adicional ou usa temporizadores.
   const progress = getScrollProgress();
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const intervals = [[0, .60], [.60, .80], [.80, 1]];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const windows = [[0, .60], [.60, .80], [.80, 1]];
   chapters.forEach((chapter, i) => {
-    const [start, end] = intervals[i];
+    const [start, end] = windows[i];
     const local = clamp((progress - start) / (end - start));
-    // O desenho entra progressivamente e permanece inteiro até à saída
-    // do capítulo. Não se apaga enquanto o texto ainda está visível.
-    const reveal = clamp(local / (i === 0 ? .20 : .30));
-    const eased = reveal * reveal * (3 - 2 * reveal);
-    chapter.style.setProperty('--undrawn', reduceMotion ? '0' : String(1 - eased));
-    // Coreografia uniforme, sem oscilação de sentido nem atraso artificial.
-    const move = local;
-    chapter.style.setProperty('--graphic-rotate', reduceMotion ? '0deg' :
-      `${(-2.2 + move * .75).toFixed(2)}deg`);
-    chapter.style.setProperty('--graphic-y', reduceMotion ? '0px' :
-      `${(-7 * move).toFixed(2)}px`);
+    if (i === 0) {
+      // O labirinto desenha e apaga segmentos continuamente ao longo dos
+      // três estados de texto, sem mudar de posição ou reiniciar.
+      chapter.style.setProperty('--maze-phase', reduced ? '.35' : String(.85 - .94 * local));
+    } else {
+      // Copo e prato: revelação incompleta ao longo do MESMO intervalo
+      // em que o respetivo texto está visível, nunca um segmento extra.
+      chapter.style.setProperty('--undrawn', reduced ? '.38' : String(.89 - .46 * local));
+    }
+    // O movimento é sobretudo o desenho; deslocação mínima e uniforme.
+    chapter.style.setProperty('--graphic-rotate', reduced ? '0deg' : '-1.5deg');
+    chapter.style.setProperty('--graphic-y', reduced ? '0px' : `${(-2 * local).toFixed(2)}px`);
   });
   graphicFrameScheduled = false;
 }
@@ -1807,7 +1814,7 @@ ticks.forEach(tick => {
       track.offsetHeight - window.innerHeight
     );
 
-    const destinations = [.03, .68, .88];
+    const destinations = [.015, .605, .805];
 
     window.scrollTo({
       top: trackTop + distance * destinations[index],
@@ -1821,7 +1828,7 @@ ticks.forEach(tick => {
 /* NAVEGAÇÃO POR ETAPAS COM AS SETAS DO TECLADO
    Cinco momentos: três revelações do Team Building, Purista e Jantar.
    Mantém as animações dependentes do scroll e evita dezenas de toques. */
-const timelineStops = [.015, .215, .415, .615, .815];
+const timelineStops = [.01, .205, .405, .605, .805];
 let lastTimelineKeyTime = 0;
 
 document.addEventListener('keydown', event => {
