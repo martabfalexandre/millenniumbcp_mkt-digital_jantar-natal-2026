@@ -1704,6 +1704,12 @@ a {
 }
 
 
+/* V12 — impedir zoom automático do Safari iOS ao focar o nome.
+   O Safari amplia inputs com fonte inferior a 16px. */
+@media (hover: none) and (pointer: coarse) {
+  .award-input { font-size: 16px; }
+}
+
 /* V11 — um único desenho de seta, com o mesmo glifo das indicações originais. */
 .awards-swipe-hint .hint-arrow,
 .awards-arrow {
@@ -3388,7 +3394,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
     bottom.appendChild(wrap);
     let chosen = '';
     const message = el('p', 'award-card-message');
-    const submit = el('button', 'award-submit', 'Confirmar voto ↗');
+    const submit = el('button', 'award-submit', 'Confirmar voto');
     submit.type = 'button';
     submit.disabled = !connected;
     if (!connected) submit.textContent = 'Votação indisponível na pré-visualização';
