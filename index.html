@@ -2329,6 +2329,78 @@ a {
   #hero-bench-webgl { width: 73vw !important; height: min(53svh, 480px) !important; right: -24vw !important; top: 65% !important; }
 }
 
+
+/* V27 — sistema de composição estável: escalas e posições por viewport,
+   sem alterar as ilustrações ao mudar de etapa. */
+:root { --type-h2: clamp(40px, 4.1vw, 66px); }
+.chapter h2, .chapter .story-step h2,
+.chapter .story-step .escape-question,
+.chapter .story-step .escape-definition-title,
+.awards-section h2, .mapsection h2 {
+  font-family: Montserrat, sans-serif !important;
+  font-size: var(--type-h2) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.05em !important;
+}
+.chapter .story-step .escape-question { white-space: normal !important; }
+.chapter .content { min-width: 0; }
+.chapter .story-frame { width: 100%; }
+.chapter .story-step { min-width: 0; }
+/* O labirinto não se move com a progressão das três cenas. */
+#team .graphic { transform: none !important; transition: none !important; }
+@media (min-width: 1251px) {
+  .chapter { padding-left: clamp(160px, 19vw, 350px); padding-right: 4vw; }
+  .chapter .content { width: min(58vw, 900px) !important; max-width: none !important; }
+  #team .graphic { width: min(39vw, 670px) !important; right: 0 !important; top: 16% !important; }
+  #purista .graphic, #dinner .graphic { right: 1.5vw !important; }
+  .story-step .escape-definition-title { white-space: nowrap !important; }
+  #hero-bench-webgl { width: min(44vw, 700px) !important; right: 5vw !important; height: min(78svh, 760px) !important; }
+}
+@media (min-width: 851px) and (max-width: 1250px) {
+  :root { --type-h2: clamp(35px, 3.8vw, 49px); }
+  .chapter { padding: 90px 3vw 60px clamp(140px, 15vw, 200px) !important; }
+  .chapter .content { position: relative !important; left: auto !important; right: auto !important; top: auto !important; width: min(66vw, 760px) !important; max-width: none !important; }
+  #team .graphic { width: 36vw !important; top: 18% !important; right: -3vw !important; }
+  #purista .graphic, #dinner .graphic { width: 31vw !important; right: 0 !important; top: 32% !important; }
+  #hero-bench-webgl { width: 43vw !important; right: 4vw !important; height: 75svh !important; }
+}
+@media (max-width: 850px) {
+  :root { --type-h2: clamp(30px, 5.3vw, 43px); }
+  .chapter { padding: 0 !important; }
+  .chapter .content {
+    position: absolute !important;
+    left: clamp(88px, 15vw, 125px) !important;
+    right: clamp(18px, 4vw, 32px) !important;
+    top: clamp(105px, 16svh, 165px) !important;
+    width: auto !important; max-width: none !important;
+  }
+  .chapter .content h2 { margin-bottom: 20px; }
+  .chapter .content p { max-width: 100% !important; }
+  .chapter .story-frame { min-height: 0 !important; height: min(40svh, 340px) !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    position: absolute !important; top: auto !important; bottom: 8% !important;
+    right: 2vw !important; width: min(70vw, 510px) !important;
+    max-width: none !important; height: auto !important;
+    opacity: .16 !important; visibility: visible !important;
+  }
+  #purista .graphic { opacity: .2 !important; }
+  .timeline-scroll-hint { left: 50% !important; transform: translateX(-50%) !important; }
+  .chapter .actions .action { white-space: nowrap !important; font-size: clamp(10px, 1.7vw, 12px) !important; }
+  #hero-bench-webgl { width: 66vw !important; right: -7vw !important; height: 54svh !important; top: 65% !important; }
+}
+@media (max-width: 480px) {
+  :root { --type-h2: clamp(29px, 7.2vw, 36px); }
+  .chapter .content { left: 83px !important; right: 17px !important; top: clamp(105px, 16svh, 145px) !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: 69vw !important; right: 2vw !important; bottom: 8% !important;
+  }
+  .chapter .actions .action { font-size: 10px !important; padding: 14px 11px !important; }
+  #hero-bench-webgl { width: 68vw !important; right: -10vw !important; top: 65% !important; }
+}
+
 </style>
 </head>
 
@@ -4136,55 +4208,6 @@ window.addEventListener('resize',draw);
 canvas.addEventListener('pointerdown',e=>{cancelAnimationFrame(inertiaFrame);velX=0;velY=0;drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;velX=(e.clientX-px)*.009;velY=(e.clientY-py)*.007;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));px=e.clientX;py=e.clientY;draw()});function coast(){if(drag)return;velX*=.88;velY*=.88;if(Math.abs(velX)+Math.abs(velY)<.00015)return;az+=velX;el=Math.max(-1.25,Math.min(1.25,el+velY));draw();inertiaFrame=requestAnimationFrame(coast)}canvas.addEventListener('pointerup',()=>{drag=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)inertiaFrame=requestAnimationFrame(coast)});canvas.addEventListener('pointercancel',()=>{drag=false});draw();
 let idleLast=0;function idleSpin(t){if(!drag && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.getBoundingClientRect().bottom>0){if(idleLast)az+=Math.min((t-idleLast)*0.000075,0.005);draw()}idleLast=t;requestAnimationFrame(idleSpin)}requestAnimationFrame(idleSpin);
 
-</script>
-<script>
-
-/* V26 — reservar uma distância real entre conteúdo e ilustrações.
-   Mede o conteúdo visível após as transições e ao redimensionar. */
-(function(){
-  const chapters = [...document.querySelectorAll('.chapter')];
-  let scheduled = false;
-  function update(){
-    scheduled = false;
-    if(window.innerWidth > 1250) return;
-    chapters.forEach(chapter => {
-      const content = chapter.querySelector('.content');
-      const graphic = chapter.querySelector('.graphic');
-      if(!content || !graphic) return;
-      const step = content.querySelector('.story-step.active');
-      const label = content.querySelector('.time-label');
-      let bottom = label ? label.getBoundingClientRect().bottom : content.getBoundingClientRect().top;
-      if(step){
-        for(const node of step.querySelectorAll('h2,p,.actions')) bottom = Math.max(bottom,node.getBoundingClientRect().bottom);
-      } else {
-        for(const node of content.children) bottom = Math.max(bottom,node.getBoundingClientRect().bottom);
-      }
-      const area = chapter.getBoundingClientRect();
-      const hint = document.getElementById('timelineScrollHint');
-      const hintTop = hint ? hint.getBoundingClientRect().top : area.bottom - 80;
-      const safeTop = bottom + 26;
-      const safeBottom = Math.min(hintTop - 22, area.bottom - 26);
-      const available = Math.max(0, safeBottom - safeTop);
-      // A imagem pode encolher se necessário, mas nunca invade o texto.
-      const naturalWidth = Math.min(window.innerWidth * (window.innerWidth <= 480 ? .65 : .67),390);
-      const aspect = 650/600;
-      const width = Math.min(naturalWidth, available/aspect);
-      graphic.style.setProperty('width',Math.max(0,width)+'px','important');
-      graphic.style.setProperty('top',Math.max(0,safeTop-area.top)+'px','important');
-      graphic.style.setProperty('bottom','auto','important');
-      graphic.style.setProperty('right',window.innerWidth<=480?'3vw':'4vw','important');
-      graphic.style.visibility = width >= 70 ? 'visible':'hidden';
-    });
-  }
-  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
-  addEventListener('resize',schedule,{passive:true});
-  addEventListener('orientationchange',schedule,{passive:true});
-  document.addEventListener('transitionend',schedule,true);
-  const observer = new MutationObserver(schedule);
-  chapters.forEach(c=>observer.observe(c,{subtree:true,attributes:true,attributeFilter:['class']}));
-  document.fonts?.ready.then(schedule);
-  schedule();
-})();
 </script>
 </body>
 </html>
