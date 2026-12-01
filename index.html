@@ -732,7 +732,7 @@ input {
   --type-eyebrow: clamp(12px, 1.4vw, 17px);
 }.award-card-heading { font-family: "Montserrat", sans-serif; }@media  (max-width: 850px) {:root { --type-h2: clamp(34px, 8.3vw, 58px); --type-body: clamp(15px, 3.8vw, 18px); }}@media  (max-width: 480px) {:root { --type-h2: clamp(32px, 8vw, 40px); }}@media  (min-width: 851px) {#hero-bench-webgl { width: min(51vw, 820px) !important; height: min(84svh, 850px) !important; right: -2vw !important; }}@media  (max-width: 850px) {#hero-bench-webgl { width: 70vw !important; height: min(58svh, 560px) !important; right: -20vw !important; top: 65% !important; }}@media  (max-width: 480px) {#hero-bench-webgl { width: 73vw !important; height: min(53svh, 480px) !important; right: -24vw !important; top: 65% !important; }}:root { --type-h2: clamp(40px, 4.1vw, 66px); }@media  (min-width: 1251px) {#hero-bench-webgl { width: min(44vw, 700px) !important; right: 5vw !important; height: min(78svh, 760px) !important; }}@media  (min-width: 851px) and (max-width: 1250px) {:root { --type-h2: clamp(35px, 3.8vw, 49px); }#hero-bench-webgl { width: 43vw !important; right: 4vw !important; height: 75svh !important; }}@media  (max-width: 850px) {:root { --type-h2: clamp(30px, 5.3vw, 43px); }#hero-bench-webgl { width: 66vw !important; right: -7vw !important; height: 54svh !important; top: 65% !important; }}@media  (max-width: 480px) {:root { --type-h2: clamp(29px, 7.2vw, 36px); }#hero-bench-webgl { width: 68vw !important; right: -10vw !important; top: 65% !important; }}
 /* V33 — TIMELINE: único sistema estrutural de grelha, sem sobreposições */
-.cinematic { height:400svh; position:relative; background:var(--black); }
+.cinematic { height:440svh; position:relative; background:var(--black); }
 .sticky-stage { height:100svh; height:100dvh; position:sticky; top:0; overflow:hidden; isolation:isolate; background:var(--black); }
 .chapter {
  --stage-gap:clamp(20px,3vw,60px); --text-w:minmax(0,1.08fr); --gfx-w:minmax(0,.92fr);
@@ -748,7 +748,7 @@ input {
 .chapter.black {background:var(--black);color:#fff}
 .chapter.is-active {opacity:1;visibility:visible;transform:none;z-index:3}
 .chapter.is-exiting {opacity:0;visibility:visible;transform:translateY(-8px);z-index:2}
-.chapter .content {grid-area:copy;position:relative;z-index:3;min-width:0;min-height:0;align-self:center;width:100%;display:grid;align-content:center}
+.chapter .content {grid-area:copy;position:relative;z-index:3;min-width:0;min-height:0;align-self:start;width:100%;display:grid;align-content:start}
 .chapter .graphic-slot {grid-area:art;position:relative;min-width:0;min-height:0;width:100%;height:100%;align-self:stretch;justify-self:stretch;overflow:visible;}
 .chapter .graphic {position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;
  width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;
@@ -757,15 +757,15 @@ input {
  transform-origin:center;transition:transform .15s linear;overflow:visible;
 }
 .chapter.black .graphic {opacity:.18}
-.chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1100;stroke-dashoffset:var(--draw,0);transition:stroke-dashoffset .15s linear}
+.chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,0));transition:none}
 .time-label {font-size:clamp(10px,min(1.05vw,1.65svh),17px);font-weight:800;letter-spacing:.11em;color:var(--pink);margin-bottom:clamp(12px,2svh,22px)}
 .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {
  font-size:clamp(25px,min(4.5vw,7.6svh),74px);font-weight:800;letter-spacing:-.055em;line-height:1.07;
  margin:0 0 clamp(14px,2.4svh,26px);max-width:100%;overflow-wrap:normal;text-wrap:balance;
 }
 .chapter p,.story-step p,.story-step .intro {font-size:clamp(12px,min(1.32vw,2.35svh),18px);line-height:1.52;letter-spacing:-.01em;max-width:100%;margin:0 0 clamp(12px,2svh,22px)}
-.story-frame {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'story';min-width:0;min-height:0;width:100%;align-items:center}
-.story-step {grid-area:story;position:relative;inset:auto;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:0;
+.story-frame {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'story';min-width:0;min-height:0;width:100%;align-items:start}
+.story-step {grid-area:story;position:relative;inset:auto;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;min-height:0;
  opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none;
  transition:opacity .6s ease,transform .7s ease,visibility .6s}
 .story-step.active {opacity:1;visibility:visible;transform:none;pointer-events:auto}
@@ -782,7 +782,7 @@ input {
  grid-template-areas:'copy' 'art';row-gap:var(--stage-gap);
  padding:clamp(92px,12svh,130px) clamp(18px,5vw,55px) clamp(78px,10svh,112px) clamp(82px,13vw,132px);
  }
- .chapter .content {align-self:end;align-content:end}
+ .chapter .content {align-self:start;align-content:start}
  .chapter .graphic {width:100%;height:100%;max-height:100%;}
  .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {font-size:clamp(23px,min(7.5vw,5.5svh),51px);margin-bottom:clamp(10px,1.7svh,20px)}
  .chapter p,.story-step p,.story-step .intro {font-size:clamp(11px,min(3.35vw,1.95svh),17px);line-height:1.46;margin-bottom:clamp(8px,1.2svh,16px)}
@@ -800,17 +800,25 @@ input {
  .chapter {padding-left:70px;padding-right:14px;grid-template-rows:minmax(0,1.22fr) minmax(100px,.78fr)}
  .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {font-size:clamp(21px,min(7vw,5svh),34px)}
 }
+
 /* V35 — ilustrações grandes, traço fino e corte permitido só na margem direita.
    Os três capítulos usam exatamente a mesma geometria CSS. */
 .chapter .graphic-slot {overflow:visible;}
 .chapter .graphic {
-  width:135%; max-width:none; height:100%;
-  transform-origin:7% 50%;
+  width:142%; max-width:none; height:100%;
+  transform-origin:10% 50%;
   transform:translate3d(0,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
 }
 @media (max-aspect-ratio:1.1499) {
-  .chapter .graphic {width:145%;max-width:none;height:100%;transform-origin:5% 50%;}
+  .chapter .graphic {width:152%;max-width:none;height:100%;transform-origin:8% 50%;}
 }
+/* V37: proporção ótica do traço adaptada à escala disponível. */
+@media (max-aspect-ratio:1.1499) {
+ .chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke-width:clamp(1.45px,.4vw,2.1px)}
+}
+/* Desenho e texto são camadas distintas; não deslocar as caixas de grelha. */
+.chapter .graphic {transition:none;}
+.chapter,.story-step {transition:opacity .42s ease, transform .42s ease, visibility .42s;}
 /* Recuperar o indicador de scroll aprovado, na mesma linguagem do EXPLORA O DIA. */
 .timeline-scroll-hint {
   position:absolute;z-index:26;left:50%;bottom:clamp(18px,3.2svh,36px);
@@ -1595,42 +1603,39 @@ let graphicFrameScheduled = false;
    Assim, as três etapas partilham a mesma posição durante a animação.
    Nas restantes secções, mantém-se a medição do conteúdo visível. */
 
+// Cada elemento usa o comprimento real do seu traçado: nenhum fica cortado
+// por um dasharray genérico, mesmo quando o SVG é escalado.
+chapters.forEach(chapter => {
+  chapter.querySelectorAll('.graphic path,.graphic ellipse,.graphic circle,.graphic line,.graphic rect')
+    .forEach(shape => {
+      if (typeof shape.getTotalLength === 'function') {
+        const length = Math.max(1, shape.getTotalLength());
+        shape.style.setProperty('--path-length', String(length + 1));
+      }
+    });
+});
+
 function animateTimelineGraphics() {
-  const target = getScrollProgress();
-  if (smoothGraphicProgress === null) smoothGraphicProgress = target;
+  // Uma única fonte de progresso para capítulos, texto e desenho.
+  const progress = getScrollProgress();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  smoothGraphicProgress = reduceMotion
-    ? target
-    : smoothGraphicProgress + (target - smoothGraphicProgress) * .17;
-
-  // V29: recuperar o efeito ORIGINAL de traçado progressivo da timeline.
-  // Mantém a geometria, dimensão e posição fixas da V27: apenas as linhas
-  // se revelam/recolhem com o scroll, com uma inclinação discreta.
-  const trackBounds = track.getBoundingClientRect();
-  const afterTimeline = clamp((window.innerHeight - trackBounds.bottom) / (window.innerHeight * .85));
-  const mobile = window.matchMedia('(max-aspect-ratio: 1.1499)').matches;
+  const intervals = [[0, .60], [.60, .80], [.80, 1]];
   chapters.forEach((chapter, i) => {
-    const plateContinuation = chapter.id === 'dinner' ? afterTimeline : 0;
-    const progress = smoothGraphicProgress;
-    const draw = Math.max(0, Math.min(1100,
-      Math.round((1 - progress) * 750 - plateContinuation * 450)));
-    // O desenho regressa ao início quando se faz scroll para cima.
-    chapter.style.setProperty('--draw', reduceMotion ? '0' : String(draw));
-    // Movimento discreto, sem mudar o enquadramento nem saltar entre cenas.
-    const tilt = mobile ? 1.1 : 1.5;
-    const baseTilt = -2.6; // mesma inclinação nos três desenhos
+    const [start, end] = intervals[i];
+    const local = clamp((progress - start) / (end - start));
+    // O desenho entra progressivamente e permanece inteiro até à saída
+    // do capítulo. Não se apaga enquanto o texto ainda está visível.
+    const reveal = clamp(local / (i === 0 ? .20 : .30));
+    const eased = reveal * reveal * (3 - 2 * reveal);
+    chapter.style.setProperty('--undrawn', reduceMotion ? '0' : String(1 - eased));
+    // Coreografia uniforme, sem oscilação de sentido nem atraso artificial.
+    const move = local;
     chapter.style.setProperty('--graphic-rotate', reduceMotion ? '0deg' :
-      `${(baseTilt + (progress - i * .3) * tilt).toFixed(2)}deg`);
+      `${(-2.2 + move * .75).toFixed(2)}deg`);
     chapter.style.setProperty('--graphic-y', reduceMotion ? '0px' :
-      `${((progress - i * .3) * (mobile ? -5 : -10)).toFixed(2)}px`);
+      `${(-7 * move).toFixed(2)}px`);
   });
-
-  if (Math.abs(target - smoothGraphicProgress) > .0005) {
-    requestAnimationFrame(animateTimelineGraphics);
-  } else {
-    smoothGraphicProgress = target;
-    graphicFrameScheduled = false;
-  }
+  graphicFrameScheduled = false;
 }
 
 function scheduleTimelineGraphics() {
