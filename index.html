@@ -732,7 +732,7 @@ input {
   --type-eyebrow: clamp(12px, 1.4vw, 17px);
 }.award-card-heading { font-family: "Montserrat", sans-serif; }@media  (max-width: 850px) {:root { --type-h2: clamp(34px, 8.3vw, 58px); --type-body: clamp(15px, 3.8vw, 18px); }}@media  (max-width: 480px) {:root { --type-h2: clamp(32px, 8vw, 40px); }}@media  (min-width: 851px) {#hero-bench-webgl { width: min(51vw, 820px) !important; height: min(84svh, 850px) !important; right: -2vw !important; }}@media  (max-width: 850px) {#hero-bench-webgl { width: 70vw !important; height: min(58svh, 560px) !important; right: -20vw !important; top: 65% !important; }}@media  (max-width: 480px) {#hero-bench-webgl { width: 73vw !important; height: min(53svh, 480px) !important; right: -24vw !important; top: 65% !important; }}:root { --type-h2: clamp(40px, 4.1vw, 66px); }@media  (min-width: 1251px) {#hero-bench-webgl { width: min(44vw, 700px) !important; right: 5vw !important; height: min(78svh, 760px) !important; }}@media  (min-width: 851px) and (max-width: 1250px) {:root { --type-h2: clamp(35px, 3.8vw, 49px); }#hero-bench-webgl { width: 43vw !important; right: 4vw !important; height: 75svh !important; }}@media  (max-width: 850px) {:root { --type-h2: clamp(30px, 5.3vw, 43px); }#hero-bench-webgl { width: 66vw !important; right: -7vw !important; height: 54svh !important; top: 65% !important; }}@media  (max-width: 480px) {:root { --type-h2: clamp(29px, 7.2vw, 36px); }#hero-bench-webgl { width: 68vw !important; right: -10vw !important; top: 65% !important; }}
 /* V33 — TIMELINE: único sistema estrutural de grelha, sem sobreposições */
-.cinematic { height:220svh; position:relative; background:var(--black); }
+.cinematic { height:205svh; position:relative; background:var(--black); }
 .sticky-stage { height:100svh; height:100dvh; position:sticky; top:0; overflow:hidden; isolation:isolate; background:var(--black); }
 .chapter {
  --stage-gap:clamp(20px,3vw,60px); --text-w:minmax(0,1.08fr); --gfx-w:minmax(0,.92fr);
@@ -758,11 +758,8 @@ input {
 }
 .chapter.black .graphic {opacity:.18}
 .chapter .graphic path,.chapter .graphic ellipse,.chapter .graphic circle,.chapter .graphic line,.chapter .graphic rect {stroke:currentColor;fill:none;stroke-width:clamp(2px, .22vw + 1.15px, 4px);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--path-length,1100);stroke-dashoffset:calc(var(--path-length,1100) * var(--undrawn,.17));transition:none}
-/* V48 — lacunas discretas e progressão contínua */
-#team .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .34) calc(var(--path-length,1100) * .055);stroke-dashoffset:calc(var(--path-length,1100) * var(--maze-phase,.11))}
-#purista .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .90) calc(var(--path-length,1100) * .10);stroke-dashoffset:calc(var(--path-length,1100) * var(--cup-phase,.07))}
-#dinner .graphic ellipse {stroke-dasharray:calc(var(--path-length,1100) * .93) calc(var(--path-length,1100) * .07);stroke-dashoffset:calc(var(--path-length,1100) * var(--plate-phase,.045))}
-#dinner .graphic path {stroke-dasharray:calc(var(--path-length,1100) * .89) calc(var(--path-length,1100) * .11);stroke-dashoffset:calc(var(--path-length,1100) * var(--fork-phase,.07))}
+/* V50: o desenho dos caminhos é controlado diretamente pelo JS,
+   com comprimentos reais de cada SVG (sem cálculos CSS frágeis). */
 .time-label {font-size:clamp(10px,min(1.05vw,1.65svh),17px);font-weight:800;letter-spacing:.11em;color:var(--pink);margin-bottom:clamp(12px,2svh,22px)}
 .chapter h2,.story-step h2,.story-step .escape-question,.story-step .escape-definition-title {
  font-size:clamp(25px,min(4.5vw,7.6svh),74px);font-weight:800;letter-spacing:-.055em;line-height:1.07;
@@ -816,6 +813,18 @@ input {
 }
 @media (max-aspect-ratio:1.1499) {
   .chapter .graphic {width:152%;max-width:none;height:100%;transform-origin:8% 50%;}
+}
+/* V55: copo apenas ligeiramente maior, sem alterar a grelha. */
+#purista .graphic { width:150%; }
+@media (max-aspect-ratio:1.1499) { #purista .graphic { width:160%; } }
+/* V52: no ecrã vertical o prato/garfo ficam dentro da zona visível.
+   Mantém-se a mesma caixa de grelha e a rotação do scroll. */
+@media (max-aspect-ratio:1.1499) {
+ #dinner .graphic {
+   width:118%;
+   transform:translate3d(-12%,var(--graphic-y,0px),0) rotate(var(--graphic-rotate,0deg));
+   transform-origin:50% 50%;
+ }
 }
 /* V37: proporção ótica do traço adaptada à escala disponível. */
 @media (max-aspect-ratio:1.1499) {
@@ -1011,8 +1020,8 @@ input {
       <div class="graphic-slot"><svg class="graphic"
            viewBox="0 0 600 650" preserveAspectRatio="xMidYMid meet"
            aria-hidden="true">
+        <path data-maze-outline="true" d="M50 40H550V610H50V40"/>
         <path d="
-          M50 40H550V610H50V40
           M130 40V140H290V210H120V310H420V160H550
           M50 420H250V360H500V500H320V610
           M140 500V560H230
@@ -1073,16 +1082,10 @@ input {
       <div class="graphic-slot"><svg class="graphic"
            viewBox="62 12 476 626" preserveAspectRatio="xMidYMid meet"
            aria-hidden="true">
-        <path d="
-          M115 80H485
-          L425 390
-          Q300 450 175 390Z
-          M300 427V545
-          M195 555H405
-          M125 190H475
-          M435 100L525 25
-          M465 55L535 115
-        "/>
+        <path d="M115 80H485 L425 390 Q300 450 175 390Z"/>
+        <path d="M300 427V545 M195 555H405"/>
+        <path d="M125 190H475"/>
+        <path d="M435 100L525 25 M465 55L535 115"/>
       </svg></div>
 
       <div class="content">
@@ -1122,12 +1125,9 @@ input {
                  rx="125"
                  ry="125"/>
 
-        <path d="
-          M90 140V545
-          M60 140V250Q90 285 120 250V140
-          M520 140V545
-          M500 140Q550 250 520 340
-        "/>
+        <path data-cutlery="fork-stem" d="M90 140V545"/>
+        <path data-cutlery="fork-head" d="M60 140V250Q90 285 120 250V140"/>
+        <path data-cutlery="knife" d="M520 140V545 M500 140Q550 250 520 340"/>
       </svg></div>
 
       <div class="content">
@@ -1623,6 +1623,7 @@ chapters.forEach(chapter => {
       if (typeof shape.getTotalLength === 'function') {
         const length = Math.max(1, shape.getTotalLength());
         shape.style.setProperty('--path-length', String(length + 1));
+        shape.dataset.traceLength = String(length);
       }
     });
 });
@@ -1655,16 +1656,53 @@ function animateTimelineGraphics(timestamp) {
     const local = clamp((progress - start) / (end - start));
     const motion = i === 2 ? Math.min(1.25, local + afterTimeline * .25) : local;
 
-    if (i === 0) {
-      chapter.style.setProperty('--maze-phase', String(graphicReducedMotion.matches ? .11 : .11 - .105 * local));
-    } else if (i === 1) {
-      chapter.style.setProperty('--cup-phase', String(graphicReducedMotion.matches ? .07 : .07 - .09 * local));
-    } else {
-      chapter.style.setProperty('--plate-phase', String(graphicReducedMotion.matches ? .045 : .045 - .07 * motion));
-      chapter.style.setProperty('--fork-phase', String(graphicReducedMotion.matches ? .07 : .07 - .10 * motion));
-    }
-    chapter.style.setProperty('--graphic-rotate', `${graphicReducedMotion.matches ? 0 : (-1.2 + 1.0 * motion).toFixed(3)}deg`);
-    chapter.style.setProperty('--graphic-y', `${graphicReducedMotion.matches ? 0 : (2 - 4 * motion).toFixed(2)}px`);
+    const shapes = chapter.querySelectorAll('.graphic path, .graphic ellipse');
+    shapes.forEach((shape, shapeIndex) => {
+      const length = Number(shape.dataset.traceLength) || shape.getTotalLength();
+      if (!Number.isFinite(length) || length <= 0) return;
+      if (graphicReducedMotion.matches) {
+        shape.style.strokeDasharray = `${length * .76} ${length * .24}`;
+        shape.style.strokeDashoffset = '0';
+        return;
+      }
+      // Lacunas sempre presentes: os traços nascem e desaparecem ao
+      // atravessar o desenho. O movimento só avança com o scroll.
+      // O labirinto percorre os TRÊS passos numa única progressão lenta.
+      const phase = i === 0 ? local : motion;
+      if (i === 0) {
+        const outer = shape.hasAttribute('data-maze-outline');
+        if (outer) {
+          // Moldura menos completa do que os corredores interiores.
+          const dash = length * .125;
+          const gap = length * .19;
+          shape.style.strokeDasharray = `${dash} ${gap}`;
+          shape.style.strokeDashoffset = String(length * (.04 - .065 * phase));
+        } else {
+          // Os caminhos interiores continuam a formar-se e desfazer-se.
+          const dash = length * (.255 + .035 * Math.sin(phase * Math.PI));
+          const gap = length * .115;
+          shape.style.strokeDasharray = `${dash} ${gap}`;
+          shape.style.strokeDashoffset = String(length * (.075 - .12 * phase));
+        }
+      } else {
+        // Desenhar (não apagar): o comprimento visível cresce com o scroll,
+        // mas nunca chega aos 100%. Prato, garfo e copo individualmente.
+        const isCutlery = i === 2 && shape.hasAttribute('data-cutlery');
+        // V56: ilustrações reconhecíveis logo à entrada do capítulo.
+        // Os traços continuam a crescer devagar, de forma constante,
+        // até à transição seguinte; nunca ficam 100% completos.
+        const eased = Math.pow(Math.min(1, phase), 1.15);
+        const startVisible = i === 1 ? .64 : isCutlery ? .60 : .68;
+        const visible = startVisible + (.94 - startVisible) * eased;
+        shape.style.strokeDasharray = `${length * visible} ${length * (2 - visible)}`;
+        shape.style.strokeDashoffset = '0';
+      }
+    });
+    // Rotação quase impercetível: menos de meio grau por módulo.
+    chapter.style.setProperty('--graphic-rotate',
+      `${graphicReducedMotion.matches ? 0 : (-.25 + .45 * motion).toFixed(3)}deg`);
+    chapter.style.setProperty('--graphic-y',
+      `${graphicReducedMotion.matches ? 0 : (1 - 2 * motion).toFixed(2)}px`);
   });
 
   if (Math.abs(graphicTarget - graphicProgress) > .00015) {
