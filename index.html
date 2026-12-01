@@ -1638,6 +1638,79 @@ chapters.forEach(chapter => {
     });
 });
 
+/* V62 — máscara de traçado em unidades do SVG, independente da escala do
+   ecrã e de vector-effect: non-scaling-stroke. Mantém o SVG original intacto. */
+const traceNS = 'http://www.w3.org/2000/svg';
+const traceMasks = new Map();
+const traceShapes = chapters.map(chapter => Array.from(chapter.querySelectorAll('.graphic path, .graphic ellipse')));
+traceShapes.slice(1).forEach((shapes, chapterOffset) => {
+  const chapterIndex = chapterOffset + 1;
+  const svg = chapters[chapterIndex].querySelector('.graphic');
+  const defs = document.createElementNS(traceNS, 'defs');
+  svg.insertBefore(defs, svg.firstChild);
+  shapes.forEach((shape, index) => {
+    const mask = document.createElementNS(traceNS, 'mask');
+    const id = `timeline-trace-${chapterIndex}-${index}`;
+    mask.id = id;
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    mask.setAttribute('maskContentUnits', 'userSpaceOnUse');
+    mask.setAttribute('mask-type', 'alpha');
+    const box = shape.getBBox();
+    mask.setAttribute('x', box.x - 30);
+    mask.setAttribute('y', box.y - 30);
+    mask.setAttribute('width', box.width + 60);
+    mask.setAttribute('height', box.height + 60);
+    defs.appendChild(mask);
+    // Cada subcaminho tem a sua animação, incluindo a base do copo e os talheres.
+    const pieces = shape.tagName.toLowerCase() === 'path'
+      ? shape.getAttribute('d').match(/M[^M]+/g) : [null];
+    const traces = pieces.map((piece, pieceIndex) => {
+      const line = document.createElementNS(traceNS, shape.tagName.toLowerCase());
+      if (piece !== null) line.setAttribute('d', piece.trim());
+      else ['cx','cy','rx','ry'].forEach(key => line.setAttribute(key, shape.getAttribute(key)));
+      line.style.setProperty('stroke', '#fff');
+      line.style.setProperty('fill', 'none');
+      line.style.setProperty('stroke-width', '24');
+      line.style.setProperty('stroke-linecap', 'butt');
+      line.style.setProperty('vector-effect', 'none');
+      mask.appendChild(line);
+      const length = line.getTotalLength();
+      const closed = piece === null || /z\s*$/i.test(piece);
+      // Nas formas fechadas, a lacuna fica à esquerda, também em ecrãs estreitos.
+      let center = .5;
+      if (closed && piece !== null) {
+        let best = Infinity;
+        for (let j = 0; j <= 200; j++) {
+          const fraction = j / 200;
+          const point = line.getPointAtLength(length * fraction);
+          const distance = Math.hypot((point.x - box.x) * 2, point.y - (box.y + box.height * .45));
+          if (distance < best) { best = distance; center = fraction; }
+        }
+      }
+      return {line, length, closed, center, reverse: chapterIndex === 1 || shape.getAttribute('data-cutlery') === 'fork-head'};
+    });
+    shape.style.strokeDasharray = 'none';
+    shape.style.strokeDashoffset = '0';
+    shape.setAttribute('mask', `url(#${id})`);
+    traceMasks.set(shape, traces);
+  });
+});
+function drawTimelineShape(shape, visible) {
+  const traces = traceMasks.get(shape);
+  if (!traces) return;
+  traces.forEach(({line, length, closed, center, reverse}) => {
+    const gap = 1 - visible;
+    if (closed) {
+      // Uma única lacuna que encolhe, centrada no lado esquerdo. Nunca 100%.
+      line.style.strokeDasharray = `${length * visible} ${length * gap}`;
+      line.style.strokeDashoffset = String(length * (1 - center - gap / 2));
+    } else {
+      line.style.strokeDasharray = `${length * visible} ${length * (2 - visible)}`;
+      line.style.strokeDashoffset = reverse ? String(-length * gap) : '0';
+    }
+  });
+}
+
 // V46 — O capítulo responde ao scroll imediatamente. Só a coreografia
 // gráfica tem uma inércia curta, limitada, para evitar tremores e flashes.
 let graphicProgress = null;
@@ -1666,13 +1739,15 @@ function animateTimelineGraphics(timestamp) {
     const local = clamp((progress - start) / (end - start));
     const motion = i === 2 ? Math.min(1.25, local + afterTimeline * .25) : local;
 
-    const shapes = chapter.querySelectorAll('.graphic path, .graphic ellipse');
+    const shapes = traceShapes[i];
     shapes.forEach((shape, shapeIndex) => {
       const length = Number(shape.dataset.traceLength) || shape.getTotalLength();
       if (!Number.isFinite(length) || length <= 0) return;
       if (graphicReducedMotion.matches) {
-        shape.style.strokeDasharray = `${length * .76} ${length * .24}`;
-        shape.style.strokeDashoffset = '0';
+        if (i === 0) {
+          shape.style.strokeDasharray = `${length * .76} ${length * .24}`;
+          shape.style.strokeDashoffset = '0';
+        } else drawTimelineShape(shape, .93);
         return;
       }
       // Lacunas sempre presentes: os traços nascem e desaparecem ao
@@ -1695,25 +1770,14 @@ function animateTimelineGraphics(timestamp) {
           shape.style.strokeDashoffset = String(length * (.075 - .12 * phase));
         }
       } else {
-        // Desenhar (não apagar): o comprimento visível cresce com o scroll,
-        // mas nunca chega aos 100%. Prato, garfo e copo individualmente.
+        // A forma começa reconhecível. O desenho cresce sem depender
+        // do tamanho do SVG, e o prato continua a evoluir na saída.
         const isCutlery = i === 2 && shape.hasAttribute('data-cutlery');
-        // V56: ilustrações reconhecíveis logo à entrada do capítulo.
-        // Os traços continuam a crescer devagar, de forma constante,
-        // até à transição seguinte; nunca ficam 100% completos.
-        // V60: mantém exatamente a geometria da V57. Só os traços mudam.
-        // As linhas surgem primeiro na zona esquerda/visível; o prato
-        // começa mais completo e continua a desenhar-se até ao fim.
-        const eased = Math.pow(Math.min(1, phase), 1.15);
-        const isPlate = i === 2 && shape.tagName.toLowerCase() === 'ellipse';
-        const startVisible = i === 1 ? .68 : isCutlery ? .64 : .79;
-        const endVisible = i === 1 ? .96 : isCutlery ? .96 : .975;
-        const visible = startVisible + (endVisible - startVisible) * eased;
-        shape.style.strokeDasharray = `${length * visible} ${length * (2 - visible)}`;
-        // Uma elipse começa naturalmente no extremo direito do SVG.
-        // Deslocar o início do traço meia volta revela-o à esquerda,
-        // sem deslocar, redimensionar ou rodar a ilustração.
-        shape.style.strokeDashoffset = isPlate ? String(-length * .5) : '0';
+        const initial = i === 1 ? (traceMasks.get(shape)[0].closed ? .82 : .76) : isCutlery ? .71 : .84;
+        const final = i === 1 ? .965 : isCutlery ? .965 : .98;
+        const drawingProgress = i === 2 ? clamp(motion / 1.25) : local;
+        const visible = initial + (final - initial) * drawingProgress;
+        drawTimelineShape(shape, visible);
       }
     });
     // Rotação quase impercetível: menos de meio grau por módulo.
