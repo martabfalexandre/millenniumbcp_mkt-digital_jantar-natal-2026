@@ -1701,11 +1701,19 @@ function animateTimelineGraphics(timestamp) {
         // V56: ilustrações reconhecíveis logo à entrada do capítulo.
         // Os traços continuam a crescer devagar, de forma constante,
         // até à transição seguinte; nunca ficam 100% completos.
-        const eased = Math.pow(Math.min(1, phase), .95);
-        const startVisible = i === 1 ? .59 : isCutlery ? .53 : .62;
-        const visible = startVisible + (.93 - startVisible) * eased;
+        // V60: mantém exatamente a geometria da V57. Só os traços mudam.
+        // As linhas surgem primeiro na zona esquerda/visível; o prato
+        // começa mais completo e continua a desenhar-se até ao fim.
+        const eased = Math.pow(Math.min(1, phase), 1.15);
+        const isPlate = i === 2 && shape.tagName.toLowerCase() === 'ellipse';
+        const startVisible = i === 1 ? .68 : isCutlery ? .64 : .79;
+        const endVisible = i === 1 ? .96 : isCutlery ? .96 : .975;
+        const visible = startVisible + (endVisible - startVisible) * eased;
         shape.style.strokeDasharray = `${length * visible} ${length * (2 - visible)}`;
-        shape.style.strokeDashoffset = '0';
+        // Uma elipse começa naturalmente no extremo direito do SVG.
+        // Deslocar o início do traço meia volta revela-o à esquerda,
+        // sem deslocar, redimensionar ou rodar a ilustração.
+        shape.style.strokeDashoffset = isPlate ? String(-length * .5) : '0';
       }
     });
     // Rotação quase impercetível: menos de meio grau por módulo.
