@@ -2035,6 +2035,43 @@ a {
   #hero-bench-webgl { width: 65vw; height: min(52svh, 440px); right: -3vw; }
 }
 
+
+/* V22 — corrigir a dupla deslocação horizontal no mobile.
+   O content absoluto já é posicionado a partir da área de padding do capítulo. */
+@media (max-width: 850px) {
+  .chapter .content {
+    left: 0 !important;
+    right: 24px !important;
+    width: auto !important;
+    max-width: none !important;
+    top: 24% !important;
+  }
+  .chapter { overflow: hidden; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: min(45vw, 235px) !important;
+    right: 5vw !important;
+    max-width: none;
+    opacity: .14;
+    top: var(--mobile-graphic-top, 70%) !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #purista .graphic { opacity: .19; }
+  .timeline-scroll-hint { left: 44%; }
+  .story-step .escape-definition-title { white-space: normal !important; overflow-wrap: normal; }
+  .story-step h2, .chapter h2 { overflow-wrap: normal; }
+}
+@media (max-width: 480px) {
+  .chapter .content { right: 17px !important; top: 23% !important; }
+  .chapter .graphic, .chapter.white .graphic,
+  #team .graphic, #purista .graphic, #dinner .graphic {
+    width: min(46vw, 205px) !important;
+    right: 4vw !important;
+  }
+}
+/* Mantém a rotação e o enquadramento do banco V21 no hero. */
+
 </style>
 </head>
 
@@ -2825,8 +2862,14 @@ function positionMobileGraphics() {
       });
     }
 
+    // Área reservada à ilustração: nunca entra no texto nem sai pelo fundo.
+    const stageHeight = chapter.getBoundingClientRect().height;
+    const graphicRatio = 650 / 600; // viewBox dos desenhos
+    const availableHeight = Math.max(100, stageHeight - (contentBottom - chapterTop) - 24);
+    const maxGraphicWidth = Math.min(window.innerWidth * .46, 205, availableHeight / graphicRatio);
+    graphic.style.setProperty('width', `${Math.max(90, maxGraphicWidth)}px`, 'important');
     graphic.style.setProperty('--mobile-graphic-top',
-      `${Math.max(0, Math.ceil(contentBottom - chapterTop + 32))}px`);
+      `${Math.max(0, Math.ceil(contentBottom - chapterTop + 18))}px`);
   });
 }
 
@@ -2848,10 +2891,10 @@ function animateTimelineGraphics() {
       const isPlate = chapter.id === 'dinner';
       const plateContinuation = isPlate ? afterTimeline : 0;
       chapter.style.setProperty('--graphic-y',
-        `${Math.round((smoothGraphicProgress - i * .3) * -28 - plateContinuation * 18)}px`);
+        `${Math.round((smoothGraphicProgress - i * .3) * -10)}px`);
       chapter.style.setProperty('--graphic-rotate', '0deg');
       chapter.style.setProperty('--draw',
-        `${Math.round((1 - smoothGraphicProgress) * 750 - plateContinuation * 150)}`);
+        `0`);
       return;
     }
     // No desktop, prolongar também o desenho do prato até deixar
@@ -2867,7 +2910,7 @@ function animateTimelineGraphics() {
     );
     chapter.style.setProperty(
       '--draw',
-      `${Math.round((1 - smoothGraphicProgress) * 750 - plateContinuation * 150)}`
+      `0`
     );
   });
 
