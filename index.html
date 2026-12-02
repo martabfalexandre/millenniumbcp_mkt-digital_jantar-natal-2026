@@ -2494,10 +2494,13 @@ document.querySelectorAll('[data-place]').forEach(button => {
 </script>
 <script>
 
-/* AWARDS 2026 — API privada Google Sheets, sem login */
+/* AWARDS 2026 — Supabase, sem login; interface original preservada */
 (() => {
   'use strict';
-  const API = 'https://script.google.com/macros/s/AKfycbyOtHDSw9_qR2FrNMoRiOfZRgJkS_SxlX3qBv1wbi6DxwEHf2cxTVSJvBnj__SpviIK/exec';
+  const API = 'https://qvcrhejbrqcvfqhfuoma.supabase.co/rest/v1';
+  // Chave pública (publishable); nunca incluir secret/service_role neste HTML.
+  const API_KEY = 'sb_publishable_YpewzgQh2wEx-YkGJjj04g_9vCDuDoT';
+  const VOTING_OPEN = true;
   const KEY = 'millennium_awards_2026_visitor';
   const track = document.getElementById('awardsTrack');
   const status = document.getElementById('awardsStatus');
@@ -2525,28 +2528,54 @@ document.querySelectorAll('[data-place]').forEach(button => {
     visitor = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
     status.textContent = 'O teu browser não está a guardar os votos entre visitas. Ativa o armazenamento local para os poderes alterar mais tarde.';
   }
-  // JSONP é necessário para comunicar entre GitHub Pages e Apps Script.
-  // Não incluir dados privados nos parâmetros: os votos são visíveis ao dono da folha.
-  function api(params) {
-    return new Promise((resolve, reject) => {
-      const callback = 'awardsCallback_' + Math.random().toString(36).slice(2);
-      const script = document.createElement('script');
-      const timer = setTimeout(() => finish(new Error('A ligação demorou demasiado. Tenta novamente.')), 18000);
-      let finished = false;
-      function finish(error, data) {
-        if (finished) return;
-        finished = true;
-        clearTimeout(timer);
-        script.remove();
-        delete window[callback];
-        if (error) reject(error); else resolve(data);
+  // A interface mantém o mesmo contrato interno de config/mine/vote.
+  // Só o transporte muda: Google Apps Script (JSONP) -> Supabase (REST RPC).
+  async function rpc(functionName, payload) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 18000);
+    try {
+      const response = await fetch(API + '/rpc/' + functionName, {
+        method: 'POST',
+        headers: {
+          'apikey': API_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        cache: 'no-store'
+      });
+      const body = await response.text();
+      let data;
+      try { data = body ? JSON.parse(body) : null; }
+      catch (e) { throw new Error('Resposta inesperada do serviço de votação.'); }
+      if (!response.ok) {
+        throw new Error((data && (data.message || data.error)) || 'Não foi possível guardar ou consultar o voto.');
       }
-      window[callback] = data => finish(null, data);
-      script.onerror = () => finish(new Error('Não foi possível comunicar com a votação.'));
-      const query = new URLSearchParams({ ...params, callback });
-      script.src = API + '?' + query.toString();
-      document.head.appendChild(script);
-    });
+      return data;
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error('A ligação demorou demasiado. Tenta novamente.');
+      if (e instanceof TypeError) throw new Error('Não foi possível comunicar com a votação.');
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function api(params) {
+    if (params.action === 'config') {
+      return Promise.resolve({ ok: true, participants, categories, open: VOTING_OPEN });
+    }
+    if (params.action === 'mine') {
+      return rpc('awards_my_votes', { p_visitor: params.visitor })
+        .then(saved => ({ ok: true, votes: saved || {}, open: VOTING_OPEN }));
+    }
+    if (params.action === 'vote') {
+      return rpc('awards_vote', {
+        p_visitor: params.visitor,
+        p_category: params.category,
+        p_name: params.name
+      });
+    }
+    return Promise.reject(new Error('Operação de votação desconhecida.'));
   }
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-PT');
   const el = (tag, cls, content) => {
@@ -2618,7 +2647,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
     const submit = el('button', 'award-submit', 'Confirmar voto');
     submit.type = 'button';
     submit.disabled = !connected;
-    if (!connected) submit.textContent = 'Votação indisponível na pré-visualização';
+    if (!connected) submit.textContent = 'A ligar à votação…';
     function suggestions() {
       const q = normalize(input.value.trim());
       options.replaceChildren();
@@ -2650,7 +2679,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
       options.hidden = true; input.setAttribute('aria-expanded', 'false');
     }, 170));
     submit.addEventListener('click', async () => {
-      if (!connected) { message.textContent = 'A ligação ao Google ainda não está disponível.'; return; }
+      if (!connected) { message.textContent = 'A ligação à votação ainda não está disponível.'; return; }
       const name = chosen || participants.find(n => n === input.value.trim());
       if (!name) { message.textContent = 'Seleciona um nome da lista.'; input.focus(); return; }
       submit.disabled = true; submit.textContent = 'A guardar…'; message.textContent = 'A confirmar o voto';
@@ -2674,8 +2703,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
   document.getElementById('awardsPrev').addEventListener('click', () => track.scrollBy({ left: -(track.firstElementChild?.getBoundingClientRect().width || 420) - 18, behavior: 'smooth' }));
   document.getElementById('awardsNext').addEventListener('click', () => track.scrollBy({ left: (track.firstElementChild?.getBoundingClientRect().width || 420) + 18, behavior: 'smooth' }));
   async function init() {
-    // Mostrar sempre os cinco cartões, mesmo se o Google bloquear a ligação
-    // nesta pré-visualização local. Só permitir votar após confirmar a API.
+    // Mostrar sempre os cinco cartões. Só permitir votar após confirmar a API.
     render();
     try {
       const [config, mine] = await Promise.all([
@@ -2697,7 +2725,7 @@ document.querySelectorAll('[data-place]').forEach(button => {
       connected = false;
       isOpen = true;
       render();
-      status.textContent = 'Não foi possível ligar à votação. Tenta novamente mais tarde.';
+      status.textContent = 'Não foi possível ligar à votação. ' + (e.message || 'Tenta novamente mais tarde.');
     }
   }
   init();
